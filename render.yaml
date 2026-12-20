@@ -11,7 +11,7 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.6"
       - key: GITHUB_REPO
-        value: xiaomaomiii/mercamontijo
+        value: xiaomaomiii/mercamontijo-data
       - key: GITHUB_BRANCH
         value: main
       - key: GITHUB_TOKEN
