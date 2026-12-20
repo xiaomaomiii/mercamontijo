@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: lypos-vip
+    runtime: python
+    plan: free
+    buildCommand: "python -m compileall -q app.py"
+    startCommand: "python app.py"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: GITHUB_REPO
+        value: xiaomaomiii/mercamontijo
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: SYNC_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: VIP_STORE_NAME
+        value: CJ
+      - key: VIP_REDEEM_RATE
+        value: "100"
+      - key: VIP_REDEEM_EUR
+        value: "1.00"
