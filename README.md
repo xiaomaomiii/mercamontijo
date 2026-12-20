@@ -1,27 +1,31 @@
 # CJ 会员中心（GitHub + Render）
 
-凌扬收银系统的会员积分 / 储值云端页面。GitHub 私有仓库当磁盘，Render 免费 Web Service 跑服务，
+凌扬收银系统的会员积分 / 储值云端页面。Render 免费 Web Service 跑服务，GitHub 私有仓库当磁盘，
 门店的 `pda_server.exe` 主动外连做双向同步（门店不需要公网 IP）。
+
+仓库分工：`xiaomaomiii/mercamontijo`（公开，仅代码，供 Render 拉取）+
+`xiaomaomiii/mercamontijo-data`（私有，存放会员与流水数据，由 `GITHUB_REPO` 指定）。
+线上地址：`https://lypos-vip-qxfd.onrender.com`。
 
 ## 功能
 
 - 顾客页面：卡号 + 密码登录；查看积分、储值余额、累计消费、积分/储值流水；电子会员码（Code128 条码）；自助把积分兑换成储值（100 积分 = 1 €）。
 - 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照 / 密码哈希 / 最近流水，并拉取待处理的兑换请求，在凌扬数据库里完成扣积分、加储值后回执。
-- 数据持久化：`data/members.json`、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
+- 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
 
 ## Render 部署
 
 1. Render 控制台 → **New → Blueprint** → 选本仓库 `xiaomaomiii/mercamontijo`，Render 会读取根目录的 `render.yaml`。
 2. 部署时按提示填写两个 `sync: false` 环境变量：
-   - `GITHUB_TOKEN`：有本仓库 Contents 读写权限的 GitHub 令牌（Fine-grained PAT 只授权本仓库 Contents: Read and write 即可）。
+   - `GITHUB_TOKEN`：有私有数据仓库 `mercamontijo-data` Contents 读写权限的 GitHub 令牌（建议 Fine-grained PAT，只授权该仓库 Contents: Read and write）。
    - `SYNC_KEY`：门店和云端共享的同步密钥（随机长字符串，只放在 Render 环境变量和门店 `server_cfg.json` 里）。
 3. `SESSION_SECRET` 由 Render 自动生成；`VIP_STORE_NAME` 可改成店名（默认 `CJ`）。
 4. 部署完成后记下服务地址（如 `https://lypos-vip.onrender.com`），在门店的 `server_cfg.json` 里加：
 
 ```json
 {
-  "vip_cloud_url": "https://lypos-vip.onrender.com",
+  "vip_cloud_url": "https://lypos-vip-qxfd.onrender.com",
   "vip_sync_key": "<与 Render 的 SYNC_KEY 相同>",
   "vip_sync_interval": 10
 }
