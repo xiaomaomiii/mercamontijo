@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 # ---------------- 配置（全部走 Render 环境变量） ----------------
 PORT = int(os.environ.get('PORT', '10000') or 10000)
 GITHUB_TOKEN = (os.environ.get('GITHUB_TOKEN') or '').strip()
-GITHUB_REPO = (os.environ.get('GITHUB_REPO') or 'xiaomaomiii/mercamontijo').strip()
+GITHUB_REPO = (os.environ.get('GITHUB_REPO') or 'xiaomaomiii/mercamontijo-data').strip()
 GITHUB_BRANCH = (os.environ.get('GITHUB_BRANCH') or 'main').strip()
 SYNC_KEY = (os.environ.get('SYNC_KEY') or '').strip()
 SESSION_SECRET = (os.environ.get('SESSION_SECRET') or '').strip()
