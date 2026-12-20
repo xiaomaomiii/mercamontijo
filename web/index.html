@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="robots" content="noindex,nofollow">
+<title>CJ · Club de Clientes</title>
+<style>
+:root{
+  --bg:#f2f4f8; --card:#ffffff; --ink:#0f172a; --sub:#64748b; --line:#e2e8f0;
+  --navy:#0b1f3a; --navy2:#15325c; --gold:#e8b44a; --gold2:#f7d488;
+  --green:#0f9d76; --green-bg:#e8f7f1; --red:#d64545; --red-bg:#fdecec;
+  --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+    "PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  background:radial-gradient(1200px 500px at 50% -10%,#dbe4f3 0%,var(--bg) 55%) fixed;
+  color:var(--ink);line-height:1.45;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+
+/* ---------- 登录 ---------- */
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 18px}
+.login-card{width:100%;max-width:420px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+  padding:30px 24px 24px;border:1px solid rgba(255,255,255,.7)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--navy),var(--navy2));
+  color:#fff;font-weight:800;font-size:20px;letter-spacing:.5px;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 6px 16px rgba(11,31,58,.28);position:relative;overflow:hidden;flex:none}
+.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 55%,rgba(232,180,74,.55));pointer-events:none}
+.brand-txt strong{display:block;font-size:17px;line-height:1.2}
+.brand-txt span{display:block;font-size:12px;color:var(--sub);letter-spacing:.4px;text-transform:uppercase}
+.login h1{font-size:23px;margin:22px 0 4px;letter-spacing:-.2px}
+.login .lead{color:var(--sub);font-size:14px;margin:0 0 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.2px}
+.input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;
+  font-size:16px;background:#fbfcfe;outline:none;transition:border-color .15s, box-shadow .15s}
+.input:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(21,50,92,.10);background:#fff}
+.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fff;font-weight:700;font-size:15.5px;letter-spacing:.2px;box-shadow:0 8px 20px rgba(11,31,58,.24);
+  transition:transform .08s, filter .15s}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#d99a2b,#e8b44a);color:#1c1403;box-shadow:0 8px 20px rgba(217,154,43,.28)}
+.msg{min-height:20px;font-size:13.5px;margin:10px 0 0;text-align:center;color:var(--red)}
+.msg.ok{color:var(--green)}
+.perks{margin:22px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);display:grid;gap:9px}
+.perk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
+.perk i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green-bg);color:var(--green);
+  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
+.login-foot{margin-top:16px;font-size:12px;color:#94a3b8;text-align:center}
+.lang-link{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5}
+.pill-lang{border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--navy)}
+
+/* ---------- 会员首页 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.topbar .brand{gap:10px}
+.topbar .logo{width:38px;height:38px;border-radius:11px;font-size:16px}
+.topbar .brand-txt strong{font-size:15px}
+.topbar .brand-txt span{font-size:10.5px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;height:34px;padding:0 12px;
+  font-size:12.5px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:5px}
+.member-card{position:relative;border-radius:22px;padding:20px 20px 18px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#081a33 0%,#12315b 55%,#1d4479 100%);
+  box-shadow:0 18px 36px rgba(11,31,58,.28);margin-bottom:14px}
+.member-card::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+  right:-90px;top:-110px;background:radial-gradient(circle,rgba(232,180,74,.38),transparent 68%)}
+.member-card::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+  left:-70px;bottom:-100px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 66%)}
+.mc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.mc-brand{font-weight:800;letter-spacing:1.5px;font-size:13px;color:var(--gold2)}
+.mc-kind{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.mc-name{font-size:21px;font-weight:700;margin:16px 0 2px;position:relative;z-index:1;letter-spacing:.2px;word-break:break-word}
+.mc-cardno{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+  letter-spacing:1.6px;color:rgba(255,255,255,.82);position:relative;z-index:1}
+.mc-bottom{display:flex;gap:18px;align-items:flex-end;margin-top:18px;position:relative;z-index:1}
+.mc-stat span{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.58);margin-bottom:2px}
+.mc-stat b{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.mc-stat b small{font-size:12px;font-weight:600;opacity:.7;margin-left:2px}
+.mc-spacer{flex:1}
+.mc-badge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(232,180,74,.18);
+  border:1px solid rgba(232,180,74,.45);color:var(--gold2);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.stat span{display:block;font-size:11px;color:var(--sub);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block;word-break:break-word}
+.stat b small{font-size:11px;font-weight:600;color:var(--sub);margin-left:2px}
+.stat.accent b{color:var(--green)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.panel-head h2{font-size:15.5px;margin:0;letter-spacing:-.1px}
+.panel-sub{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+
+.redeem-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);
+  border-radius:14px;padding:10px;margin-bottom:12px}
+.step{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:21px;
+  font-weight:600;color:var(--navy);line-height:1;flex:none;display:flex;align-items:center;justify-content:center}
+.step:disabled{opacity:.35}
+.redeem-info{flex:1;text-align:center;min-width:0}
+.redeem-info b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+.redeem-info span{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
+.btn-redeem{height:46px;border-radius:12px}
+.redeem-note{font-size:11.5px;color:var(--sub);text-align:center;margin:9px 0 0}
+.req-list{display:grid;gap:8px;margin-top:12px}
+.req{display:flex;align-items:center;gap:10px;border-radius:11px;padding:9px 11px;font-size:12.5px;border:1px solid var(--line);background:#fbfcfe}
+.req.pending{background:#fff9ec;border-color:#f3dfae}
+.req.done{background:var(--green-bg);border-color:#bfe8d8;color:#0b6b52}
+.req.failed{background:var(--red-bg);border-color:#f5c6c6;color:#a52a2a}
+.req .dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
+.req.pending .dot{animation:pulse 1.1s infinite}
+.req .txt{flex:1;min-width:0}
+.req .txt b{font-weight:700}
+.req .txt small{display:block;color:inherit;opacity:.72;font-size:11px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.code-box{display:flex;gap:14px;align-items:center}
+.code-box .barcode-wrap{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+#barcode{max-width:100%;height:64px;display:block;margin:0 auto}
+.code-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#475569;letter-spacing:1px;margin-top:2px}
+.btn-expand{flex:none;height:42px;border-radius:11px;padding:0 14px;border:1.5px solid var(--navy);background:#fff;
+  color:var(--navy);font-weight:700;font-size:12.5px;white-space:nowrap}
+
+.tabs{display:flex;gap:6px;background:#f1f5f9;border-radius:11px;padding:4px;margin:2px 0 6px}
+.tab{flex:1;border:none;background:transparent;border-radius:8px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.tab.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.flow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #f1f5f9}
+.flow:last-child{border-bottom:none}
+.flow-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;flex:none;background:#eef2f7;color:var(--navy2)}
+.flow-ic.plus{background:var(--green-bg);color:var(--green)}
+.flow-ic.minus{background:var(--red-bg);color:var(--red)}
+.flow-main{flex:1;min-width:0}
+.flow-main b{display:block;font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-main small{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
+.flow-amt{font-size:14px;font-weight:800;white-space:nowrap}
+.flow-amt.plus{color:var(--green)}
+.flow-amt.minus{color:var(--red)}
+.empty{padding:22px 10px;text-align:center;color:#94a3b8;font-size:13px}
+.foot{font-size:11.5px;color:#94a3b8;text-align:center;margin-top:6px;line-height:1.6}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);margin-left:6px}
+.sync-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+.sync-pill.off i{background:#cbd5e1}
+
+/* ---------- 会员码弹窗 ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(6,15,30,.62);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px 20px 16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;animation:pop .16s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:scale(1);opacity:1}}
+.modal-box h3{margin:0 0 2px;font-size:17px}
+.modal-box p{margin:0 0 14px;font-size:12.5px;color:var(--sub)}
+.modal-code{background:#fff;border:2px solid #0f172a;border-radius:14px;padding:14px 8px 10px}
+#barcodeBig{width:100%;height:110px}
+.modal-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:800;
+  letter-spacing:2.5px;margin:10px 0 2px}
+.modal-name{font-size:13px;color:var(--sub);margin-bottom:14px}
+
+@media (max-width:380px){
+  .mc-stat b{font-size:21px}
+  .grid4{gap:7px}
+  .stat{padding:10px 9px}
+  .stat b{font-size:16px}
+  .member-card{padding:17px 16px 15px}
+}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="loginView" class="login">
+  <button id="langBtnLogin" class="pill-lang lang-link" type="button">ES / 中文</button>
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo">CJ</div>
+      <div class="brand-txt">
+        <strong id="loginStore">CJ</strong>
+        <span data-i18n="club">Club de Clientes</span>
+      </div>
+    </div>
+    <h1 data-i18n="loginTitle">Tu tarjeta de cliente</h1>
+    <p class="lead" data-i18n="loginLead">Consulta tus puntos, tu saldo y canjéalos cuando quieras.</p>
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="cardInput" data-i18n="cardLabel">Número de tarjeta</label>
+        <input id="cardInput" class="input" type="text" inputmode="numeric" autocomplete="username"
+               maxlength="30" placeholder="10000001" required>
+      </div>
+      <div class="field">
+        <label for="pwdInput" data-i18n="pwdLabel">Contraseña</label>
+        <input id="pwdInput" class="input" type="password" autocomplete="current-password"
+               maxlength="64" placeholder="••••••" required>
+      </div>
+      <button id="loginBtn" class="btn" type="submit" data-i18n="loginBtn">Entrar</button>
+      <p id="loginMsg" class="msg" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="perks">
+      <div class="perk"><i>1</i><span data-i18n="perk1">1 € de compra = 1 punto</span></div>
+      <div class="perk"><i>2</i><span data-i18n="perk2">100 puntos = 1 € de saldo en tu tarjeta</span></div>
+      <div class="perk"><i>3</i><span data-i18n="perk3">Canjea tus puntos tú mismo, al instante</span></div>
+    </div>
+    <div class="login-foot" data-i18n="loginFoot">Usa el número de tarjeta y la contraseña que te dieron en tienda.</div>
+  </div>
+</div>
+
+<!-- 会员首页 -->
+<div id="dashView" class="hidden">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">CJ</div>
+        <div class="brand-txt">
+          <strong id="dashStore">CJ</strong>
+          <span data-i18n="club">Club de Clientes</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" class="icon-btn" type="button">ES / 中文</button>
+        <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logout">Salir</button>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <div class="mc-top">
+        <span class="mc-brand">CJ · MEMBER</span>
+        <span id="klBadge" class="mc-badge">Socio</span>
+      </div>
+      <div id="mcName" class="mc-name">—</div>
+      <div id="mcCard" class="mc-cardno">—</div>
+      <div class="mc-bottom">
+        <div class="mc-stat"><span data-i18n="points">Puntos</span><b id="mcPoints">0</b></div>
+        <div class="mc-stat"><span data-i18n="balance">Saldo</span><b><span id="mcBalance">0.00</span><small>€</small></b></div>
+        <div class="mc-spacer"></div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="stat accent"><span data-i18n="availPoints">Puntos canjeables</span><b id="stAvail">0</b></div>
+      <div class="stat"><span data-i18n="totalSpent">Consumo total</span><b><span id="stSpent">0.00</span><small>€</small></b></div>
+      <div class="stat"><span data-i18n="memberSince">Cliente desde</span><b id="stSince">—</b></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 data-i18n="redeemTitle">Canjear puntos</h2></div>
+      <p class="panel-sub" id="redeemSub">100 puntos = 1 € de saldo</p>
+      <div class="redeem-row">
+        <button id="minusBtn" class="step" type="button" aria-label="minus">−</button>
+        <div class="redeem-info">
+          <b id="redeemPts">100 pts → 1.00 €</b>
+          <span id="redeemAvail">—</span>
+        </div>
+        <button id="plusBtn" class="step" type="button" aria-label="plus">+</button>
+      </div>
+      <button id="redeemBtn" class="btn gold btn-redeem" type="button" data-i18n="redeemBtn">Canjear ahora</button>
+      <p id="redeemNote" class="redeem-note"></p>
+      <div id="reqList" class="req-list hidden"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 data-i18n="codeTitle">Mi código de socio</h2></div>
+      <p class="panel-sub" data-i18n="codeSub">Muéstralo en caja para sumar puntos.</p>
+      <div class="code-box">
+        <div class="barcode-wrap">
+          <svg id="barcode"></svg>
+          <div id="codeNum" class="code-num">—</div>
+        </div>
+        <button id="expandBtn" class="btn-expand" type="button" data-i18n="expand">Ampliar</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 data-i18n="histTitle">Movimientos</h2></div>
+      <div class="tabs">
+        <button id="tabPoints" class="tab on" type="button" data-i18n="tabPoints">Puntos</button>
+        <button id="tabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
+      </div>
+      <div id="flowList"></div>
+    </div>
+
+    <div class="foot">
+      <span id="syncTxt"></span><span id="syncPill" class="sync-pill"><i></i><span id="syncPillTxt"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- 会员码弹窗 -->
+<div id="codeModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 data-i18n="modalTitle">Código de socio</h3>
+    <p data-i18n="modalSub">Acerca esta pantalla al lector de caja</p>
+    <div class="modal-code">
+      <svg id="barcodeBig"></svg>
+      <div id="modalNum" class="modal-num">—</div>
+      <div id="modalName" class="modal-name">—</div>
+    </div>
+    <button id="modalClose" class="btn ghost" type="button" style="margin-top:14px" data-i18n="close">Cerrar</button>
+  </div>
+</div>
+
+<script src="/vendor/JsBarcode.all.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+var REDEEM = {rate:100, eur:1};
+var I18N = {
+  es: {
+    club:'Club de Clientes', loginTitle:'Tu tarjeta de cliente',
+    loginLead:'Consulta tus puntos, tu saldo y canjéalos cuando quieras.',
+    cardLabel:'Número de tarjeta', pwdLabel:'Contraseña', loginBtn:'Entrar',
+    perk1:'1 € de compra = 1 punto', perk2:'100 puntos = 1 € de saldo en tu tarjeta',
+    perk3:'Canjea tus puntos tú mismo, al instante',
+    loginFoot:'Usa el número de tarjeta y la contraseña que te dieron en tienda.',
+    logout:'Salir', points:'Puntos', balance:'Saldo', availPoints:'Puntos canjeables',
+    totalSpent:'Consumo total', memberSince:'Cliente desde',
+    redeemTitle:'Canjear puntos', redeemBtn:'Canjear ahora',
+    redeemSub:function(r,e){return fmt(r)+' puntos = '+fmt(e)+' € de saldo';},
+    redeemAvail:function(a){return 'Disponibles: '+fmt(a)+' pts';},
+    redeemNone:'Te faltan puntos para canjear (mínimo '+fmt(REDEEM.rate)+' pts).',
+    redeemNote:'El saldo se añade a tu tarjeta en unos segundos. Esta página se actualiza sola.',
+    codeTitle:'Mi código de socio', codeSub:'Muéstralo en caja para sumar puntos.',
+    expand:'Ampliar', histTitle:'Movimientos', tabPoints:'Puntos', tabCzk:'Saldo',
+    empty:'Todavía no hay movimientos.', modalTitle:'Código de socio',
+    modalSub:'Acerca esta pantalla al lector de caja', close:'Cerrar',
+    sync:'Actualizado', syncing:'Sincronizando…',
+    errBad:'Número o contraseña incorrectos. Si aún no tienes contraseña, pídesela al personal.',
+    errLock:'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
+    errNet:'No se puede conectar. Comprueba tu conexión e inténtalo de nuevo.',
+    errInput:'Introduce tu número de tarjeta y tu contraseña.',
+    errRedeem:'No se pudo canjear. Inténtalo de nuevo.',
+    errInsuff:'No tienes puntos suficientes.', errMember:'Esta tarjeta no está activa.',
+    pending:'Procesando canje…', done:'Canjeado', failed:'No se pudo canjear',
+    pts:'pts', flowConsume:'Compra', flowRedeem:'Canje a saldo', flowAdjust:'Ajuste',
+    flowOpen:'Apertura de tarjeta', flowRecharge:'Recarga', flowPay:'Pago con saldo',
+    flowRefill:'Bono por recarga', flowSpendBonus:'Bono por compra',
+    title:'CJ · Club de Clientes', langLabel:'中文', noCode:'Sin código',
+    noteInsufficient:'Puntos insuficientes', noteMemberMissing:'Tarjeta no encontrada',
+    noteCardMismatch:'La tarjeta no coincide', noteVoid:'Tarjeta no activa',
+    noteBad:'Solicitud no válida'
+  },
+  zh: {
+    club:'会员中心', loginTitle:'我的会员卡',
+    loginLead:'随时查看积分、储值余额，并自助兑换。',
+    cardLabel:'会员卡号', pwdLabel:'登录密码', loginBtn:'登录',
+    perk1:'消费 1 € = 1 积分', perk2:'100 积分 = 1 € 储值余额',
+    perk3:'积分可自助兑换，立即到账',
+    loginFoot:'请使用店员给你的卡号和登录密码。',
+    logout:'退出', points:'积分', balance:'储值余额', availPoints:'可兑换积分',
+    totalSpent:'累计消费', memberSince:'开卡日期',
+    redeemTitle:'积分兑换储值', redeemBtn:'立即兑换',
+    redeemSub:function(r,e){return fmt(r)+' 积分 = '+fmt(e)+' € 储值';},
+    redeemAvail:function(a){return '可用积分：'+fmt(a)+' 分';},
+    redeemNone:'积分不足，至少需要 '+fmt(REDEEM.rate)+' 分才能兑换。',
+    redeemNote:'兑换后几秒内自动充入会员卡，本页面会自动刷新。',
+    codeTitle:'电子会员码', codeSub:'到店消费时向收银员出示此条码。',
+    expand:'放大', histTitle:'会员流水', tabPoints:'积分', tabCzk:'储值',
+    empty:'暂无流水记录。', modalTitle:'电子会员码',
+    modalSub:'请将屏幕靠近收银扫码器', close:'关闭',
+    sync:'已同步', syncing:'正在同步…',
+    errBad:'卡号或密码不正确。如还未设置密码，请联系店员。',
+    errLock:'尝试次数过多，请几分钟后再试。',
+    errNet:'网络连接失败，请检查网络后重试。',
+    errInput:'请输入卡号和密码。',
+    errRedeem:'兑换失败，请稍后再试。',
+    errInsuff:'积分不足。', errMember:'会员卡不存在或已停用。',
+    pending:'兑换处理中…', done:'兑换成功', failed:'兑换失败',
+    pts:'分', flowConsume:'会员消费', flowRedeem:'积分兑换储值', flowAdjust:'手动调整',
+    flowOpen:'开卡发行', flowRecharge:'会员充值', flowPay:'储值消费',
+    flowRefill:'推荐充值返利', flowSpendBonus:'推荐消费返利',
+    title:'CJ · 会员中心', langLabel:'ES', noCode:'暂无码',
+    noteInsufficient:'积分不足', noteMemberMissing:'会员卡不存在',
+    noteCardMismatch:'卡号不匹配', noteVoid:'会员卡已停用', noteBad:'兑换请求无效'
+  }
+};
+var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0};
+var $ = function(id){return document.getElementById(id);};
+var vis = document.visibilityState || 'visible';
+
+function pickLang(){
+  try{
+    var saved = localStorage.getItem('cj_vip_lang');
+    if(saved === 'zh' || saved === 'es') return saved;
+    var nav = (navigator.language || 'es').toLowerCase();
+    return nav.indexOf('zh') === 0 ? 'zh' : 'es';
+  }catch(e){return 'es';}
+}
+function T(k){ return (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k; }
+function fmt(n){
+  n = Number(n || 0);
+  if(Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  return n.toFixed(2).replace(/\.?0+$/,'');
+}
+function money(n){ return Number(n || 0).toFixed(2); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function applyI18n(){
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'es';
+  document.title = T('title');
+  var els = document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){ els[i].textContent = T(els[i].getAttribute('data-i18n')); }
+  var btns = [$('langBtnLogin'), $('langBtn')];
+  for(var j=0;j<btns.length;j++) btns[j].textContent = T('langLabel');
+  $('redeemSub').textContent = T('redeemSub')(REDEEM.rate, REDEEM.eur);
+  if(state.me) renderAll();
+}
+function toggleLang(){
+  state.lang = state.lang === 'es' ? 'zh' : 'es';
+  try{localStorage.setItem('cj_vip_lang', state.lang);}catch(e){}
+  applyI18n();
+  $('loginMsg').textContent = '';
+  if(state.me) { renderFlows(); renderRedeem(); }
+}
+function api(path, opts){
+  opts = opts || {};
+  var headers = opts.headers || {};
+  if(opts.body){ headers['Content-Type'] = 'application/json'; }
+  if(state.token){ headers['Authorization'] = 'Bearer ' + state.token; }
+  return fetch(path, {method: opts.method || 'GET', headers: headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined, cache:'no-store'})
+    .then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok || j.ok === false){ var e = new Error('api'); e.code = j.error || ('http'+r.status); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+}
+function setLoginMsg(t, ok){
+  var el = $('loginMsg'); el.textContent = t || ''; el.className = 'msg' + (ok ? ' ok' : '');
+}
+function showLogin(){
+  state.token = ''; state.me = null;
+  try{ localStorage.removeItem('cj_vip_token'); }catch(e){}
+  $('dashView').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+  stopTimer();
+  setLoginMsg('');
+  try{$('pwdInput').value='';}catch(e){}
+}
+function showDash(){
+  $('loginView').classList.add('hidden');
+  $('dashView').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function stopTimer(){ if(state.timer){ clearTimeout(state.timer); state.timer = null; } }
+function schedule(ms){
+  stopTimer();
+  state.timer = setTimeout(function(){ if(vis !== 'hidden' && state.token) refreshMe(); }, ms);
+}
+
+function login(e){
+  if(e) e.preventDefault();
+  var card = ($('cardInput').value || '').replace(/[\s\-]/g,'');
+  var pwd = $('pwdInput').value || '';
+  if(!card || !pwd){ setLoginMsg(T('errInput')); return; }
+  var btn = $('loginBtn'); btn.disabled = true; btn.textContent = T('syncing');
+  setLoginMsg('');
+  api('/api/login', {method:'POST', body:{card:card, password:pwd}})
+    .then(function(j){
+      state.token = j.token;
+      try{ localStorage.setItem('cj_vip_token', j.token); }catch(e){}
+      state.me = j.me; state.blocks = 1;
+      showDash(); renderAll();
+      schedule(8000);
+    })
+    .catch(function(err){
+      if(err.code === 'bad_login') setLoginMsg(T('errBad'));
+      else if(err.code === 'too_many_tries') setLoginMsg(T('errLock'));
+      else setLoginMsg(T('errNet'));
+    })
+    .then(function(){ btn.disabled = false; btn.textContent = T('loginBtn'); });
+}
+
+function refreshMe(silent){
+  if(state.busy || !state.token) return;
+  state.busy = true;
+  $('syncPillTxt').textContent = T('syncing');
+  $('syncPill').classList.add('off');
+  api('/api/me').then(function(j){
+    state.me = j; state.lastSync = Date.now();
+    renderAll();
+    var hasPending = (j.redeems || []).some(function(r){return r.status === 'pending';});
+    schedule(hasPending ? 2500 : 8000);
+  }).catch(function(err){
+    if(err.status === 401){ showLogin(); setLoginMsg(T('errBad')); }
+    else { $('syncPillTxt').textContent = T('errNet'); schedule(8000); }
+  }).then(function(){ state.busy = false; });
+}
+function renderAll(){
+  if(!state.me) return;
+  var m = state.me.member || {};
+  REDEEM = state.me.redeem || REDEEM;
+  $('mcName').textContent = m.name || '—';
+  var card = m.card || '';
+  $('mcCard').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
+  $('mcPoints').textContent = fmt(m.points);
+  $('mcBalance').textContent = money(m.balance);
+  $('klBadge').textContent = m.kl_name || T('club');
+  $('stAvail').textContent = fmt(state.me.available_points);
+  $('stSpent').textContent = money(m.spent);
+  $('stSince').textContent = (m.created || '').slice(0,10) || '—';
+  $('codeNum').textContent = card;
+  $('modalNum').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
+  $('modalName').textContent = (m.name || '') + (m.kl_name ? ' · ' + m.kl_name : '');
+  drawBarcode(card);
+  renderRedeem();
+  renderFlows();
+  renderReqs();
+  var d = new Date(state.lastSync || Date.now());
+  $('syncTxt').textContent = T('sync') + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  $('syncPillTxt').textContent = '';
+  $('syncPill').classList.remove('off');
+}
+function pad(n){ return (n<10?'0':'') + n; }
+function drawBarcode(card){
+  var norm = String(card || '').replace(/[^0-9A-Za-z\-\.\ \$\/\+%]/g,'');
+  if(!norm) return;
+  function draw(sel, opt){
+    try{
+      if(window.JsBarcode){
+        window.JsBarcode(sel, norm, opt);
+      }else{
+        var el = document.querySelector(sel); if(el) el.outerHTML = '<div style="font:600 12px sans-serif;padding:22px 4px">' + esc(card) + '</div>';
+      }
+    }catch(e){}
+  }
+  draw('#barcode', {format:'CODE128', width:1.7, height:58, displayValue:false, margin:6,
+    background:'#ffffff', lineColor:'#0f172a'});
+  draw('#barcodeBig', {format:'CODE128', width:2.2, height:104, displayValue:false, margin:8,
+    background:'#ffffff', lineColor:'#0f172a'});
+}
+
+function maxBlocks(){
+  if(!state.me) return 0;
+  return Math.floor(Number(state.me.available_points || 0) / REDEEM.rate + 1e-9);
+}
+function renderRedeem(){
+  if(!state.me) return;
+  var maxB = maxBlocks();
+  if(state.blocks > maxB) state.blocks = Math.max(1, maxB);
+  if(state.blocks < 1) state.blocks = 1;
+  var can = maxB >= 1;
+  var pts = state.blocks * REDEEM.rate;
+  var eur = state.blocks * REDEEM.eur;
+  $('redeemPts').textContent = fmt(pts) + ' ' + T('pts') + ' → ' + money(eur) + ' €';
+  $('redeemAvail').textContent = T('redeemAvail')(state.me.available_points);
+  $('minusBtn').disabled = !can || state.blocks <= 1;
+  $('plusBtn').disabled = !can || state.blocks >= maxB;
+  $('redeemBtn').disabled = !can;
+  $('redeemBtn').textContent = can ? (T('redeemBtn') + ' · ' + fmt(pts) + ' ' + T('pts') + ' → ' + money(eur) + ' €') : T('redeemBtn');
+  $('redeemNote').textContent = can ? T('redeemNote') : T('redeemNone');
+}
+function doRedeem(){
+  if(!state.me || maxBlocks() < 1) return;
+  var btn = $('redeemBtn'); btn.disabled = true; btn.textContent = T('syncing');
+  api('/api/redeem', {method:'POST', body:{blocks: state.blocks}})
+    .then(function(j){
+      state.me = j.me || state.me; state.blocks = 1;
+      renderAll(); schedule(1500);
+    })
+    .catch(function(err){
+      if(err.code === 'insufficient') alert(T('errInsuff'));
+      else if(err.code === 'member_missing') alert(T('errMember'));
+      else alert(T('errRedeem'));
+      refreshMe(true);
+    })
+    .then(function(){ renderRedeem(); });
+}
+function noteText(n){
+  var m = {insufficient:'noteInsufficient', member_missing:'noteMemberMissing',
+           card_mismatch:'noteCardMismatch', member_void:'noteVoid', bad_request:'noteBad'};
+  return m[n] ? T(m[n]) : String(n || '');
+}
+function renderReqs(){
+  var box = $('reqList');
+  if(!state.me || !state.me.redeems || !state.me.redeems.length){ box.classList.add('hidden'); box.innerHTML=''; return; }
+  var list = state.me.redeems.slice(0,5);
+  var html = list.map(function(r){
+    var cls = r.status === 'pending' ? 'pending' : (r.status === 'done' ? 'done' : 'failed');
+    var title = r.status === 'pending' ? T('pending') : (r.status === 'done' ? T('done') : T('failed'));
+    var sub = fmt(r.points) + ' ' + T('pts') + ' → ' + money(r.amount) + ' €';
+    var when = r.processed_at || r.created || '';
+    if(r.note && r.note !== 'failed') sub += ' · ' + noteText(r.note);
+    return '<div class="req ' + cls + '"><span class="dot"></span><div class="txt"><b>' +
+      esc(title) + '</b><small>' + esc(sub + (when ? ' · ' + when : '')) + '</small></div></div>';
+  }).join('');
+  box.innerHTML = html; box.classList.remove('hidden');
+  if(list.some(function(r){return r.status==='pending';})){
+    // 确保轮询更快
+    if(vis !== 'hidden') schedule(1500);
+  }
+}
+function flowMemo(kind, obj){
+  var memo = String(obj.memo || '').trim();
+  if(kind === 'points'){
+    if(!memo){
+      var tp = Number(obj.type);
+      return tp === 0 ? T('flowConsume') : (tp === 3 ? T('flowRedeem') : T('flowAdjust'));
+    }
+    if(memo === '会员消费') return T('flowConsume');
+    if(memo === '积分转储值' || memo === '积分兑换储值') return T('flowRedeem');
+    if(memo === '手动调整') return T('flowAdjust');
+    return memo;
+  }
+  if(!memo){
+    var fs = Number(obj.fs);
+    var mp = {1:T('flowOpen'),2:T('flowRecharge'),3:T('flowPay'),7:T('flowRefill'),8:T('flowSpendBonus')};
+    return mp[fs] || T('flowRecharge');
+  }
+  if(memo === '开卡发行') return T('flowOpen');
+  if(memo === '会员充值') return T('flowRecharge');
+  if(memo === '储卡消费') return T('flowPay');
+  if(memo === '积分兑换储值' || memo === '积分转储值') return T('flowRedeem');
+  return memo;
+}
+function fmtDate(s){
+  if(!s) return '';
+  var raw = String(s).replace('T',' ');
+  var d = new Date(raw.replace(/-/g,'/'));
+  if(isNaN(d.getTime())) return raw.slice(0,16);
+  if(state.lang === 'zh'){
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function renderFlows(){
+  if(!state.me){ return; }
+  var box = $('flowList');
+  var arr = (state.me.flows && state.me.flows[state.tab === 'points' ? 'points' : 'czk']) || [];
+  $('tabPoints').className = 'tab' + (state.tab === 'points' ? ' on' : '');
+  $('tabCzk').className = 'tab' + (state.tab === 'czk' ? ' on' : '');
+  if(!arr.length){ box.innerHTML = '<div class="empty">' + esc(T('empty')) + '</div>'; return; }
+  var html = arr.map(function(f){
+    var delta, unit, label;
+    if(state.tab === 'points'){
+      delta = Number(f.p1 || 0) + Number(f.p2 || 0);
+      unit = ' ' + T('pts');
+      label = flowMemo('points', f);
+    }else{
+      var fs = Number(f.fs);
+      var je = Number(f.je || 0), pr = Number(f.present || 0);
+      delta = fs === 3 ? -je : (fs === 6 ? -je : je + pr);
+      unit = ' €';
+      label = flowMemo('czk', f);
+    }
+    var plus = delta >= 0;
+    var sign = plus ? '+' : '−';
+    var amt = state.tab === 'points' ? fmt(Math.abs(delta)) : money(Math.abs(delta));
+    return '<div class="flow"><div class="flow-ic ' + (plus?'plus':'minus') + '">' + (plus?'↑':'↓') + '</div>' +
+      '<div class="flow-main"><b>' + esc(label) + '</b><small>' + esc(fmtDate(f.d)) + '</small></div>' +
+      '<div class="flow-amt ' + (plus?'plus':'minus') + '">' + sign + amt + unit + '</div></div>';
+  }).join('');
+  box.innerHTML = html;
+}
+function openModal(){
+  $('codeModal').classList.remove('hidden');
+  if(state.me && state.me.member) drawBarcode(state.me.member.card);
+}
+function closeModal(){ $('codeModal').classList.add('hidden'); }
+
+// ---------- events ----------
+$('loginForm').addEventListener('submit', login);
+$('logoutBtn').addEventListener('click', function(){
+  state.token = '';
+  try{ localStorage.removeItem('cj_vip_token'); }catch(e){}
+  api('/api/logout', {method:'POST', body:{}}).catch(function(){});
+  showLogin();
+});
+$('langBtnLogin').addEventListener('click', toggleLang);
+$('langBtn').addEventListener('click', toggleLang);
+$('minusBtn').addEventListener('click', function(){
+  if(state.blocks > 1){ state.blocks--; renderRedeem(); }
+});
+$('plusBtn').addEventListener('click', function(){
+  if(state.blocks < maxBlocks()){ state.blocks++; renderRedeem(); }
+});
+$('redeemBtn').addEventListener('click', doRedeem);
+$('tabPoints').addEventListener('click', function(){ state.tab='points'; renderFlows(); });
+$('tabCzk').addEventListener('click', function(){ state.tab='czk'; renderFlows(); });
+$('expandBtn').addEventListener('click', openModal);
+$('modalClose').addEventListener('click', closeModal);
+$('codeModal').addEventListener('click', function(e){ if(e.target === $('codeModal')) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+document.addEventListener('visibilitychange', function(){
+  vis = document.visibilityState || 'visible';
+  if(vis !== 'hidden' && state.token) refreshMe(true);
+});
+
+// 保活：页面开着时每 4 分钟 ping 一次（Render 免费版不休眠）
+setInterval(function(){ fetch('/api/ping', {cache:'no-store'}).catch(function(){}); }, 240000);
+
+// ---------- boot ----------
+state.lang = pickLang();
+applyI18n();
+fetch('/api/config', {cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  if(j && j.redeem){ REDEEM = j.redeem; }
+  if(j && j.store && j.store.name){
+    $('loginStore').textContent = j.store.name; $('dashStore').textContent = j.store.name;
+  }
+  if(state.me) renderRedeem();
+}).catch(function(){});
+try{ state.token = localStorage.getItem('cj_vip_token') || ''; }catch(e){ state.token = ''; }
+if(state.token){
+  api('/api/me').then(function(j){
+    state.me = j; state.blocks = 1; showDash(); renderAll(); schedule(8000);
+  }).catch(function(err){
+    if(err.status === 401){ showLogin(); }
+    else { showLogin(); }
+  });
+}
+})();
+</script>
+</body>
+</html>
