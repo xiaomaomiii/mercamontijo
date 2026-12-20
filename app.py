@@ -1,0 +1,833 @@
+# -*- coding: utf-8 -*-
+"""CJ 会员中心（Render 云端服务）
+
+- 顾客端：卡号 + 密码登录，查看积分 / 储值 / 流水 / 电子会员码，自助积分兑换储值。
+- 门店端：pda_server 定时把凌扬会员快照推上来；本服务再拉取待处理的兑换请求。
+- 存储：GitHub 私有仓库（Contents API）当硬盘，data/*.json 为唯一持久化数据。
+- 只用 Python 标准库，Render 免费 Web Service 直接 `python app.py` 即可。
+"""
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+# ---------------- 配置（全部走 Render 环境变量） ----------------
+PORT = int(os.environ.get('PORT', '10000') or 10000)
+GITHUB_TOKEN = (os.environ.get('GITHUB_TOKEN') or '').strip()
+GITHUB_REPO = (os.environ.get('GITHUB_REPO') or 'xiaomaomiii/mercamontijo').strip()
+GITHUB_BRANCH = (os.environ.get('GITHUB_BRANCH') or 'main').strip()
+SYNC_KEY = (os.environ.get('SYNC_KEY') or '').strip()
+SESSION_SECRET = (os.environ.get('SESSION_SECRET') or '').strip()
+if not SESSION_SECRET:
+    SESSION_SECRET = secrets.token_hex(32)
+    print('WARN: SESSION_SECRET 未设置，本次进程使用随机密钥（重启后顾客需重新登录）', flush=True)
+TOKEN_TTL = int(os.environ.get('VIP_TOKEN_TTL', str(7 * 24 * 3600)))
+REDEEM_RATE = float(os.environ.get('VIP_REDEEM_RATE', '100') or 100)   # 多少积分换 1 欧元
+REDEEM_EUR = float(os.environ.get('VIP_REDEEM_EUR', '1.00') or 1.00)   # 每份兑换的欧元
+STORE_NAME = (os.environ.get('VIP_STORE_NAME') or 'CJ').strip()[:40]
+GITHUB_API = 'https://api.github.com'
+GH_TIMEOUT = 25
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB_DIR = os.path.join(HERE, 'web')
+
+FILES = {
+    'members': ('data/members.json',
+                {'schema': 1, 'updated': 0, 'store': {'name': STORE_NAME}, 'members': {}}),
+    'auth': ('data/auth.json', {'schema': 1, 'updated': 0, 'auth': {}}),
+    'flows': ('data/flows.json', {'schema': 1, 'updated': 0, 'flows': {}}),
+    'redeems': ('data/redeems.json', {'schema': 1, 'updated': 0, 'seq': 0, 'requests': []}),
+}
+
+CARD_RE = re.compile(r'^[0-9A-Za-z_-]{4,30}$')
+
+
+def _now():
+    return int(time.time())
+
+
+def _ts():
+    return time.strftime('%Y-%m-%d %H:%M:%S')
+
+
+def _log(*a):
+    try:
+        print(time.strftime('%Y-%m-%d %H:%M:%S'), *a, flush=True)
+    except Exception:
+        pass
+
+
+# ---------------- GitHub Contents API 存储 ----------------
+class GitHubError(Exception):
+    pass
+
+
+def _gh_call(method, path, payload=None):
+    url = GITHUB_API + path
+    headers = {
+        'Authorization': 'Bearer ' + GITHUB_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'CJ-VIP-Cloud/1.0',
+    }
+    data = None
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+        headers['Content-Type'] = 'application/json; charset=utf-8'
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=GH_TIMEOUT) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        body = b''
+        try:
+            body = e.read()
+        except Exception:
+            pass
+        if e.code == 404:
+            return 404, body
+        msg = ''
+        try:
+            msg = json.loads(body.decode('utf-8', 'replace')).get('message', '')
+        except Exception:
+            msg = body.decode('utf-8', 'replace')[:200]
+        raise GitHubError('GitHub %s %s -> %s %s' % (method, path, e.code, msg))
+    except Exception as e:
+        raise GitHubError('GitHub 网络错误: %s' % str(e)[:200])
+
+
+def _gh_get_file(path):
+    if not GITHUB_TOKEN:
+        raise GitHubError('GITHUB_TOKEN 未配置')
+    p = '/repos/%s/contents/%s?ref=%s' % (GITHUB_REPO, path, GITHUB_BRANCH)
+    code, body = _gh_call('GET', p)
+    if code == 404:
+        return None, None
+    obj = json.loads(body.decode('utf-8'))
+    content = base64.b64decode(obj.get('content') or '')
+    return content.decode('utf-8'), obj.get('sha') or ''
+
+
+def _gh_put_file(path, text, sha, message):
+    payload = {
+        'message': message[:200],
+        'content': base64.b64encode(text.encode('utf-8')).decode('ascii'),
+        'branch': GITHUB_BRANCH,
+    }
+    if sha:
+        payload['sha'] = sha
+    p = '/repos/%s/contents/%s' % (GITHUB_REPO, path)
+    code, body = _gh_call('PUT', p, payload)
+    try:
+        r = json.loads(body.decode('utf-8'))
+        new_sha = ((r.get('content') or {}).get('sha')) or ''
+    except Exception:
+        new_sha = ''
+    return new_sha
+
+
+class Store(object):
+    """内存缓存 + GitHub 持久化。免费版只有一个实例，所有写操作在锁内完成。"""
+
+    def __init__(self):
+        self.lock = threading.RLock()
+        self.loaded = False
+        self.loading = False
+        self.data = {}
+        self.raws = {}
+        self.shas = {}
+        for k, (_p, d) in FILES.items():
+            self.data[k] = json.loads(json.dumps(d))
+
+    def ensure_loaded(self):
+        if self.loaded:
+            return
+        with self.lock:
+            if self.loaded:
+                return
+            last = None
+            for _ in range(3):
+                try:
+                    new_data, new_raws, new_shas = {}, {}, {}
+                    for name, (path, default) in FILES.items():
+                        text, sha = _gh_get_file(path)
+                        if text is None:
+                            new_data[name] = json.loads(json.dumps(default))
+                            new_raws[name] = ''
+                            new_shas[name] = ''
+                        else:
+                            obj = json.loads(text)
+                            if not isinstance(obj, dict):
+                                raise GitHubError('数据文件格式错误: ' + path)
+                            new_data[name] = obj
+                            new_raws[name] = self._serialize(obj)
+                            new_shas[name] = sha
+                    self.data = new_data
+                    self.raws = new_raws
+                    self.shas = new_shas
+                    self.loaded = True
+                    _log('GitHub 数据已加载', GITHUB_REPO, {k: len(self.raws[k]) for k in self.raws})
+                    return
+                except Exception as e:
+                    last = e
+                    time.sleep(0.8)
+            raise GitHubError('加载数据失败: %s' % last)
+
+    @staticmethod
+    def _serialize(obj):
+        return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1)
+
+    def _save_data(self, name, new_data, message):
+        """把 new_data 写到 GitHub 并更新缓存；内容没变则跳过（不产生 commit）。
+        顶层 updated 只是时间戳，不参与“内容是否变化”的比较，避免空跑产生提交。"""
+        old = self.data.get(name) or {}
+        a = {k: v for k, v in (old or {}).items() if k != 'updated'}
+        b = {k: v for k, v in (new_data or {}).items() if k != 'updated'}
+        if json.dumps(a, ensure_ascii=False, sort_keys=True) == json.dumps(b, ensure_ascii=False, sort_keys=True):
+            return False
+        new_data = dict(new_data)
+        new_data['updated'] = _now()
+        text = self._serialize(new_data)
+        if not GITHUB_TOKEN:
+            raise GitHubError('GITHUB_TOKEN 未配置')
+        path = FILES[name][0]
+        sha = self.shas.get(name) or ''
+        last_err = None
+        for attempt in range(4):
+            try:
+                new_sha = _gh_put_file(path, text, sha, message)
+                self.data[name] = new_data
+                self.raws[name] = text
+                if new_sha:
+                    self.shas[name] = new_sha
+                return True
+            except GitHubError as e:
+                last_err = e
+                s = str(e)
+                # sha 冲突（仓库被外部改动）→ 取最新 sha 重试
+                if '409' in s or '422' in s or 'sha' in s.lower():
+                    try:
+                        _t, latest_sha = _gh_get_file(path)
+                        sha = latest_sha or ''
+                    except Exception:
+                        pass
+                    time.sleep(0.4 + attempt * 0.3)
+                    continue
+                time.sleep(0.6 + attempt * 0.5)
+        raise last_err or GitHubError('保存数据失败: ' + path)
+
+    def _get(self, name):
+        return self.data.get(name) or {}
+
+    # ---- 门店同步 ----
+    def push(self, payload):
+        if not isinstance(payload, dict):
+            raise ValueError('payload')
+        members_in = payload.get('members')
+        auth_in = payload.get('auth')
+        flows_in = payload.get('flows')
+        store_in = payload.get('store') if isinstance(payload.get('store'), dict) else {}
+        if not isinstance(members_in, list) or len(members_in) > 50000:
+            raise ValueError('members')
+        if not isinstance(auth_in, dict) or len(auth_in) > 50000:
+            raise ValueError('auth')
+        if not isinstance(flows_in, dict):
+            raise ValueError('flows')
+        cleaned_members = {}
+        for m in members_in:
+            if not isinstance(m, dict):
+                continue
+            card = str(m.get('card') or '').strip()
+            if not CARD_RE.match(card):
+                continue
+            try:
+                h = int(m.get('h') or 0)
+            except Exception:
+                h = 0
+            def num(k, nd=2):
+                try:
+                    return round(float(m.get(k) or 0), nd)
+                except Exception:
+                    return 0.0
+            cleaned_members[card] = {
+                'h': h, 'card': card,
+                'name': str(m.get('name') or '').strip()[:120],
+                'phone': str(m.get('phone') or '').strip()[:100],
+                'kl': int(m.get('kl') or 0),
+                'kl_name': str(m.get('kl_name') or '').strip()[:60],
+                'points': num('points'), 'balance': num('balance'),
+                'spent': num('spent'),
+                'created': str(m.get('created') or '')[:19],
+                'void': int(m.get('void') or 0),
+            }
+        cleaned_auth = {}
+        for card, rec in auth_in.items():
+            card = str(card or '').strip()
+            if not CARD_RE.match(card) or not isinstance(rec, dict):
+                continue
+            salt = str(rec.get('salt') or '').strip()
+            hsh = str(rec.get('hash') or '').strip()
+            if not salt or not hsh or len(salt) > 80 or len(hsh) > 200:
+                continue
+            try:
+                bytes.fromhex(salt)
+            except Exception:
+                continue
+            cleaned_auth[card] = {'v': 1, 'salt': salt, 'hash': hsh,
+                                  'updated': str(rec.get('updated') or '')[:19]}
+        cleaned_flows = {}
+        for card, f in flows_in.items():
+            card = str(card or '').strip()
+            if not CARD_RE.match(card) or not isinstance(f, dict):
+                continue
+            item = {}
+            for key in ('points', 'czk'):
+                arr = f.get(key)
+                item[key] = list(arr)[:60] if isinstance(arr, list) else []
+            cleaned_flows[card] = item
+
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('members')
+            old_members = old.get('members') if isinstance(old.get('members'), dict) else {}
+            if not cleaned_members and old_members:
+                raise ValueError('refuse_empty_members')
+            old_auth = self._get('auth').get('auth') or {}
+            if not cleaned_auth and old_auth:
+                raise ValueError('refuse_empty_auth')
+            t = _now()
+            new_members = {
+                'schema': 1, 'updated': t,
+                'store': {'name': str(store_in.get('name') or STORE_NAME)[:40]},
+                'members': cleaned_members,
+            }
+            new_auth = {'schema': 1, 'updated': t, 'auth': cleaned_auth}
+            new_flows = {'schema': 1, 'updated': t, 'flows': cleaned_flows}
+            changed = []
+            if self._save_data('members', new_members, 'vip: sync members'):
+                changed.append('members')
+            if self._save_data('auth', new_auth, 'vip: sync auth'):
+                changed.append('auth')
+            if self._save_data('flows', new_flows, 'vip: sync flows'):
+                changed.append('flows')
+            return {'changed': changed, 'members': len(cleaned_members),
+                    'auth': len(cleaned_auth), 'ts': t}
+
+    def pending_redeems(self):
+        with self.lock:
+            self.ensure_loaded()
+            reqs = self._get('redeems').get('requests') or []
+            return [dict(r) for r in reqs if isinstance(r, dict) and r.get('status') == 'pending']
+
+    def ack_redeem(self, rid, ok, note=''):
+        rid = str(rid or '').strip()
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('redeems')
+            reqs = [dict(r) for r in (old.get('requests') or []) if isinstance(r, dict)]
+            hit = None
+            for r in reqs:
+                if str(r.get('id')) == rid:
+                    hit = r
+                    break
+            if hit is None:
+                raise ValueError('request_not_found')
+            if hit.get('status') == 'pending':
+                hit['status'] = 'done' if ok else 'failed'
+                hit['processed_at'] = _ts()
+                hit['note'] = str(note or '')[:200]
+                new = dict(old)
+                new['requests'] = reqs
+                new['updated'] = _now()
+                # 只保留最近 4000 条，避免文件无限增长（pending 的一定保留）
+                pend = [r for r in reqs if r.get('status') == 'pending']
+                done = [r for r in reqs if r.get('status') != 'pending']
+                if len(done) > 4000:
+                    done = done[-4000:]
+                new['requests'] = pend + done
+                self._save_data('redeems', new, 'vip: ack redeem ' + rid)
+            return hit
+
+    # ---- 顾客端 ----
+    def member(self, card):
+        m = self._get('members').get('members') or {}
+        return m.get(card)
+
+    def auth_of(self, card):
+        a = self._get('auth').get('auth') or {}
+        return a.get(card)
+
+    def member_flows(self, card):
+        f = self._get('flows').get('flows') or {}
+        x = f.get(card) or {}
+        return {'points': list(x.get('points') or [])[:40],
+                'czk': list(x.get('czk') or [])[:40]}
+
+    def redeems_of(self, card):
+        reqs = self._get('redeems').get('requests') or []
+        mine = [dict(r) for r in reqs if isinstance(r, dict) and str(r.get('card')) == card]
+        mine.sort(key=lambda r: r.get('created_ts') or 0, reverse=True)
+        return mine[:20]
+
+    def add_redeem(self, card, blocks):
+        try:
+            blocks = int(blocks)
+        except Exception:
+            raise ValueError('bad_blocks')
+        if blocks < 1 or blocks > 100:
+            raise ValueError('bad_blocks')
+        points = round(blocks * REDEEM_RATE, 2)
+        amount = round(blocks * REDEEM_EUR, 2)
+        with self.lock:
+            self.ensure_loaded()
+            m = self.member(card)
+            if not m or int(m.get('void') or 0) != 0:
+                raise ValueError('member_missing')
+            cur_points = float(m.get('points') or 0)
+            reqs = [dict(r) for r in (self._get('redeems').get('requests') or []) if isinstance(r, dict)]
+            pending_pts = sum(float(r.get('points') or 0) for r in reqs
+                              if r.get('card') == card and r.get('status') == 'pending')
+            avail = round(cur_points - pending_pts, 2)
+            if avail + 1e-9 < points:
+                raise ValueError('insufficient')
+            # 防连点：同一会员 8 秒内相同积分的待处理请求直接复用
+            for r in reqs:
+                if (r.get('card') == card and r.get('status') == 'pending'
+                        and abs(float(r.get('points') or 0) - points) < 1e-9
+                        and (_now() - int(r.get('created_ts') or 0)) <= 8):
+                    return dict(r)
+            rid = 'R' + time.strftime('%y%m%d%H%M%S') + secrets.token_hex(3).upper()
+            req = {
+                'id': rid, 'card': card, 'h': int(m.get('h') or 0),
+                'points': points, 'amount': amount,
+                'blocks': blocks, 'status': 'pending',
+                'created': _ts(), 'created_ts': _now(), 'source': 'web',
+            }
+            reqs.append(req)
+            new = dict(self._get('redeems'))
+            new['seq'] = int(new.get('seq') or 0) + 1
+            new['requests'] = reqs
+            new['updated'] = _now()
+            self._save_data('redeems', new, 'vip: redeem request ' + rid)
+            return dict(req)
+
+
+STORE = Store()
+
+
+def current_store_name():
+    try:
+        m = STORE._get('members') or {}
+        s = m.get('store') if isinstance(m.get('store'), dict) else {}
+        return str(s.get('name') or STORE_NAME).strip()[:40] or STORE_NAME
+    except Exception:
+        return STORE_NAME
+
+
+# ---------------- 登录令牌 / 密码校验 ----------------
+def _b64u(b):
+    return base64.urlsafe_b64encode(b).decode('ascii').rstrip('=')
+
+
+def _unb64u(s):
+    return base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
+
+
+def make_token(card):
+    payload = json.dumps({'c': card, 'exp': _now() + TOKEN_TTL, 'n': secrets.token_hex(4)},
+                         separators=(',', ':')).encode('utf-8')
+    body = _b64u(payload)
+    sig = hmac.new(SESSION_SECRET.encode('utf-8'), body.encode('ascii'), hashlib.sha256).digest()
+    return body + '.' + _b64u(sig)
+
+
+def read_token(tok):
+    try:
+        body, sig = (tok or '').split('.', 1)
+        want = _b64u(hmac.new(SESSION_SECRET.encode('utf-8'), body.encode('ascii'),
+                              hashlib.sha256).digest())
+        if not hmac.compare_digest(sig, want):
+            return ''
+        payload = json.loads(_unb64u(body).decode('utf-8'))
+        if int(payload.get('exp') or 0) < _now():
+            return ''
+        card = str(payload.get('c') or '')
+        return card if CARD_RE.match(card) else ''
+    except Exception:
+        return ''
+
+
+def verify_pwd(pwd, rec):
+    try:
+        salt = str(rec.get('salt') or '')
+        hsh = str(rec.get('hash') or '')
+        if not salt or not hsh:
+            return False
+        dk = hashlib.pbkdf2_hmac('sha256', (pwd or '').encode('utf-8'),
+                                 bytes.fromhex(salt), 200000)
+        return hmac.compare_digest(dk.hex(), hsh)
+    except Exception:
+        return False
+
+
+class LoginLimiter(object):
+    def __init__(self, limit=10, window=600):
+        self.lock = threading.Lock()
+        self.data = {}
+        self.limit = limit
+        self.window = window
+
+    def blocked(self, key):
+        now = time.time()
+        with self.lock:
+            arr = [t for t in self.data.get(key, []) if now - t < self.window]
+            self.data[key] = arr
+            return len(arr) >= self.limit
+
+    def fail(self, key):
+        now = time.time()
+        with self.lock:
+            arr = [t for t in self.data.get(key, []) if now - t < self.window]
+            arr.append(now)
+            self.data[key] = arr
+            if len(self.data) > 5000:
+                for k in list(self.data.keys())[:1000]:
+                    if not self.data.get(k):
+                        self.data.pop(k, None)
+
+    def ok(self, key):
+        with self.lock:
+            self.data.pop(key, None)
+
+
+LIMITER = LoginLimiter()
+
+
+def _norm_card(v):
+    s = str(v or '').strip()
+    return re.sub(r'[\s\-]', '', s)
+
+
+# ---------------- HTTP 服务 ----------------
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+    server_version = 'CJVIP/1.0'
+    sys_version = ''
+    timeout = 60
+
+    def log_message(self, fmt, *args):
+        # 不打查询串/请求头/请求体，避免任何凭据进日志
+        try:
+            _log('%s %s' % (self.command, self.path.split('?', 1)[0]))
+        except Exception:
+            pass
+
+    def _send(self, status, body, ctype='application/json; charset=utf-8', extra=None):
+        if isinstance(body, str):
+            body = body.encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('X-Frame-Options', 'DENY')
+        if extra:
+            for k, v in extra.items():
+                self.send_header(k, v)
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except Exception:
+            pass
+
+    def _json(self, obj, status=200):
+        self._send(status, json.dumps(obj, ensure_ascii=False))
+
+    def _err(self, status, code, message=''):
+        self._json({'ok': False, 'error': code, 'message': message or code}, status)
+
+    def _body(self, maxlen=65536):
+        raw = getattr(self, '_raw_body', b'') or b''
+        if len(raw) > maxlen:
+            raise ValueError('too_large')
+        if not raw:
+            return {}
+        try:
+            obj = json.loads(raw.decode('utf-8'))
+        except Exception:
+            raise ValueError('bad_json')
+        if not isinstance(obj, dict):
+            raise ValueError('bad_json')
+        return obj
+
+    def _auth_card(self):
+        h = self.headers.get('Authorization') or ''
+        if h.lower().startswith('bearer '):
+            return read_token(h[7:].strip())
+        return ''
+
+    def _sync_ok(self):
+        if not SYNC_KEY:
+            return False
+        key = self.headers.get('X-Sync-Key') or ''
+        return bool(key) and hmac.compare_digest(key, SYNC_KEY)
+
+    def _client_ip(self):
+        xff = (self.headers.get('X-Forwarded-For') or '').split(',')[0].strip()
+        if xff:
+            return xff[:60]
+        try:
+            return self.client_address[0]
+        except Exception:
+            return '-'
+
+    def _static(self, rel, ctype):
+        full = os.path.normpath(os.path.join(WEB_DIR, rel))
+        if not full.startswith(os.path.normpath(WEB_DIR) + os.sep) or not os.path.isfile(full):
+            return False
+        with open(full, 'rb') as f:
+            data = f.read()
+        extra = None
+        if ctype.startswith('text/html'):
+            extra = {
+                'Content-Security-Policy': ("default-src 'self'; img-src 'self' data:; "
+                                            "style-src 'self' 'unsafe-inline'; "
+                                            "script-src 'self' 'unsafe-inline'; "
+                                            "connect-src 'self'; base-uri 'none'; form-action 'self'"),
+                'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+            }
+        self._send(200, data, ctype, extra)
+        return True
+
+    def _me_payload(self, card):
+        STORE.ensure_loaded()
+        m = STORE.member(card)
+        if not m or int(m.get('void') or 0) != 0:
+            return None
+        redeems = STORE.redeems_of(card)
+        pending = [r for r in redeems if r.get('status') == 'pending']
+        pending_pts = round(sum(float(r.get('points') or 0) for r in pending), 2)
+        points = round(float(m.get('points') or 0), 2)
+        data = {
+            'ok': True,
+            'member': {
+                'card': card, 'name': m.get('name') or '',
+                'kl': m.get('kl') or 0, 'kl_name': m.get('kl_name') or '',
+                'created': m.get('created') or '',
+                'points': points,
+                'balance': round(float(m.get('balance') or 0), 2),
+                'spent': round(float(m.get('spent') or 0), 2),
+            },
+            'pending_points': pending_pts,
+            'available_points': max(0.0, round(points - pending_pts, 2)),
+            'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR},
+            'flows': STORE.member_flows(card),
+            'redeems': redeems[:12],
+            'store': {'name': current_store_name()},
+            'updated': STORE._get('members').get('updated') or 0,
+            'server_time': _now(),
+        }
+        return data
+
+    def do_GET(self):
+        try:
+            path = self.path.split('?', 1)[0]
+            if path in ('/', '/index.html'):
+                if self._static('index.html', 'text/html; charset=utf-8'):
+                    return
+                return self._err(404, 'not_found')
+            if path == '/favicon.ico':
+                return self._send(204, b'', 'image/x-icon')
+            if path == '/vendor/JsBarcode.all.min.js':
+                if self._static(os.path.join('vendor', 'JsBarcode.all.min.js'),
+                                'application/javascript; charset=utf-8'):
+                    return
+                return self._err(404, 'not_found')
+            if path == '/health':
+                return self._json({'ok': True, 't': _now()})
+            if path == '/api/ping':
+                return self._json({'ok': True, 't': _now()})
+            if path == '/api/config':
+                try:
+                    STORE.ensure_loaded()
+                except Exception:
+                    pass
+                return self._json({'ok': True, 'store': {'name': current_store_name()},
+                                   'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR}})
+            if path == '/api/me':
+                card = self._auth_card()
+                if not card:
+                    return self._err(401, 'unauthorized')
+                try:
+                    payload = self._me_payload(card)
+                except Exception as e:
+                    _log('me error:', str(e)[:200])
+                    return self._err(503, 'service_unavailable')
+                if payload is None:
+                    return self._err(401, 'unauthorized')
+                return self._json(payload)
+            if path == '/api/sync/pull':
+                if not self._sync_ok():
+                    return self._err(403, 'forbidden')
+                try:
+                    pending = STORE.pending_redeems()
+                except Exception as e:
+                    _log('pull error:', str(e)[:200])
+                    return self._err(503, 'service_unavailable', str(e)[:160])
+                return self._json({'ok': True, 'pending': pending, 't': _now()})
+            return self._err(404, 'not_found')
+        except Exception as e:
+            _log('GET error:', repr(e)[:200])
+            try:
+                self._err(500, 'server_error')
+            except Exception:
+                pass
+
+    def do_POST(self):
+        try:
+            # v1.42: 先完整读取请求体再路由/鉴权，避免 403/401 提前返回时残留字节污染 keep-alive 连接
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+            except Exception:
+                n = 0
+            if n < 0 or n > 8 * 1024 * 1024:
+                self.close_connection = True
+                return self._err(413, 'too_large')
+            self._raw_body = self.rfile.read(n) if n else b''
+            path = self.path.split('?', 1)[0]
+            if path == '/api/login':
+                return self._login()
+            if path == '/api/redeem':
+                return self._redeem()
+            if path == '/api/sync/push':
+                return self._sync_push()
+            if path == '/api/sync/ack':
+                return self._sync_ack()
+            if path == '/api/logout':
+                return self._json({'ok': True})
+            return self._err(404, 'not_found')
+        except ValueError as e:
+            code = str(e) if str(e) in ('too_large', 'bad_json') else 'bad_request'
+            try:
+                self._err(400, code)
+            except Exception:
+                pass
+        except Exception as e:
+            _log('POST error:', repr(e)[:200])
+            try:
+                self._err(500, 'server_error')
+            except Exception:
+                pass
+
+    def _login(self):
+        body = self._body(8192)
+        card = _norm_card(body.get('card'))
+        pwd = str(body.get('password') or '')
+        if not card or not pwd or len(card) > 30 or len(pwd) > 64:
+            return self._err(400, 'bad_input')
+        ip = self._client_ip()
+        rkey = ip + '|' + card
+        if LIMITER.blocked(rkey):
+            return self._err(429, 'too_many_tries')
+        try:
+            STORE.ensure_loaded()
+        except Exception as e:
+            _log('login store error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        m = STORE.member(card)
+        rec = STORE.auth_of(card)
+        if not m or int(m.get('void') or 0) != 0 or not rec:
+            LIMITER.fail(rkey)
+            time.sleep(0.35)
+            return self._err(401, 'bad_login')
+        if not verify_pwd(pwd, rec):
+            LIMITER.fail(rkey)
+            time.sleep(0.35)
+            return self._err(401, 'bad_login')
+        LIMITER.ok(rkey)
+        tok = make_token(card)
+        # 简化：直接在同一次响应带 me 数据
+        data = None
+        try:
+            data = self._me_payload(card)
+        except Exception:
+            data = None
+        return self._json({'ok': True, 'token': tok, 'me': data})
+
+    def _redeem(self):
+        card = self._auth_card()
+        if not card:
+            return self._err(401, 'unauthorized')
+        body = self._body(4096)
+        try:
+            STORE.ensure_loaded()
+            req = STORE.add_redeem(card, body.get('blocks'))
+        except ValueError as e:
+            code = str(e)
+            if code in ('bad_blocks', 'insufficient', 'member_missing'):
+                return self._err(400, code)
+            raise
+        except Exception as e:
+            _log('redeem error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        try:
+            data = self._me_payload(card)
+        except Exception:
+            data = None
+        return self._json({'ok': True, 'request': req, 'me': data})
+
+    def _sync_push(self):
+        if not self._sync_ok():
+            return self._err(403, 'forbidden')
+        body = self._body(8 * 1024 * 1024)
+        try:
+            res = STORE.push(body)
+        except ValueError as e:
+            return self._err(400, str(e))
+        except Exception as e:
+            _log('push error:', str(e)[:240])
+            return self._err(503, 'service_unavailable', str(e)[:160])
+        return self._json({'ok': True, **res})
+
+    def _sync_ack(self):
+        if not self._sync_ok():
+            return self._err(403, 'forbidden')
+        body = self._body(16384)
+        try:
+            hit = STORE.ack_redeem(body.get('id'), bool(body.get('ok')), body.get('note') or '')
+        except ValueError as e:
+            return self._err(404 if str(e) == 'request_not_found' else 400, str(e))
+        except Exception as e:
+            _log('ack error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        return self._json({'ok': True, 'request': hit})
+
+
+def main():
+    print('CJ VIP cloud starting on 0.0.0.0:%d | repo=%s | sync_key=%s' % (
+        PORT, GITHUB_REPO, 'on' if SYNC_KEY else 'OFF'), flush=True)
+    try:
+        STORE.ensure_loaded()
+    except Exception as e:
+        print('WARN: 启动时加载 GitHub 数据失败，将在首个请求重试: %s' % str(e)[:200], flush=True)
+    srv = ThreadingHTTPServer(('0.0.0.0', PORT), Handler)
+    srv.daemon_threads = True
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+
+
+if __name__ == '__main__':
+    main()
