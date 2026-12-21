@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """MERCAMONTIJO 会员中心（Render 云端服务）
 
-- 顾客端：卡号 + 密码登录，查看积分 / 储值 / 流水 / 电子会员码，自助积分兑换储值。
+- 顾客端：卡号 / 手机号 / 邮箱 + 密码登录；首次用店员给的初始密码登录必须设置新密码；查看积分 / 储值 / 流水 / 电子会员码，自助积分兑换储值。
 - 门店端：pda_server 定时把凌扬会员快照推上来；本服务再拉取待处理的兑换请求。
 - 存储：GitHub 私有仓库（Contents API）当硬盘，data/*.json 为唯一持久化数据。
 - 只用 Python 标准库，Render 免费 Web Service 直接 `python app.py` 即可。
@@ -273,6 +273,8 @@ class Store(object):
                 'h': h, 'card': card,
                 'name': str(m.get('name') or '').strip()[:120],
                 'phone': str(m.get('phone') or '').strip()[:100],
+                'idcard': str(m.get('idcard') or '').strip()[:30],
+                'email': str(m.get('email') or '').strip().lower()[:120],
                 'kl': int(m.get('kl') or 0),
                 'kl_name': str(m.get('kl_name') or '').strip()[:60],
                 'points': num('points'), 'balance': num('balance'),
@@ -294,6 +296,7 @@ class Store(object):
             except Exception:
                 continue
             cleaned_auth[card] = {'v': 1, 'salt': salt, 'hash': hsh,
+                                  'must_change': 1 if int(rec.get('must_change') or 0) else 0,
                                   'updated': str(rec.get('updated') or '')[:19]}
         cleaned_flows = {}
         for card, f in flows_in.items():
@@ -312,16 +315,27 @@ class Store(object):
             old_members = old.get('members') if isinstance(old.get('members'), dict) else {}
             if not cleaned_members and old_members:
                 raise ValueError('refuse_empty_members')
-            old_auth = self._get('auth').get('auth') or {}
+            old_auth_data = self._get('auth') or {}
+            old_auth = old_auth_data.get('auth') or {}
             if not cleaned_auth and old_auth:
                 raise ValueError('refuse_empty_auth')
+            pending_auth = {}
+            for _c, _prec in (old_auth_data.get('pending_auth') or {}).items():
+                _c = str(_c or '').strip()
+                if CARD_RE.match(_c) and isinstance(_prec, dict):
+                    pending_auth[_c] = dict(_prec)
+            # 顾客已在网站改密、门店还没确认前：门店推来的旧密码不能覆盖云端新密码
+            for _c, _prec in pending_auth.items():
+                if _c not in cleaned_auth or not self._same_pwd(cleaned_auth.get(_c), _prec):
+                    cleaned_auth[_c] = dict(old_auth.get(_c) or _prec)
             t = _now()
             new_members = {
                 'schema': 1, 'updated': t,
                 'store': {'name': STORE_NAME},
                 'members': cleaned_members,
             }
-            new_auth = {'schema': 1, 'updated': t, 'auth': cleaned_auth}
+            new_auth = {'schema': 1, 'updated': t, 'auth': cleaned_auth,
+                        'pending_auth': pending_auth}
             new_flows = {'schema': 1, 'updated': t, 'flows': cleaned_flows}
             changed = []
             if self._save_data('members', new_members, 'vip: sync members'):
@@ -376,6 +390,112 @@ class Store(object):
     def auth_of(self, card):
         a = self._get('auth').get('auth') or {}
         return a.get(card)
+
+    @staticmethod
+    def _same_pwd(a, b):
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            return False
+        return (str(a.get('salt') or '') == str(b.get('salt') or '')
+                and str(a.get('hash') or '') == str(b.get('hash') or ''))
+
+    def find_login_members(self, ident):
+        """支持 卡号 / 手机号 / 邮箱 登录：返回候选 [(card, member), ...]（按匹配去重）。"""
+        raw = str(ident or '').strip()
+        if not raw:
+            return []
+        members = self._get('members').get('members') or {}
+        out, seen = [], set()
+
+        def add(card, m):
+            if card and card not in seen and isinstance(m, dict):
+                seen.add(card)
+                out.append((card, m))
+
+        key = _norm_card(raw)
+        if key:
+            add(key, members.get(key))
+        low = raw.lower()
+        if '@' in low:
+            for c, m in members.items():
+                if str(m.get('email') or '').strip().lower() == low:
+                    add(c, m)
+        dig = re.sub(r'\D', '', raw)
+        if len(dig) >= 6:
+            keys = {dig}
+            if len(dig) >= 9:
+                keys.add(dig[-9:])
+            for c, m in members.items():
+                pd = re.sub(r'\D', '', str(m.get('phone') or ''))
+                if not pd:
+                    continue
+                pk = {pd}
+                if len(pd) >= 9:
+                    pk.add(pd[-9:])
+                if keys & pk:
+                    add(c, m)
+        return out
+
+    def pending_auth_list(self):
+        with self.lock:
+            self.ensure_loaded()
+            pa = self._get('auth').get('pending_auth') or {}
+            out = []
+            for card, rec in pa.items():
+                card = str(card or '').strip()
+                if not CARD_RE.match(card) or not isinstance(rec, dict):
+                    continue
+                out.append({'card': card, 'v': 1,
+                            'salt': str(rec.get('salt') or ''),
+                            'hash': str(rec.get('hash') or ''),
+                            'must_change': 1 if int(rec.get('must_change') or 0) else 0,
+                            'updated': str(rec.get('updated') or '')[:19]})
+            return out
+
+    def ack_auth(self, cards):
+        if not isinstance(cards, list):
+            raise ValueError('bad_request')
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('auth') or {}
+            pa = dict(old.get('pending_auth') or {})
+            removed = []
+            for c in cards:
+                c = str(c or '').strip()
+                if c in pa:
+                    pa.pop(c, None)
+                    removed.append(c)
+            if not removed:
+                return []
+            new = dict(old)
+            new['pending_auth'] = pa
+            new['updated'] = _now()
+            self._save_data('auth', new, 'vip: ack auth ' + str(len(removed)))
+            return removed
+
+    def set_password(self, card, new_pwd):
+        """顾客在会员网站改密：写新哈希、清 must_change，并排队让门店同步到 t_pda_vip_auth。"""
+        card = str(card or '').strip()
+        if not CARD_RE.match(card):
+            raise ValueError('member_missing')
+        salt = secrets.token_hex(16)
+        hsh = hashlib.pbkdf2_hmac('sha256', new_pwd.encode('utf-8'),
+                                  bytes.fromhex(salt), 200000).hex()
+        rec = {'v': 1, 'salt': salt, 'hash': hsh, 'must_change': 0, 'updated': _ts()}
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('auth') or {}
+            auth = dict(old.get('auth') or {})
+            if card not in auth:
+                raise ValueError('member_missing')
+            auth[card] = dict(rec)
+            pa = dict(old.get('pending_auth') or {})
+            pa[card] = dict(rec)
+            new = dict(old)
+            new['auth'] = auth
+            new['pending_auth'] = pa
+            new['updated'] = _now()
+            self._save_data('auth', new, 'vip: password changed')
+            return dict(rec)
 
     def member_flows(self, card):
         f = self._get('flows').get('flows') or {}
@@ -619,6 +739,14 @@ class Handler(BaseHTTPRequestHandler):
             return read_token(h[7:].strip())
         return ''
 
+    def _must_change(self, card):
+        try:
+            STORE.ensure_loaded()
+            rec = STORE.auth_of(card) or {}
+            return bool(int(rec.get('must_change') or 0))
+        except Exception:
+            return False
+
     def _sync_ok(self):
         if not SYNC_KEY:
             return False
@@ -745,6 +873,8 @@ class Handler(BaseHTTPRequestHandler):
                 card = self._auth_card()
                 if not card:
                     return self._err(401, 'unauthorized')
+                if self._must_change(card):
+                    return self._err(403, 'must_change_password')
                 try:
                     payload = self._me_payload(card)
                 except Exception as e:
@@ -758,10 +888,12 @@ class Handler(BaseHTTPRequestHandler):
                     return self._err(403, 'forbidden')
                 try:
                     pending = STORE.pending_redeems()
+                    pending_auth = STORE.pending_auth_list()
                 except Exception as e:
                     _log('pull error:', str(e)[:200])
                     return self._err(503, 'service_unavailable', str(e)[:160])
-                return self._json({'ok': True, 'pending': pending, 't': _now()})
+                return self._json({'ok': True, 'pending': pending,
+                                   'pending_auth': pending_auth, 't': _now()})
             return self._err(404, 'not_found')
         except Exception as e:
             _log('GET error:', repr(e)[:200])
@@ -786,6 +918,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._login()
             if path == '/api/redeem':
                 return self._redeem()
+            if path == '/api/change_password':
+                return self._change_password()
             if path == '/api/sync/push':
                 return self._sync_push()
             if path == '/api/sync/ack':
@@ -808,12 +942,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def _login(self):
         body = self._body(8192)
-        card = _norm_card(body.get('card'))
+        ident = str(body.get('login') or body.get('card') or body.get('identifier') or '').strip()
         pwd = str(body.get('password') or '')
-        if not card or not pwd or len(card) > 30 or len(pwd) > 64:
+        if not ident or not pwd or len(ident) > 100 or len(pwd) > 64:
             return self._err(400, 'bad_input')
         ip = self._client_ip()
-        rkey = ip + '|' + card
+        rkey = ip + '|' + ident.lower()
         if LIMITER.blocked(rkey):
             return self._err(429, 'too_many_tries')
         try:
@@ -821,30 +955,68 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             _log('login store error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
-        m = STORE.member(card)
-        rec = STORE.auth_of(card)
-        if not m or int(m.get('void') or 0) != 0 or not rec:
-            LIMITER.fail(rkey)
-            time.sleep(0.35)
-            return self._err(401, 'bad_login')
-        if not verify_pwd(pwd, rec):
+        card = ''
+        for c, m in STORE.find_login_members(ident):
+            if not CARD_RE.match(c) or int(m.get('void') or 0) != 0:
+                continue
+            rec = STORE.auth_of(c)
+            if rec and verify_pwd(pwd, rec):
+                card = c
+                break
+        if not card:
             LIMITER.fail(rkey)
             time.sleep(0.35)
             return self._err(401, 'bad_login')
         LIMITER.ok(rkey)
+        rec = STORE.auth_of(card) or {}
         tok = make_token(card)
-        # 简化：直接在同一次响应带 me 数据
+        if int(rec.get('must_change') or 0):
+            return self._json({'ok': True, 'token': tok, 'must_change': True, 'card': card})
         data = None
         try:
             data = self._me_payload(card)
         except Exception:
             data = None
-        return self._json({'ok': True, 'token': tok, 'me': data})
+        return self._json({'ok': True, 'token': tok, 'must_change': False, 'me': data})
+
+    def _change_password(self):
+        card = self._auth_card()
+        if not card:
+            return self._err(401, 'unauthorized')
+        body = self._body(4096)
+        newp = str(body.get('new_password') or body.get('password') or '').strip()
+        if len(newp) < 6 or len(newp) > 20:
+            return self._err(400, 'weak_password')
+        try:
+            STORE.ensure_loaded()
+        except Exception as e:
+            _log('chpwd store error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        cur = STORE.auth_of(card)
+        if not cur:
+            return self._err(401, 'unauthorized')
+        if verify_pwd(newp, cur):
+            return self._err(400, 'same_password')
+        try:
+            STORE.set_password(card, newp)
+        except ValueError as e:
+            return self._err(400, str(e))
+        except Exception as e:
+            _log('chpwd save error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        data = None
+        try:
+            data = self._me_payload(card)
+        except Exception:
+            data = None
+        return self._json({'ok': True, 'me': data})
 
     def _redeem(self):
         card = self._auth_card()
         if not card:
             return self._err(401, 'unauthorized')
+        if self._must_change(card):
+            return self._err(403, 'must_change_password')
         body = self._body(4096)
         try:
             STORE.ensure_loaded()
@@ -881,7 +1053,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(403, 'forbidden')
         body = self._body(16384)
         try:
-            hit = STORE.ack_redeem(body.get('id'), bool(body.get('ok')), body.get('note') or '')
+            hit = None
+            handled = False
+            if body.get('id'):
+                hit = STORE.ack_redeem(body.get('id'), bool(body.get('ok')), body.get('note') or '')
+                handled = True
+            if isinstance(body.get('auth'), list):
+                STORE.ack_auth(body.get('auth'))
+                handled = True
+            if not handled:
+                return self._err(400, 'bad_request')
         except ValueError as e:
             return self._err(404 if str(e) == 'request_not_found' else 400, str(e))
         except Exception as e:
