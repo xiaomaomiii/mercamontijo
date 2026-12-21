@@ -155,14 +155,16 @@ button{cursor:pointer}
 .mc-name{position:relative;z-index:1;font-family:var(--serif);font-size:24px;font-weight:700;margin:12px 0 4px;letter-spacing:.3px;word-break:break-word;line-height:1.2}
 .mc-cardno{position:relative;z-index:1;font-family:var(--mono);font-size:13.5px;letter-spacing:2px;color:rgba(253,248,236,.82)}
 .mc-bottom{position:relative;z-index:1;display:flex;gap:28px;align-items:flex-end;margin-top:20px}
-.mc-stat span{display:block;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(253,248,236,.58);margin-bottom:4px}
-.mc-stat b{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.3px;line-height:1}
+.mc-stat > span{display:block;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(253,248,236,.58);margin-bottom:4px}
+.mc-stat b{display:inline-block;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.3px;line-height:1;white-space:nowrap}
+.mc-stat b span{font-size:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0;text-transform:none;display:inline}
 .mc-stat b small{font-family:var(--sans);font-size:12px;font-weight:600;opacity:.7;margin-inline-start:3px}
 
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 12px 12px;box-shadow:0 8px 22px rgba(19,32,25,.045)}
-.stat span{display:block;font-size:10.5px;color:var(--sub);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block;word-break:break-word;color:var(--ink)}
+.stat > span{display:block;font-size:10.5px;color:var(--sub);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block;white-space:nowrap;color:var(--ink)}
+.stat b span{font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
 .stat b small{font-size:11px;font-weight:600;color:var(--sub);margin-inline-start:2px}
 .stat.accent{background:linear-gradient(160deg,#f2faf6,#fffdf9);border-color:#d9ece3}
 .stat.accent b{color:var(--green)}
