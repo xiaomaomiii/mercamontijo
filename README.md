@@ -1,11 +1,13 @@
-# CJ 会员中心（GitHub + Render）
+# MERCAMONTIJO 会员中心（GitHub + Render）
 
-凌扬收银系统的会员积分 / 储值云端页面。Render 免费 Web Service 跑服务，GitHub 私有仓库当磁盘，
+MERCAMONTIJO 的会员积分 / 储值云端页面。Render 免费 Web Service 跑服务，GitHub 私有仓库当磁盘，
 门店的 `pda_server.exe` 主动外连做双向同步（门店不需要公网 IP）。
 
-仓库分工：`xiaomaomiii/mercamontijo`（公开，仅代码，供 Render 拉取）+
-`xiaomaomiii/mercamontijo-data`（私有，存放会员与流水数据，由 `GITHUB_REPO` 指定）。
-线上地址：`https://lypos-vip-qxfd.onrender.com`。
+- 品牌：**MERCAMONTIJO**（Bazar Center · Venta Directa），页面不显示 CJ/JD。
+- 仓库分工：`xiaomaomiii/mercamontijo`（公开，仅代码，供 Render 拉取）+
+  `xiaomaomiii/mercamontijo-data`（私有，存放会员与流水数据，由 `GITHUB_REPO` 指定）。
+- 线上地址：`https://lypos-vip-qxfd.onrender.com`（改名不会改变 onrender.com 子域名；新服务地址见 Render 控制台）。
+- 页面语言（10 种，自动识别浏览器语言并记忆）：Español、English、中文、हिन्दी、اردو、العربية、Français、Português、Română、Русский（阿拉伯语/乌尔都语自动 RTL）。
 
 ## 功能
 
@@ -14,44 +16,35 @@
 - 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
 
-## Render 部署
+## 环境变量（Render）
 
-1. Render 控制台 → **New → Blueprint** → 选本仓库 `xiaomaomiii/mercamontijo`，Render 会读取根目录的 `render.yaml`。
-2. 部署时按提示填写两个 `sync: false` 环境变量：
-   - `GITHUB_TOKEN`：有私有数据仓库 `mercamontijo-data` Contents 读写权限的 GitHub 令牌（建议 Fine-grained PAT，只授权该仓库 Contents: Read and write）。
-   - `SYNC_KEY`：门店和云端共享的同步密钥（随机长字符串，只放在 Render 环境变量和门店 `server_cfg.json` 里）。
-3. `SESSION_SECRET` 由 Render 自动生成；`VIP_STORE_NAME` 可改成店名（默认 `CJ`）。
-4. 部署完成后记下服务地址（如 `https://lypos-vip.onrender.com`），在门店的 `server_cfg.json` 里加：
+| 变量 | 说明 |
+|---|---|
+| `GITHUB_TOKEN` | 有私有数据仓库 `mercamontijo-data` Contents 读写权限的 GitHub 令牌（建议 Fine-grained PAT） |
+| `SYNC_KEY` | 门店和云端共享的同步密钥（只放在 Render 环境变量和门店 `server_cfg.json` 里） |
+| `SESSION_SECRET` | 登录令牌签名密钥（Render 自动生成或手动设置） |
+| `GITHUB_REPO` | 数据仓库，默认 `xiaomaomiii/mercamontijo-data` |
+| `VIP_STORE_NAME` | 显示品牌，固定 `MERCAMONTIJO`（即使被改成 CJ/JD 也会强制回 MERCAMONTIJO） |
+| `VIP_CANONICAL_HOST` | 可选；旧域名访问时 302 跳到该主机 |
+| `VIP_REDEEM_RATE` / `VIP_REDEEM_EUR` | 兑换比例，默认 100 分 → 1.00 € |
+
+## 门店 `server_cfg.json` 需要配置
 
 ```json
 {
-  "vip_cloud_url": "https://lypos-vip-qxfd.onrender.com",
+  "vip_cloud_url": "https://<服务地址>",
   "vip_sync_key": "<与 Render 的 SYNC_KEY 相同>",
   "vip_sync_interval": 10
 }
 ```
 
-然后重启 `PDAServer` 计划任务。门店每 10 秒轮询一次云端，同时起到保活作用，Render 免费实例不会休眠。
-排查时可运行 `pda_server.exe --vip-sync-once` 手工跑一轮（不监听端口），状态写入安装目录 `_vip_sync_state.json`。
+## 本地运行
 
-同步顺序：门店推送会员快照 → 云端记录待处理兑换 → 门店下一轮拉取并在凌扬库事务里扣积分/加储值（`t_pda_vip_redeem` 按请求号幂等）→ 推送最新余额 → 回执云端。所有失败都会在下一轮自动重试，不会重复扣款。
+```bash
+python -m compileall -q app.py
+python app.py        # 默认 0.0.0.0:8080，可用 PORT 覆盖
+```
 
-## 接口
-
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| GET | `/` | 顾客页面 |
-| GET | `/health`、`/api/ping` | 健康检查 / 保活（不访问 GitHub） |
-| GET | `/api/config` | 店名、兑换比例 |
-| POST | `/api/login` | `{card, password}` → token + 会员首页数据 |
-| GET | `/api/me` | 会员资料、积分、储值、流水、兑换记录 |
-| POST | `/api/redeem` | `{blocks}`，每份 = 100 积分 → 1 €，写待处理兑换请求 |
-| GET | `/api/sync/pull` | 门店拉取待处理兑换（需 `X-Sync-Key`） |
-| POST | `/api/sync/push` | 门店推送会员/密码哈希/流水（需 `X-Sync-Key`） |
-| POST | `/api/sync/ack` | 门店回执兑换结果（需 `X-Sync-Key`） |
-
-## 安全
-
-- 密码只存 PBKDF2-SHA256（20 万轮，独立盐），不存明文；登录令牌 HMAC-SHA256 签名，7 天过期。
-- 所有响应 `Cache-Control: no-store`；页面带 CSP；登录失败有 IP+卡号限流。
-- 本仓库必须保持 **Private**。生产环境建议使用只授权本仓库 Contents 的 Fine-grained PAT，并定期轮换。
+- 页面：`/` 会员端（`web/index.html`，CSS/JS 全部内联）。
+- 健康检查：`/health`；配置：`/api/config`。
+- 密钥文件 `_vip_cloud_secrets.json` 只在本机保存，不进代码仓库。
