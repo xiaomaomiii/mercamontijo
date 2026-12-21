@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06251c">
-<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="会员中心：查询积分与储值，出示电子会员卡，积分兑换储值 · Club de Clientes: consulta tus puntos y saldo.">
 <meta name="format-detection" content="telephone=no">
 <title>MERCAMONTIJO · Club de Clientes</title>
@@ -14,6 +13,7 @@
 <meta property="og:title" content="MERCAMONTIJO · Club de Clientes">
 <meta property="og:description" content="会员中心：查询积分与储值，出示电子会员卡，积分兑换储值 · Consulta tus puntos y saldo.">
 <meta property="og:image" content="https://mercamontijo.onrender.com/assets/share.png">
+<meta property="og:image:secure_url" content="https://mercamontijo.onrender.com/assets/share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
@@ -66,6 +66,9 @@ button{cursor:pointer}
 .brand-light .brand-txt strong{color:#fbf6ea}
 .brand-light .brand-txt span{color:rgba(251,246,234,.8)}
 .dash .brand-txt strong{color:var(--emerald)}
+img.logo{display:block;object-fit:contain;background:transparent;border:none;box-shadow:0 8px 20px -8px rgba(6,28,20,.55);padding:0}
+img.emblem{display:block;object-fit:contain;background:transparent;border:none;box-shadow:0 16px 30px -12px rgba(6,37,28,.6)}
+.wx-share-img{position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0;pointer-events:none;z-index:-1}
 
 .pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:999px;
   border:1px solid var(--line);background:rgba(255,253,249,.92);color:var(--emerald);
@@ -320,11 +323,14 @@ button{cursor:pointer}
 </head>
 <body>
 
+<!-- 微信分享缩略图：必须是真实 <img> 且渲染尺寸 >= 300x300，不能用 display:none -->
+<img class="wx-share-img" src="assets/share.png" alt="MERCAMONTIJO" width="300" height="300" aria-hidden="true">
+
 <!-- 登录 -->
 <div id="loginView" class="login">
   <div class="login-top">
     <div class="brand brand-light">
-      <div class="logo">M</div>
+      <img class="logo" src="assets/logo-mark.png" alt="MERCAMONTIJO" width="42" height="42">
       <div class="brand-txt">
         <strong class="js-brand">MERCAMONTIJO</strong>
         <span data-i18n="tagline">Bazar Center · Venta Directa</span>
@@ -340,7 +346,7 @@ button{cursor:pointer}
   <div class="login-main">
     <div class="login-card">
       <div class="card-brand">
-        <div class="emblem">M</div>
+        <img class="emblem" src="assets/logo-mark.png" alt="MERCAMONTIJO" width="62" height="62">
         <div class="wordmark js-brand">MERCAMONTIJO</div>
         <div class="tagline" data-i18n="tagline">Bazar Center · Venta Directa</div>
         <div class="rule"><i></i><span data-i18n="club">Club de Clientes</span><i></i></div>
@@ -390,7 +396,7 @@ button{cursor:pointer}
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <div class="logo">M</div>
+        <img class="logo" src="assets/logo-mark.png" alt="MERCAMONTIJO" width="40" height="40">
         <div class="brand-txt">
           <strong class="js-brand">MERCAMONTIJO</strong>
           <span data-i18n="tagline">Bazar Center · Venta Directa</span>
@@ -1207,13 +1213,43 @@ setInterval(function(){ fetch('/api/ping', {cache:'no-store'}).catch(function(){
 state.lang = pickLang();
 setBrand();
 applyI18n();
+function initWxShare(){
+  if(!window.__WX_ON) return;
+  function run(){
+    if(!window.wx || !wx.config) return;
+    var u = location.href.split('#')[0];
+    fetch('/api/wx/jssdk?url=' + encodeURIComponent(u), {cache:'no-store'}).then(function(r){return r.json();}).then(function(c){
+      if(!c || !c.ok) return;
+      wx.config({debug:false, appId:c.appId, timestamp:c.timestamp, nonceStr:c.nonceStr, signature:c.signature,
+                 jsApiList:['updateAppMessageShareData','updateTimelineShareData']});
+      var share = {
+        title:'MERCAMONTIJO · Club de Clientes',
+        desc:'会员中心：查询积分与储值，出示电子会员卡，积分兑换储值',
+        link:'https://mercamontijo.onrender.com/',
+        imgUrl:'https://mercamontijo.onrender.com/assets/share.png'
+      };
+      wx.ready(function(){
+        if(wx.updateAppMessageShareData) wx.updateAppMessageShareData({title:share.title, desc:share.desc, link:share.link, imgUrl:share.imgUrl});
+        if(wx.updateTimelineShareData) wx.updateTimelineShareData({title:share.title, link:share.link, imgUrl:share.imgUrl});
+      });
+      wx.error(function(){});
+    }).catch(function(){});
+  }
+  if(window.wx){ run(); return; }
+  var sc = document.createElement('script');
+  sc.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+  sc.onload = run; sc.onerror = function(){};
+  document.head.appendChild(sc);
+}
 fetch('/api/config', {cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j && j.redeem){ REDEEM = j.redeem; }
+  if(j && j.wx){ window.__WX_ON = true; }
   if(j && j.store && j.store.name){
     var nm = String(j.store.name || '').trim();
     if(nm && nm.toUpperCase() !== 'CJ' && nm.toUpperCase() !== 'JD'){ BRAND = nm; setBrand(); }
   }
   if(state.me) renderRedeem();
+  initWxShare();
 }).catch(function(){});
 try{
   state.token = localStorage.getItem('mm_vip_token') || localStorage.getItem('cj_vip_token') || '';
