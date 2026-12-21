@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: lypos-vip
+    name: mercamontijo
     runtime: python
     plan: free
     buildCommand: "python -m compileall -q app.py"
@@ -21,7 +21,7 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: VIP_STORE_NAME
-        value: CJ
+        value: MERCAMONTIJO
       - key: VIP_REDEEM_RATE
         value: "100"
       - key: VIP_REDEEM_EUR
