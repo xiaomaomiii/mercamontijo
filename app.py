@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CJ 会员中心（Render 云端服务）
+"""MERCAMONTIJO 会员中心（Render 云端服务）
 
 - 顾客端：卡号 + 密码登录，查看积分 / 储值 / 流水 / 电子会员码，自助积分兑换储值。
 - 门店端：pda_server 定时把凌扬会员快照推上来；本服务再拉取待处理的兑换请求。
@@ -32,7 +32,14 @@ if not SESSION_SECRET:
 TOKEN_TTL = int(os.environ.get('VIP_TOKEN_TTL', str(7 * 24 * 3600)))
 REDEEM_RATE = float(os.environ.get('VIP_REDEEM_RATE', '100') or 100)   # 多少积分换 1 欧元
 REDEEM_EUR = float(os.environ.get('VIP_REDEEM_EUR', '1.00') or 1.00)   # 每份兑换的欧元
-STORE_NAME = (os.environ.get('VIP_STORE_NAME') or 'CJ').strip()[:40]
+STORE_NAME = (os.environ.get('VIP_STORE_NAME') or 'MERCAMONTIJO').strip()[:40]
+if STORE_NAME.upper() in ('CJ', 'JD'):
+    STORE_NAME = 'MERCAMONTIJO'      # 品牌固定 MERCAMONTIJO，绝不显示 CJ/JD
+CANONICAL_HOST = (os.environ.get('VIP_CANONICAL_HOST') or '').strip().lower()
+if CANONICAL_HOST.startswith('https://'):
+    CANONICAL_HOST = CANONICAL_HOST[8:].strip('/')
+elif CANONICAL_HOST.startswith('http://'):
+    CANONICAL_HOST = CANONICAL_HOST[7:].strip('/')
 GITHUB_API = 'https://api.github.com'
 GH_TIMEOUT = 25
 
@@ -76,7 +83,7 @@ def _gh_call(method, path, payload=None):
         'Authorization': 'Bearer ' + GITHUB_TOKEN,
         'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'CJ-VIP-Cloud/1.0',
+        'User-Agent': 'Mercamontijo-VIP/1.0',
     }
     data = None
     if payload is not None:
@@ -306,7 +313,7 @@ class Store(object):
             t = _now()
             new_members = {
                 'schema': 1, 'updated': t,
-                'store': {'name': str(store_in.get('name') or STORE_NAME)[:40]},
+                'store': {'name': STORE_NAME},
                 'members': cleaned_members,
             }
             new_auth = {'schema': 1, 'updated': t, 'auth': cleaned_auth}
@@ -424,12 +431,7 @@ STORE = Store()
 
 
 def current_store_name():
-    try:
-        m = STORE._get('members') or {}
-        s = m.get('store') if isinstance(m.get('store'), dict) else {}
-        return str(s.get('name') or STORE_NAME).strip()[:40] or STORE_NAME
-    except Exception:
-        return STORE_NAME
+    return STORE_NAME
 
 
 # ---------------- 登录令牌 / 密码校验 ----------------
@@ -519,7 +521,7 @@ def _norm_card(v):
 # ---------------- HTTP 服务 ----------------
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
-    server_version = 'CJVIP/1.0'
+    server_version = 'MMVIP/1.0'
     sys_version = ''
     timeout = 60
 
@@ -641,12 +643,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             path = self.path.split('?', 1)[0]
+            host = (self.headers.get('Host') or '').split(':', 1)[0].strip().lower()
+            if CANONICAL_HOST and host.endswith('.onrender.com') and host != CANONICAL_HOST:
+                loc = 'https://' + CANONICAL_HOST + self.path
+                return self._send(302, b'', 'text/plain; charset=utf-8', {'Location': loc})
             if path in ('/', '/index.html'):
                 if self._static('index.html', 'text/html; charset=utf-8'):
                     return
                 return self._err(404, 'not_found')
             if path == '/favicon.ico':
+                if self._static(os.path.join('assets', 'favicon.svg'), 'image/svg+xml'):
+                    return
                 return self._send(204, b'', 'image/x-icon')
+            if path.startswith('/assets/'):
+                rel = path.lstrip('/')
+                ext = os.path.splitext(rel)[1].lower()
+                ctype = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+                         '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon'}.get(ext)
+                if ctype and self._static(rel, ctype):
+                    return
+                return self._err(404, 'not_found')
             if path == '/vendor/JsBarcode.all.min.js':
                 if self._static(os.path.join('vendor', 'JsBarcode.all.min.js'),
                                 'application/javascript; charset=utf-8'):
@@ -662,6 +678,7 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:
                     pass
                 return self._json({'ok': True, 'store': {'name': current_store_name()},
+                                   'brand': STORE_NAME,
                                    'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR}})
             if path == '/api/me':
                 card = self._auth_card()
@@ -813,8 +830,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    print('CJ VIP cloud starting on 0.0.0.0:%d | repo=%s | sync_key=%s' % (
-        PORT, GITHUB_REPO, 'on' if SYNC_KEY else 'OFF'), flush=True)
+    print('MERCAMONTIJO VIP cloud starting on 0.0.0.0:%d | repo=%s | brand=%s | sync_key=%s' % (
+        PORT, GITHUB_REPO, STORE_NAME, 'on' if SYNC_KEY else 'OFF'), flush=True)
     try:
         STORE.ensure_loaded()
     except Exception as e:
