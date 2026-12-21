@@ -132,9 +132,8 @@ button{cursor:pointer}
 .top-actions .pill{height:36px;padding:0 11px}
 .member-card{position:relative;border-radius:26px;padding:22px 22px 20px;color:#fdf8ec;overflow:hidden;margin-bottom:14px;
   background:
-    radial-gradient(130% 150% at 100% 0%,rgba(236,210,154,.38) 0%,transparent 46%),
-    radial-gradient(110% 130% at 0% 110%,rgba(31,122,94,.55) 0%,transparent 58%),
-    linear-gradient(135deg,#05221a 0%,#0a382b 48%,#11503c 100%);
+    linear-gradient(155deg,rgba(4,25,19,.9) 0%,rgba(6,38,28,.68) 46%,rgba(5,28,21,.88) 100%),
+    url("assets/store.jpg") center 40%/cover no-repeat;
   box-shadow:0 26px 50px -22px rgba(6,37,28,.65),inset 0 1px 0 rgba(255,255,255,.16)}
 .member-card::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
@@ -144,8 +143,14 @@ button{cursor:pointer}
 .mc-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .mc-brand{display:block;font-family:var(--serif);font-weight:700;letter-spacing:2.4px;font-size:15px;color:var(--gold2);line-height:1.15}
 .mc-kind{display:block;font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(253,248,236,.62);margin-top:3px}
-.mc-badge{flex:none;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:999px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  background:rgba(236,210,154,.16);border:1px solid rgba(236,210,154,.5);color:var(--gold2)}
+.mc-hide{flex:none;position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(253,248,236,.34);background:rgba(4,25,19,.46);color:#fdf8ec;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.2px;
+  cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.mc-hide:hover{background:rgba(4,25,19,.66)}
+.mc-hide:active{transform:scale(.96)}
+.mc-hide svg{width:15px;height:15px;flex:none}
+.mc-hide.on{background:#f4e6c8;border-color:#f4e6c8;color:#0a382b}
+.member-card.masked .mc-watermark{opacity:.35}
 .mc-chiprow{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:18px}
 .mc-chip{width:40px;height:30px;border-radius:7px;position:relative;background:linear-gradient(135deg,#f6e3b8,#c9a25d 55%,#9c7838);
   box-shadow:inset 0 0 0 1px rgba(60,40,10,.25)}
@@ -389,7 +394,10 @@ button{cursor:pointer}
           <span class="mc-brand js-brand">MERCAMONTIJO</span>
           <span class="mc-kind" data-i18n="club">Club de Clientes</span>
         </div>
-        <span id="klBadge" class="mc-badge">Socio</span>
+        <button id="mcHideBtn" class="mc-hide" type="button" aria-pressed="false" aria-label="Ocultar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16" stroke-linecap="round"/></svg>
+          <span>Ocultar</span>
+        </button>
       </div>
       <div class="mc-chiprow">
         <div class="mc-chip"></div>
@@ -519,7 +527,7 @@ var I18N = {
     cardLabel:'Número de tarjeta', pwdLabel:'Contraseña', loginBtn:'Entrar',
     perk1:'1 € de compra = 1 punto', perk2:'100 puntos = 1 € de saldo', perk3:'Canjea tus puntos tú mismo, al instante',
     loginFoot:'Usa el número de tarjeta y la contraseña que te dieron en tienda.',
-    security:'Conexión segura · Tus datos están protegidos', langTitle:'Idioma', logout:'Salir',
+    security:'Conexión segura · Tus datos están protegidos', langTitle:'Idioma', logout:'Salir', hideInfo:'Ocultar', showInfo:'Mostrar',
     points:'Puntos', balance:'Saldo', availPoints:'Puntos canjeables', totalSpent:'Consumo total', memberSince:'Cliente desde',
     redeemTitle:'Canjear puntos', redeemBtn:'Canjear ahora',
     redeemSub:function(r,e){return fmt(r)+' puntos = '+fmt(e)+' € de saldo';},
@@ -548,7 +556,7 @@ var I18N = {
     cardLabel:'Card number', pwdLabel:'Password', loginBtn:'Sign in',
     perk1:'€1 spent = 1 point', perk2:'100 points = €1 store credit', perk3:'Redeem your points yourself, instantly',
     loginFoot:'Use the card number and password given to you in store.',
-    security:'Secure connection · Your data is protected', langTitle:'Language', logout:'Sign out',
+    security:'Secure connection · Your data is protected', langTitle:'Language', logout:'Sign out', hideInfo:'Hide', showInfo:'Show',
     points:'Points', balance:'Balance', availPoints:'Redeemable points', totalSpent:'Total spent', memberSince:'Member since',
     redeemTitle:'Redeem points', redeemBtn:'Redeem now',
     redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € credit';},
@@ -576,7 +584,7 @@ var I18N = {
     cardLabel:'会员卡号', pwdLabel:'登录密码', loginBtn:'登录',
     perk1:'消费 1 € = 1 积分', perk2:'100 积分 = 1 € 储值', perk3:'积分自助兑换，立即到账',
     loginFoot:'请使用店员提供给您的卡号和密码。',
-    security:'安全连接 · 您的数据已加密保护', langTitle:'选择语言', logout:'退出',
+    security:'安全连接 · 您的数据已加密保护', langTitle:'选择语言', logout:'退出', hideInfo:'隐藏', showInfo:'显示',
     points:'积分', balance:'储值余额', availPoints:'可兑换积分', totalSpent:'累计消费', memberSince:'开卡日期',
     redeemTitle:'积分兑换储值', redeemBtn:'立即兑换',
     redeemSub:function(r,e){return fmt(r)+' 积分 = '+fmt(e)+' € 储值';},
@@ -602,7 +610,7 @@ var I18N = {
     cardLabel:'कार्ड नंबर', pwdLabel:'पासवर्ड', loginBtn:'लॉग इन करें',
     perk1:'1 € खरीद = 1 पॉइंट', perk2:'100 पॉइंट्स = 1 € बैलेंस', perk3:'अपने पॉइंट्स खुद रिडीम करें, तुरंत',
     loginFoot:'स्टोर पर दिए गए कार्ड नंबर और पासवर्ड का उपयोग करें।',
-    security:'सुरक्षित कनेक्शन · आपका डेटा सुरक्षित है', langTitle:'भाषा', logout:'लॉग आउट',
+    security:'सुरक्षित कनेक्शन · आपका डेटा सुरक्षित है', langTitle:'भाषा', logout:'लॉग आउट', hideInfo:'छिपाएँ', showInfo:'दिखाएँ',
     points:'पॉइंट्स', balance:'बैलेंस', availPoints:'रिडीम करने योग्य पॉइंट्स', totalSpent:'कुल खरीद', memberSince:'सदस्य बने',
     redeemTitle:'पॉइंट्स रिडीम करें', redeemBtn:'अभी रिडीम करें',
     redeemSub:function(r,e){return fmt(r)+' पॉइंट्स = '+fmt(e)+' € बैलेंस';},
@@ -630,7 +638,7 @@ var I18N = {
     cardLabel:'کارڈ نمبر', pwdLabel:'پاس ورڈ', loginBtn:'لاگ ان',
     perk1:'1 € کی خریداری = 1 پوائنٹ', perk2:'100 پوائنٹس = 1 € بیلنس', perk3:'اپنے پوائنٹس خود فوراً ریڈیم کریں',
     loginFoot:'اسٹور پر دیا گیا کارڈ نمبر اور پاس ورڈ استعمال کریں۔',
-    security:'محفوظ کنکشن · آپ کا ڈیٹا محفوظ ہے', langTitle:'زبان', logout:'لاگ آؤٹ',
+    security:'محفوظ کنکشن · آپ کا ڈیٹا محفوظ ہے', langTitle:'زبان', logout:'لاگ آؤٹ', hideInfo:'چھپائیں', showInfo:'دکھائیں',
     points:'پوائنٹس', balance:'بیلنس', availPoints:'قابلِ ریڈیم پوائنٹس', totalSpent:'کل خریداری', memberSince:'ممبر از',
     redeemTitle:'پوائنٹس ریڈیم کریں', redeemBtn:'ابھی ریڈیم کریں',
     redeemSub:function(r,e){return fmt(r)+' پوائنٹس = '+fmt(e)+' € بیلنس';},
@@ -658,7 +666,7 @@ var I18N = {
     cardLabel:'رقم البطاقة', pwdLabel:'كلمة المرور', loginBtn:'دخول',
     perk1:'كل 1 € مشتريات = نقطة واحدة', perk2:'100 نقطة = 1 € رصيد في بطاقتك', perk3:'استبدل نقاطك بنفسك فورًا',
     loginFoot:'استخدم رقم البطاقة وكلمة المرور اللذين حصلت عليهما في المتجر.',
-    security:'اتصال آمن · بياناتك محمية', langTitle:'اللغة', logout:'خروج',
+    security:'اتصال آمن · بياناتك محمية', langTitle:'اللغة', logout:'خروج', hideInfo:'إخفاء', showInfo:'إظهار',
     points:'النقاط', balance:'الرصيد', availPoints:'نقاط قابلة للاستبدال', totalSpent:'إجمالي المشتريات', memberSince:'عضو منذ',
     redeemTitle:'استبدال النقاط', redeemBtn:'استبدل الآن',
     redeemSub:function(r,e){return fmt(r)+' نقطة = '+fmt(e)+' € رصيد';},
@@ -686,7 +694,7 @@ var I18N = {
     cardLabel:'Numéro de carte', pwdLabel:'Mot de passe', loginBtn:'Se connecter',
     perk1:'1 € d\'achat = 1 point', perk2:'100 points = 1 € de solde', perk3:'Convertissez vos points vous-même, instantanément',
     loginFoot:'Utilisez le numéro de carte et le mot de passe fournis en magasin.',
-    security:'Connexion sécurisée · Vos données sont protégées', langTitle:'Langue', logout:'Déconnexion',
+    security:'Connexion sécurisée · Vos données sont protégées', langTitle:'Langue', logout:'Déconnexion', hideInfo:'Masquer', showInfo:'Afficher',
     points:'Points', balance:'Solde', availPoints:'Points convertibles', totalSpent:'Total dépensé', memberSince:'Membre depuis',
     redeemTitle:'Convertir mes points', redeemBtn:'Convertir maintenant',
     redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € de solde';},
@@ -714,7 +722,7 @@ var I18N = {
     cardLabel:'Número do cartão', pwdLabel:'Palavra-passe', loginBtn:'Entrar',
     perk1:'1 € em compras = 1 ponto', perk2:'100 pontos = 1 € de saldo', perk3:'Troque os seus pontos na hora',
     loginFoot:'Use o número do cartão e a palavra-passe que recebeu na loja.',
-    security:'Ligação segura · Os seus dados estão protegidos', langTitle:'Idioma', logout:'Sair',
+    security:'Ligação segura · Os seus dados estão protegidos', langTitle:'Idioma', logout:'Sair', hideInfo:'Ocultar', showInfo:'Mostrar',
     points:'Pontos', balance:'Saldo', availPoints:'Pontos para troca', totalSpent:'Total gasto', memberSince:'Cliente desde',
     redeemTitle:'Trocar pontos', redeemBtn:'Trocar agora',
     redeemSub:function(r,e){return fmt(r)+' pontos = '+fmt(e)+' € de saldo';},
@@ -742,7 +750,7 @@ var I18N = {
     cardLabel:'Număr card', pwdLabel:'Parolă', loginBtn:'Intră',
     perk1:'1 € cumpărături = 1 punct', perk2:'100 puncte = 1 € sold', perk3:'Transformă punctele singur, instant',
     loginFoot:'Folosește numărul cardului și parola primite în magazin.',
-    security:'Conexiune securizată · Datele tale sunt protejate', langTitle:'Limbă', logout:'Ieși',
+    security:'Conexiune securizată · Datele tale sunt protejate', langTitle:'Limbă', logout:'Ieși', hideInfo:'Ascunde', showInfo:'Afișează',
     points:'Puncte', balance:'Sold', availPoints:'Puncte de transformat', totalSpent:'Total cheltuit', memberSince:'Client din',
     redeemTitle:'Transformă puncte', redeemBtn:'Transformă acum',
     redeemSub:function(r,e){return fmt(r)+' puncte = '+fmt(e)+' € sold';},
@@ -770,7 +778,7 @@ var I18N = {
     cardLabel:'Номер карты', pwdLabel:'Пароль', loginBtn:'Войти',
     perk1:'1 € покупок = 1 балл', perk2:'100 баллов = 1 € на балансе', perk3:'Обменивайте баллы сами, мгновенно',
     loginFoot:'Используйте номер карты и пароль, выданные в магазине.',
-    security:'Защищённое соединение · Ваши данные под защитой', langTitle:'Язык', logout:'Выйти',
+    security:'Защищённое соединение · Ваши данные под защитой', langTitle:'Язык', logout:'Выйти', hideInfo:'Скрыть', showInfo:'Показать',
     points:'Баллы', balance:'Баланс', availPoints:'Доступно баллов', totalSpent:'Всего покупок', memberSince:'Клиент с',
     redeemTitle:'Обменять баллы', redeemBtn:'Обменять',
     redeemSub:function(r,e){return fmt(r)+' баллов = '+fmt(e)+' € на баланс';},
@@ -794,7 +802,7 @@ var I18N = {
   }
 };
 
-var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0, loginBusy:false};
+var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
 
@@ -955,18 +963,26 @@ function renderAll(){
   if(!state.me) return;
   var m = state.me.member || {};
   REDEEM = state.me.redeem || REDEEM;
-  $('mcName').textContent = m.name || '—';
+  var hid = !!state.hidden;
   var card = m.card || '';
-  $('mcCard').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
-  $('mcPoints').textContent = fmt(m.points);
-  $('mcBalance').textContent = money(m.balance);
-  $('klBadge').textContent = m.kl_name || T('club');
+  $('mcName').textContent = hid ? '••••' : (m.name || '—');
+  $('mcCard').textContent = hid ? '•••• ••••' : card.replace(/(\d{4})(?=\d)/g, '$1 ');
+  $('mcPoints').textContent = hid ? '••' : fmt(m.points);
+  $('mcBalance').textContent = hid ? '••••' : money(m.balance);
+  var cardEl = document.querySelector('.member-card'); if(cardEl) cardEl.classList.toggle('masked', hid);
+  var hb = $('mcHideBtn');
+  if(hb){
+    hb.classList.toggle('on', hid);
+    hb.setAttribute('aria-pressed', hid ? 'true' : 'false');
+    hb.setAttribute('aria-label', hid ? T('showInfo') : T('hideInfo'));
+    var hl = hb.querySelector('span'); if(hl) hl.textContent = hid ? T('showInfo') : T('hideInfo');
+  }
   $('stAvail').textContent = fmt(state.me.available_points);
   $('stSpent').textContent = money(m.spent);
   $('stSince').textContent = (m.created || '').slice(0,10) || '—';
-  $('codeNum').textContent = card;
+  $('codeNum').textContent = hid ? '•••• ••••' : card;
   $('modalNum').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
-  $('modalName').textContent = (m.name || '') + (m.kl_name ? ' · ' + m.kl_name : '');
+  $('modalName').textContent = m.name || '';
   drawBarcode(card);
   renderRedeem();
   renderFlows();
@@ -1152,6 +1168,7 @@ $('plusBtn').addEventListener('click', function(){
   if(state.blocks < maxBlocks()){ state.blocks++; renderRedeem(); }
 });
 $('redeemBtn').addEventListener('click', doRedeem);
+$('mcHideBtn').addEventListener('click', function(){ state.hidden = !state.hidden; renderAll(); });
 $('tabPoints').addEventListener('click', function(){ state.tab='points'; renderFlows(); });
 $('tabCzk').addEventListener('click', function(){ state.tab='czk'; renderFlows(); });
 $('expandBtn').addEventListener('click', openModal);
