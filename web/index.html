@@ -472,6 +472,45 @@ body.menu-open{overflow:hidden}
   .mc-stat b{font-size:25px}
 }
 
+/* ================= v1.44: latest-5 records + all-records page ================= */
+.more-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:12px 14px;
+  border-radius:15px;border:1px solid rgba(23,58,12,.12);color:var(--emerald);font-size:13px;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(180deg,#f8fbf1,#eef5e2);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .15s,transform .12s,box-shadow .2s}
+.more-btn:hover{background:linear-gradient(180deg,#f2f8e8,#e5f1d1);transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(20,40,10,.42)}
+.more-btn:active{transform:scale(.985)}
+.more-btn svg{width:15px;height:15px;flex:none}
+[dir="rtl"] .more-btn svg{transform:scaleX(-1)}
+.hist-view{min-height:100vh;min-height:100dvh;padding-bottom:44px;
+  background:radial-gradient(900px 460px at 88% -10%,#e2f0c7 0%,transparent 62%),radial-gradient(680px 400px at -14% 6%,#eef6d9 0%,transparent 58%),radial-gradient(600px 500px at 50% 110%,#e8f3d2 0%,transparent 62%),var(--bg)}
+.hist-wrap{max-width:760px;margin:0 auto;padding:12px 14px 0}
+.hist-head{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:11px;margin:-12px -10px 16px;padding:10px 12px;
+  border-radius:0 0 22px 22px;background:linear-gradient(180deg,rgba(244,247,236,.97),rgba(244,247,236,.86));
+  border-bottom:1px solid rgba(23,58,12,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px -24px rgba(20,40,10,.45)}
+.hist-back{width:42px;height:42px;flex:none;border-radius:14px;border:1px solid rgba(23,58,12,.1);color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;padding:0;
+  background:linear-gradient(180deg,#ffffff,#f5f9ec);box-shadow:0 10px 20px -14px rgba(20,40,10,.4);transition:transform .12s,box-shadow .2s}
+.hist-back:hover{transform:translateY(-1px);box-shadow:0 14px 24px -14px rgba(20,40,10,.45)}
+.hist-back svg{width:20px;height:20px}
+[dir="rtl"] .hist-back svg{transform:scaleX(-1)}
+.hist-title{flex:1;min-width:0}
+.hist-title b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.3px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-title span{display:block;font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-panel{border-radius:24px;padding:18px 16px 14px;border:1px solid rgba(23,58,12,.09);
+  background:linear-gradient(180deg,#ffffff,#fdfef9);box-shadow:0 20px 44px -26px rgba(20,40,10,.38),inset 0 1px 0 rgba(255,255,255,.95)}
+.tabs3{gap:4px}
+.tabs3 .tab{padding:10px 4px;font-size:12.5px}
+.hist-list{margin-top:6px}
+.hist-list .flow{padding:13px 2px}
+.hist-list .req-list{margin-top:12px}
+@media (max-width:400px){
+  .hist-wrap{padding:10px 12px 0}
+  .hist-head{margin:-12px -8px 14px;padding:9px 10px}
+  .hist-back{width:38px;height:38px;border-radius:13px}
+  .hist-title b{font-size:16.5px}
+  .hist-panel{padding:15px 13px 10px;border-radius:21px}
+}
 </style>
 </head>
 <body>
@@ -668,6 +707,9 @@ body.menu-open{overflow:hidden}
       <button id="redeemBtn" class="btn gold btn-redeem" type="button" data-i18n="redeemBtn">Canjear ahora</button>
       <p id="redeemNote" class="redeem-note"></p>
       <div id="reqList" class="req-list hidden"></div>
+      <button id="reqMoreBtn" class="more-btn hidden" type="button">
+        <span data-i18n="seeAll">Ver todos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <div class="panel">
@@ -695,6 +737,9 @@ body.menu-open{overflow:hidden}
         <button id="tabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
       </div>
       <div id="flowList"></div>
+      <button id="flowMoreBtn" class="more-btn hidden" type="button">
+        <span data-i18n="seeAll">Ver todos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <div class="foot">
@@ -703,6 +748,34 @@ body.menu-open{overflow:hidden}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
         <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- all records -->
+<div id="histView" class="hist-view hidden">
+  <div class="hist-wrap">
+    <div class="hist-head">
+      <button id="histBack" class="hist-back" type="button" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="hist-title">
+        <b data-i18n="allRecords">Todos los registros</b>
+        <span data-i18n="allRecordsSub">Historial completo de tu tarjeta</span>
+      </div>
+      <button id="langBtnHist" class="pill" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+        <span id="langCodeHist">ES</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="hist-panel">
+      <div class="tabs tabs3">
+        <button id="htabPoints" class="tab on" type="button" data-i18n="tabPoints">Puntos</button>
+        <button id="htabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
+        <button id="htabRedeem" class="tab" type="button" data-i18n="tabRedeem">Canjes</button>
+      </div>
+      <div id="histList" class="hist-list"></div>
     </div>
   </div>
 </div>
@@ -831,6 +904,7 @@ var I18N = {
     codeTitle:'Mi código de socio', codeSub:'Muéstralo en caja para sumar puntos.',
     expand:'Ampliar', histTitle:'Movimientos', tabPoints:'Puntos', tabCzk:'Saldo',
     empty:'Todavía no hay movimientos.',
+    seeAll:"Ver todos", allRecords:"Todos los registros", allRecordsSub:"Historial completo de tu tarjeta", tabRedeem:"Canjes", back:"Volver", noRedeem:"Aún no hay canjes.",
     modalTitle:'Código de socio', modalSub:'Acerca esta pantalla al lector de caja', close:'Cerrar',
     sync:'Actualizado', syncing:'Sincronizando…',
     errBad:"Datos o contraseña incorrectos. Si es tu primera vez, usa la contraseña inicial que te dieron en tienda.",
@@ -881,6 +955,7 @@ var I18N = {
     redeemNote:'The credit is added to your card within seconds. This page refreshes automatically.',
     codeTitle:'My member code', codeSub:'Show it at the till to earn points.',
     expand:'Enlarge', histTitle:'Activity', tabPoints:'Points', tabCzk:'Balance', empty:'No activity yet.',
+    seeAll:"See all", allRecords:"All records", allRecordsSub:"Full history of your card", tabRedeem:"Redemptions", back:"Back", noRedeem:"No redemptions yet.",
     modalTitle:'Member code', modalSub:'Hold this screen close to the till scanner', close:'Close',
     sync:'Updated', syncing:'Syncing…',
     errBad:"Incorrect details or password. If it is your first time, use the initial password given to you in store.",
@@ -931,6 +1006,7 @@ var I18N = {
     redeemNote:'兑换后几秒内自动充入会员卡，本页面会自动刷新。',
     codeTitle:'电子会员码', codeSub:'到店消费时向收银员出示此条码。',
     expand:'放大', histTitle:'会员流水', tabPoints:'积分', tabCzk:'储值', empty:'暂无流水记录。',
+    seeAll:"查看全部", allRecords:"全部记录", allRecordsSub:"会员卡完整流水与兑换记录", tabRedeem:"兑换记录", back:"返回", noRedeem:"暂无兑换记录。",
     modalTitle:'电子会员码', modalSub:'请将屏幕靠近收银扫码器', close:'关闭',
     sync:'已同步', syncing:'正在同步…',
     errBad:"账号或密码不正确。首次登录请使用店员给您的初始密码。", errLock:'尝试次数过多，请几分钟后再试。',
@@ -979,6 +1055,7 @@ var I18N = {
     redeemNote:'बैलेंस कुछ ही सेकंड में आपके कार्ड में जुड़ जाएगा। यह पेज अपने आप अपडेट होता है।',
     codeTitle:'मेरा सदस्य कोड', codeSub:'पॉइंट्स पाने के लिए इसे काउंटर पर दिखाएँ।',
     expand:'बड़ा करें', histTitle:'लेन-देन', tabPoints:'पॉइंट्स', tabCzk:'बैलेंस', empty:'अभी तक कोई लेन-देन नहीं।',
+    seeAll:"सभी देखें", allRecords:"सभी रिकॉर्ड", allRecordsSub:"आपके कार्ड का पूरा इतिहास", tabRedeem:"रिडीम", back:"वापस", noRedeem:"अभी तक कोई रिडीम नहीं।",
     modalTitle:'सदस्य कोड', modalSub:'इस स्क्रीन को काउंटर स्कैनर के पास रखें', close:'बंद करें',
     sync:'अपडेट हुआ', syncing:'सिंक हो रहा है…',
     errBad:"विवरण या पासवर्ड गलत है। पहली बार है तो स्टोर पर दिया गया प्रारंभिक पासवर्ड उपयोग करें।",
@@ -1029,6 +1106,7 @@ var I18N = {
     redeemNote:'بیلنس چند سیکنڈ میں کارڈ میں شامل ہو جائے گا۔ یہ صفحہ خود بخود اپڈیٹ ہوتا ہے۔',
     codeTitle:'میرا ممبر کوڈ', codeSub:'پوائنٹس حاصل کرنے کے لیے اسے کاؤنٹر پر دکھائیں۔',
     expand:'بڑا کریں', histTitle:'لین دین', tabPoints:'پوائنٹس', tabCzk:'بیلنس', empty:'ابھی کوئی لین دین نہیں۔',
+    seeAll:"سب دیکھیں", allRecords:"تمام ریکارڈز", allRecordsSub:"آپ کے کارڈ کی مکمل تاریخ", tabRedeem:"ریڈیم", back:"واپس", noRedeem:"ابھی کوئی ریڈیم نہیں۔",
     modalTitle:'ممبر کوڈ', modalSub:'اس اسکرین کو کاؤنٹر اسکینر کے قریب رکھیں', close:'بند کریں',
     sync:'اپڈیٹ ہوا', syncing:'سنک ہو رہا ہے…',
     errBad:"تفصیلات یا پاس ورڈ غلط ہے۔ پہلی بار ہو تو اسٹور پر دیا گیا ابتدائی پاس ورڈ استعمال کریں۔",
@@ -1079,6 +1157,7 @@ var I18N = {
     redeemNote:'يُضاف الرصيد إلى بطاقتك خلال ثوانٍ. تُحدَّث هذه الصفحة تلقائيًا.',
     codeTitle:'رمز العضوية', codeSub:'اعرضه عند الصندوق لجمع النقاط.',
     expand:'تكبير', histTitle:'الحركات', tabPoints:'النقاط', tabCzk:'الرصيد', empty:'لا توجد حركات بعد.',
+    seeAll:"عرض الكل", allRecords:"كل السجلات", allRecordsSub:"السجل الكامل لبطاقتك", tabRedeem:"الاستبدالات", back:"رجوع", noRedeem:"لا توجد استبدالات بعد.",
     modalTitle:'رمز العضوية', modalSub:'قرّب هذه الشاشة من ماسح الصندوق', close:'إغلاق',
     sync:'تم التحديث', syncing:'جارٍ المزامنة…',
     errBad:"البيانات أو كلمة المرور غير صحيحة. إذا كانت هذه أول مرة فاستخدم كلمة المرور الأولية التي حصلت عليها في المتجر.",
@@ -1129,6 +1208,7 @@ var I18N = {
     redeemNote:'Le solde est ajouté à votre carte en quelques secondes. Cette page se met à jour automatiquement.',
     codeTitle:'Mon code membre', codeSub:'Présentez-le en caisse pour cumuler des points.',
     expand:'Agrandir', histTitle:'Historique', tabPoints:'Points', tabCzk:'Solde', empty:'Aucune opération pour le moment.',
+    seeAll:"Tout voir", allRecords:"Tous les enregistrements", allRecordsSub:"Historique complet de votre carte", tabRedeem:"Échanges", back:"Retour", noRedeem:"Aucun échange pour le moment.",
     modalTitle:'Code membre', modalSub:'Approchez cet écran du lecteur de caisse', close:'Fermer',
     sync:'Mis à jour', syncing:'Synchronisation…',
     errBad:"Identifiants ou mot de passe incorrects. S'il s'agit de votre première connexion, utilisez le mot de passe initial fourni en magasin.",
@@ -1179,6 +1259,7 @@ var I18N = {
     redeemNote:'O saldo é adicionado ao cartão em segundos. Esta página atualiza-se automaticamente.',
     codeTitle:'O meu código de cliente', codeSub:'Mostre-o na caixa para acumular pontos.',
     expand:'Ampliar', histTitle:'Movimentos', tabPoints:'Pontos', tabCzk:'Saldo', empty:'Ainda não há movimentos.',
+    seeAll:"Ver tudo", allRecords:"Todos os registos", allRecordsSub:"Histórico completo do seu cartão", tabRedeem:"Resgates", back:"Voltar", noRedeem:"Ainda não há resgates.",
     modalTitle:'Código de cliente', modalSub:'Aproxime este ecrã ao leitor da caixa', close:'Fechar',
     sync:'Atualizado', syncing:'A sincronizar…',
     errBad:"Dados ou palavra-passe incorretos. Se é a primeira vez, use a palavra-passe inicial recebida na loja.",
@@ -1229,6 +1310,7 @@ var I18N = {
     redeemNote:'Soldul se adaugă pe card în câteva secunde. Pagina se actualizează automat.',
     codeTitle:'Codul meu de client', codeSub:'Arată-l la casă pentru a acumula puncte.',
     expand:'Mărește', histTitle:'Mișcări', tabPoints:'Puncte', tabCzk:'Sold', empty:'Încă nu există mișcări.',
+    seeAll:"Vezi tot", allRecords:"Toate înregistrările", allRecordsSub:"Istoricul complet al cardului tău", tabRedeem:"Răscumpărări", back:"Înapoi", noRedeem:"Încă nu există răscumpărări.",
     modalTitle:'Cod client', modalSub:'Apropie ecranul de scannerul de la casă', close:'Închide',
     sync:'Actualizat', syncing:'Se sincronizează…',
     errBad:"Date sau parolă incorecte. Dacă este prima dată, folosește parola inițială primită în magazin.",
@@ -1279,6 +1361,7 @@ var I18N = {
     redeemNote:'Баланс зачислится на карту за несколько секунд. Страница обновляется автоматически.',
     codeTitle:'Мой код клиента', codeSub:'Покажите его на кассе, чтобы получить баллы.',
     expand:'Увеличить', histTitle:'История', tabPoints:'Баллы', tabCzk:'Баланс', empty:'Пока нет операций.',
+    seeAll:"Показать все", allRecords:"Все записи", allRecordsSub:"Полная история вашей карты", tabRedeem:"Списания", back:"Назад", noRedeem:"Пока нет списаний.",
     modalTitle:'Код клиента', modalSub:'Поднесите экран к сканеру на кассе', close:'Закрыть',
     sync:'Обновлено', syncing:'Синхронизация…',
     errBad:"Неверные данные или пароль. Если вы входите впервые, используйте начальный пароль, выданный в магазине.",
@@ -1316,7 +1399,7 @@ var I18N = {
   }
 };
 
-var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false};
+var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', histTab:'points', busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
 
@@ -1367,9 +1450,11 @@ function applyI18n(){
   $('langCodeLogin').textContent = state.lang.toUpperCase();
   $('langCodeCp').textContent = state.lang.toUpperCase();
   $('langCode').textContent = state.lang.toUpperCase();
+  $('langCodeHist').textContent = state.lang.toUpperCase();
   var phs = document.querySelectorAll('[data-i18n-ph]');
   for(var pi=0;pi<phs.length;pi++){ phs[pi].setAttribute('placeholder', T(phs[pi].getAttribute('data-i18n-ph'))); }
   var mb = $('menuBtn'); if(mb) mb.setAttribute('aria-label', T('menuOpen'));
+  var hbk = $('histBack'); if(hbk) hbk.setAttribute('aria-label', T('back'));
   var dx = $('drawerClose'); if(dx) dx.setAttribute('aria-label', T('menuClose'));
   $('redeemSub').textContent = T('redeemSub')(REDEEM.rate, REDEEM.eur);
   if(!state.loginBusy) $('loginBtn').textContent = T('loginBtn');
@@ -1429,6 +1514,7 @@ function showLogin(){
   try{ localStorage.removeItem('mm_vip_token'); localStorage.removeItem('cj_vip_token'); }catch(e){}
   $('dashView').classList.add('hidden');
   $('cpView').classList.add('hidden');
+  $('histView').classList.add('hidden');
   $('loginView').classList.remove('hidden');
   closeMenu();
   stopTimer();
@@ -1438,6 +1524,7 @@ function showLogin(){
 function showDash(){
   $('loginView').classList.add('hidden');
   $('cpView').classList.add('hidden');
+  $('histView').classList.add('hidden');
   $('dashView').classList.remove('hidden');
   closeMenu();
   window.scrollTo(0,0);
@@ -1453,6 +1540,7 @@ function showChangePwd(must){
   state.mustChange = !!must;
   $('loginView').classList.add('hidden');
   $('dashView').classList.add('hidden');
+  $('histView').classList.add('hidden');
   $('cpView').classList.remove('hidden');
   closeMenu();
   stopTimer();
@@ -1479,6 +1567,7 @@ function closeMenu(){
 function goPanel(idx){
   closeMenu();
   if(idx === 'top'){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  if(String(idx) === '2'){ showHist('points'); return; }
   var n = parseInt(idx, 10);
   var ps = document.querySelectorAll('#dashView .panel');
   var el = ps[n];
@@ -1599,6 +1688,7 @@ function renderAll(){
   renderRedeem();
   renderFlows();
   renderReqs();
+  renderHist();
   var d = new Date(state.lastSync || Date.now());
   $('syncTxt').textContent = T('sync') + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   $('syncPillTxt').textContent = '';
@@ -1664,20 +1754,28 @@ function noteText(n){
            card_mismatch:'noteCardMismatch', member_void:'noteVoid', bad_request:'noteBad'};
   return m[n] ? T(m[n]) : String(n || '');
 }
+function reqItemHTML(r){
+  var cls = r.status === 'pending' ? 'pending' : (r.status === 'done' ? 'done' : 'failed');
+  var title = r.status === 'pending' ? T('pending') : (r.status === 'done' ? T('done') : T('failed'));
+  var sub = fmt(r.points) + ' ' + T('pts') + ' → ' + money(r.amount) + ' €';
+  var when = r.processed_at || r.created || '';
+  if(r.note && r.note !== 'failed') sub += ' · ' + noteText(r.note);
+  return '<div class="req ' + cls + '"><span class="dot"></span><div class="txt"><b>' +
+    esc(title) + '</b><small>' + esc(sub + (when ? ' · ' + when : '')) + '</small></div></div>';
+}
 function renderReqs(){
   var box = $('reqList');
-  if(!state.me || !state.me.redeems || !state.me.redeems.length){ box.classList.add('hidden'); box.innerHTML=''; return; }
-  var list = state.me.redeems.slice(0,5);
-  var html = list.map(function(r){
-    var cls = r.status === 'pending' ? 'pending' : (r.status === 'done' ? 'done' : 'failed');
-    var title = r.status === 'pending' ? T('pending') : (r.status === 'done' ? T('done') : T('failed'));
-    var sub = fmt(r.points) + ' ' + T('pts') + ' → ' + money(r.amount) + ' €';
-    var when = r.processed_at || r.created || '';
-    if(r.note && r.note !== 'failed') sub += ' · ' + noteText(r.note);
-    return '<div class="req ' + cls + '"><span class="dot"></span><div class="txt"><b>' +
-      esc(title) + '</b><small>' + esc(sub + (when ? ' · ' + when : '')) + '</small></div></div>';
-  }).join('');
-  box.innerHTML = html; box.classList.remove('hidden');
+  var more = $('reqMoreBtn');
+  if(!state.me || !state.me.redeems || !state.me.redeems.length){
+    box.classList.add('hidden'); box.innerHTML = '';
+    if(more) more.classList.add('hidden');
+    return;
+  }
+  var all = state.me.redeems;
+  var list = all.slice(0, 5);
+  box.innerHTML = list.map(reqItemHTML).join('');
+  box.classList.remove('hidden');
+  if(more) more.classList.toggle('hidden', all.length <= 5);
   if(list.some(function(r){return r.status==='pending';})){
     if(vis !== 'hidden') schedule(1500);
   }
@@ -1718,34 +1816,69 @@ function fmtDate(s){
     return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 }
+function flowItemHTML(f, tab){
+  var delta, unit, label;
+  if(tab === 'points'){
+    delta = Number(f.p1 || 0) + Number(f.p2 || 0);
+    unit = ' ' + T('pts');
+    label = flowMemo('points', f);
+  }else{
+    var fs = Number(f.fs);
+    var je = Number(f.je || 0), pr = Number(f.present || 0);
+    delta = fs === 3 ? -je : (fs === 6 ? -je : je + pr);
+    unit = ' €';
+    label = flowMemo('czk', f);
+  }
+  var plus = delta >= 0;
+  var sign = plus ? '+' : '−';
+  var amt = tab === 'points' ? fmt(Math.abs(delta)) : money(Math.abs(delta));
+  return '<div class="flow"><div class="flow-ic ' + (plus?'plus':'minus') + '">' + (plus?'↑':'↓') + '</div>' +
+    '<div class="flow-main"><b>' + esc(label) + '</b><small>' + esc(fmtDate(f.d)) + '</small></div>' +
+    '<div class="flow-amt ' + (plus?'plus':'minus') + '">' + sign + amt + unit + '</div></div>';
+}
 function renderFlows(){
   if(!state.me){ return; }
   var box = $('flowList');
   var arr = (state.me.flows && state.me.flows[state.tab === 'points' ? 'points' : 'czk']) || [];
   $('tabPoints').className = 'tab' + (state.tab === 'points' ? ' on' : '');
   $('tabCzk').className = 'tab' + (state.tab === 'czk' ? ' on' : '');
+  var more = $('flowMoreBtn');
+  if(more){ more.classList.toggle('hidden', arr.length <= 5); }
   if(!arr.length){ box.innerHTML = '<div class="empty">' + esc(T('empty')) + '</div>'; return; }
-  var html = arr.map(function(f){
-    var delta, unit, label;
-    if(state.tab === 'points'){
-      delta = Number(f.p1 || 0) + Number(f.p2 || 0);
-      unit = ' ' + T('pts');
-      label = flowMemo('points', f);
-    }else{
-      var fs = Number(f.fs);
-      var je = Number(f.je || 0), pr = Number(f.present || 0);
-      delta = fs === 3 ? -je : (fs === 6 ? -je : je + pr);
-      unit = ' €';
-      label = flowMemo('czk', f);
-    }
-    var plus = delta >= 0;
-    var sign = plus ? '+' : '−';
-    var amt = state.tab === 'points' ? fmt(Math.abs(delta)) : money(Math.abs(delta));
-    return '<div class="flow"><div class="flow-ic ' + (plus?'plus':'minus') + '">' + (plus?'↑':'↓') + '</div>' +
-      '<div class="flow-main"><b>' + esc(label) + '</b><small>' + esc(fmtDate(f.d)) + '</small></div>' +
-      '<div class="flow-amt ' + (plus?'plus':'minus') + '">' + sign + amt + unit + '</div></div>';
-  }).join('');
-  box.innerHTML = html;
+  box.innerHTML = arr.slice(0, 5).map(function(f){ return flowItemHTML(f, state.tab); }).join('');
+}
+function showHist(tab){
+  if(!state.me) return;
+  closeMenu();
+  state.histTab = (tab === 'czk' || tab === 'redeem') ? tab : 'points';
+  $('dashView').classList.add('hidden');
+  $('histView').classList.remove('hidden');
+  renderHist();
+  window.scrollTo(0, 0);
+}
+function closeHist(){
+  $('histView').classList.add('hidden');
+  $('dashView').classList.remove('hidden');
+  var idx = state.histTab === 'redeem' ? 0 : 2;
+  var ps = document.querySelectorAll('#dashView .panel');
+  if(ps[idx]){ try{ ps[idx].scrollIntoView({block:'start'}); }catch(e){} }
+}
+function renderHist(){
+  if(!state.me) return;
+  var t = state.histTab || 'points';
+  $('htabPoints').className = 'tab' + (t === 'points' ? ' on' : '');
+  $('htabCzk').className = 'tab' + (t === 'czk' ? ' on' : '');
+  $('htabRedeem').className = 'tab' + (t === 'redeem' ? ' on' : '');
+  var box = $('histList');
+  if(t === 'redeem'){
+    var rs = state.me.redeems || [];
+    box.innerHTML = rs.length ? '<div class="req-list">' + rs.map(reqItemHTML).join('') + '</div>'
+      : '<div class="empty">' + esc(T('noRedeem')) + '</div>';
+    return;
+  }
+  var arr = (state.me.flows && state.me.flows[t]) || [];
+  box.innerHTML = arr.length ? arr.map(function(f){ return flowItemHTML(f, t); }).join('')
+    : '<div class="empty">' + esc(T('empty')) + '</div>';
 }
 function openModal(){
   $('codeModal').classList.remove('hidden');
@@ -1791,6 +1924,13 @@ $('redeemBtn').addEventListener('click', doRedeem);
 $('mcHideBtn').addEventListener('click', function(){ state.hidden = !state.hidden; renderAll(); });
 $('tabPoints').addEventListener('click', function(){ state.tab='points'; renderFlows(); });
 $('tabCzk').addEventListener('click', function(){ state.tab='czk'; renderFlows(); });
+$('flowMoreBtn').addEventListener('click', function(){ showHist(state.tab); });
+$('reqMoreBtn').addEventListener('click', function(){ showHist('redeem'); });
+$('histBack').addEventListener('click', closeHist);
+$('htabPoints').addEventListener('click', function(){ state.histTab='points'; renderHist(); });
+$('htabCzk').addEventListener('click', function(){ state.histTab='czk'; renderHist(); });
+$('htabRedeem').addEventListener('click', function(){ state.histTab='redeem'; renderHist(); });
+$('langBtnHist').addEventListener('click', openLang);
 $('expandBtn').addEventListener('click', openModal);
 $('modalClose').addEventListener('click', closeModal);
 $('codeModal').addEventListener('click', function(e){ if(e.target === $('codeModal')) closeModal(); });
