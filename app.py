@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs
 
 # ---------------- 配置（全部走 Render 环境变量） ----------------
 PORT = int(os.environ.get('PORT', '10000') or 10000)
@@ -42,6 +43,10 @@ elif CANONICAL_HOST.startswith('http://'):
     CANONICAL_HOST = CANONICAL_HOST[7:].strip('/')
 GITHUB_API = 'https://api.github.com'
 GH_TIMEOUT = 25
+# 微信公众号（可选）：配置后网页分享到微信好友/朋友圈可自定义标题、描述、logo
+WX_APPID = (os.environ.get('WX_APPID') or '').strip()
+WX_APPSECRET = (os.environ.get('WX_APPSECRET') or '').strip()
+WX_VERIFY_TEXT = (os.environ.get('WX_VERIFY_TEXT') or '').strip()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(HERE, 'web')
@@ -519,6 +524,43 @@ def _norm_card(v):
 
 
 # ---------------- HTTP 服务 ----------------
+_wx_lock = threading.Lock()
+_wx_cache = {'token': '', 'token_exp': 0, 'ticket': '', 'ticket_exp': 0}
+
+
+def _wx_api(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mercamontijo-VIP/1.0'})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode('utf-8', 'replace'))
+
+
+def _wx_jsapi_ticket():
+    now = time.time()
+    with _wx_lock:
+        if _wx_cache['ticket'] and now < _wx_cache['ticket_exp']:
+            return _wx_cache['ticket'], None
+        if not WX_APPID or not WX_APPSECRET:
+            return None, 'wx_not_configured'
+        try:
+            if not (_wx_cache['token'] and now < _wx_cache['token_exp']):
+                d = _wx_api('https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=%s&secret=%s' % (WX_APPID, WX_APPSECRET))
+                if not d.get('access_token'):
+                    return None, 'token:%s' % (d.get('errcode') or d.get('errmsg') or 'error')
+                _wx_cache['token'] = d['access_token']
+                _wx_cache['token_exp'] = now + int(d.get('expires_in') or 7200) - 300
+            d = _wx_api('https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=%s&type=jsapi' % _wx_cache['token'])
+            if d.get('errcode') == 40001 or d.get('errcode') == 42001:
+                _wx_cache['token'] = ''
+            if not d.get('ticket'):
+                return None, 'ticket:%s' % (d.get('errcode') or d.get('errmsg') or 'error')
+            _wx_cache['ticket'] = d['ticket']
+            _wx_cache['ticket_exp'] = now + int(d.get('expires_in') or 7200) - 300
+            return _wx_cache['ticket'], None
+        except Exception as e:
+            return None, str(e)[:160]
+
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     server_version = 'MMVIP/1.0'
@@ -668,6 +710,24 @@ class Handler(BaseHTTPRequestHandler):
                                 'application/javascript; charset=utf-8'):
                     return
                 return self._err(404, 'not_found')
+            if path.startswith('/MP_verify_') and path.endswith('.txt'):
+                if WX_VERIFY_TEXT:
+                    return self._send(200, WX_VERIFY_TEXT.encode('utf-8'), 'text/plain; charset=utf-8')
+                return self._err(404, 'not_found')
+            if path == '/api/wx/jssdk':
+                qs = parse_qs(self.path.split('?', 1)[1] if '?' in self.path else '')
+                url = (qs.get('url') or [''])[0].strip()
+                if not url.startswith('http'):
+                    return self._json({'ok': False, 'error': 'bad_url'}, 400)
+                ticket, err = _wx_jsapi_ticket()
+                if err:
+                    return self._json({'ok': False, 'error': err}, 503)
+                nonce = secrets.token_hex(8)
+                ts = str(int(time.time()))
+                raw = 'jsapi_ticket=%s&noncestr=%s&timestamp=%s&url=%s' % (ticket, nonce, ts, url)
+                sig = hashlib.sha1(raw.encode('utf-8')).hexdigest()
+                return self._json({'ok': True, 'appId': WX_APPID, 'timestamp': ts,
+                                   'nonceStr': nonce, 'signature': sig})
             if path == '/health':
                 return self._json({'ok': True, 't': _now()})
             if path == '/api/ping':
@@ -679,6 +739,7 @@ class Handler(BaseHTTPRequestHandler):
                     pass
                 return self._json({'ok': True, 'store': {'name': current_store_name()},
                                    'brand': STORE_NAME,
+                                   'wx': bool(WX_APPID and WX_APPSECRET),
                                    'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR}})
             if path == '/api/me':
                 card = self._auth_card()
