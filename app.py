@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """MERCAMONTIJO 会员中心（Render 云端服务）
 
-- 顾客端：卡号 / 手机号 / 邮箱 + 密码登录；首次用店员给的初始密码登录必须设置新密码；查看积分 / 储值 / 流水 / 电子会员码，自助积分兑换储值。
+- 顾客端：卡号 / 手机号 / 邮箱 + 密码登录；首次用店员给的初始密码登录必须设置新密码；查看积分 / 储值 / 流水（首页最近 5 条 + 全部记录页）/ 电子会员码，自助积分兑换储值。
 - 门店端：pda_server 定时把凌扬会员快照推上来；本服务再拉取待处理的兑换请求。
 - 存储：GitHub 私有仓库（Contents API）当硬盘，data/*.json 为唯一持久化数据。
 - 只用 Python 标准库，Render 免费 Web Service 直接 `python app.py` 即可。
@@ -306,7 +306,7 @@ class Store(object):
             item = {}
             for key in ('points', 'czk'):
                 arr = f.get(key)
-                item[key] = list(arr)[:60] if isinstance(arr, list) else []
+                item[key] = list(arr)[:150] if isinstance(arr, list) else []
             cleaned_flows[card] = item
 
         with self.lock:
@@ -500,14 +500,14 @@ class Store(object):
     def member_flows(self, card):
         f = self._get('flows').get('flows') or {}
         x = f.get(card) or {}
-        return {'points': list(x.get('points') or [])[:40],
-                'czk': list(x.get('czk') or [])[:40]}
+        return {'points': list(x.get('points') or [])[:150],
+                'czk': list(x.get('czk') or [])[:150]}
 
     def redeems_of(self, card):
         reqs = self._get('redeems').get('requests') or []
         mine = [dict(r) for r in reqs if isinstance(r, dict) and str(r.get('card')) == card]
         mine.sort(key=lambda r: r.get('created_ts') or 0, reverse=True)
-        return mine[:20]
+        return mine[:200]
 
     def add_redeem(self, card, blocks):
         try:
@@ -803,7 +803,7 @@ class Handler(BaseHTTPRequestHandler):
             'available_points': max(0.0, round(points - pending_pts, 2)),
             'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR},
             'flows': STORE.member_flows(card),
-            'redeems': redeems[:12],
+            'redeems': redeems,
             'store': {'name': current_store_name()},
             'updated': STORE._get('members').get('updated') or 0,
             'server_time': _now(),
