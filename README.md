@@ -6,7 +6,7 @@ MERCAMONTIJO 的会员积分 / 储值云端页面。Render 免费 Web Service �
 - 品牌：**MERCAMONTIJO**（Bazar Center · Venta Directa），页面不显示 CJ/JD。
 - 仓库分工：`xiaomaomiii/mercamontijo`（公开，仅代码，供 Render 拉取）+
   `xiaomaomiii/mercamontijo-data`（私有，存放会员与流水数据，由 `GITHUB_REPO` 指定）。
-- 线上地址：`https://lypos-vip-qxfd.onrender.com`（改名不会改变 onrender.com 子域名；新服务地址见 Render 控制台）。
+- 线上地址：`https://mercamontijo.onrender.com`（Render 旧服务改名不会改 onrender.com 子域名，因此另建同名新服务 `srv-dckkbtd6e07s738bvjj0`，旧服务已删除）。
 - 页面语言（10 种，自动识别浏览器语言并记忆）：Español、English、中文、हिन्दी、اردو、العربية、Français、Português、Română、Русский（阿拉伯语/乌尔都语自动 RTL）。
 
 ## 功能
