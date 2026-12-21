@@ -1,146 +1,221 @@
 <!doctype html>
-<html lang="es" translate="no">
+<html lang="es" dir="ltr" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#06251c">
 <meta name="robots" content="noindex,nofollow">
-<title>CJ · Club de Clientes</title>
+<meta name="description" content="MERCAMONTIJO · Club de Clientes">
+<title>MERCAMONTIJO · Club de Clientes</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
 :root{
-  --bg:#f2f4f8; --card:#ffffff; --ink:#0f172a; --sub:#64748b; --line:#e2e8f0;
-  --navy:#0b1f3a; --navy2:#15325c; --gold:#e8b44a; --gold2:#f7d488;
-  --green:#0f9d76; --green-bg:#e8f7f1; --red:#d64545; --red-bg:#fdecec;
-  --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.08);
+  --bg:#f3f1ea; --card:#fffdf9; --ink:#132019; --sub:#6b776f; --line:#e8e2d6;
+  --emerald:#0b3d2f; --emerald2:#125a45; --emerald3:#1f7a5e;
+  --gold:#c9a25d; --gold2:#ecd29a; --gold3:#8a6a2f;
+  --green:#0f8a63; --green-bg:#e7f5ef; --red:#c0473f; --red-bg:#fbeceb;
+  --cream:#f8f4ea; --radius:22px;
+  --shadow:0 12px 34px rgba(19,32,25,.08);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans Arabic",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
-    "PingFang SC","Microsoft YaHei",Arial,sans-serif;
-  background:radial-gradient(1200px 500px at 50% -10%,#dbe4f3 0%,var(--bg) 55%) fixed;
-  color:var(--ink);line-height:1.45;min-height:100vh;
-  -webkit-font-smoothing:antialiased;
+  font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;min-height:100vh;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 46px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- 品牌件 ---------- */
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:42px;height:42px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#125a45,#06251c);border:1px solid rgba(236,210,154,.55);
+  color:var(--gold2);font-family:var(--serif);font-weight:700;font-size:22px;line-height:1;
+  box-shadow:0 8px 20px -8px rgba(6,37,28,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.brand-txt{min-width:0}
+.brand-txt strong{display:block;font-family:var(--serif);font-size:16px;letter-spacing:2.2px;line-height:1.15;white-space:nowrap}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;opacity:.72;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-light .brand-txt strong{color:#fbf6ea}
+.brand-light .brand-txt span{color:rgba(251,246,234,.8)}
+.dash .brand-txt strong{color:var(--emerald)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,253,249,.92);color:var(--emerald);
+  font-size:12px;font-weight:800;letter-spacing:.8px;backdrop-filter:blur(10px);
+  transition:transform .15s,box-shadow .15s,background .15s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(19,32,25,.12)}
+.pill svg{width:15px;height:15px;flex:none}
+.pill .chev{width:12px;height:12px;opacity:.65}
+.pill-dark{background:rgba(255,255,255,.12);border-color:rgba(236,210,154,.38);color:#fbf6ea}
+.pill-dark:hover{background:rgba(255,255,255,.19)}
 
 /* ---------- 登录 ---------- */
-.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 18px}
-.login-card{width:100%;max-width:420px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);
-  padding:30px 24px 24px;border:1px solid rgba(255,255,255,.7)}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--navy),var(--navy2));
-  color:#fff;font-weight:800;font-size:20px;letter-spacing:.5px;display:flex;align-items:center;
-  justify-content:center;box-shadow:0 6px 16px rgba(11,31,58,.28);position:relative;overflow:hidden;flex:none}
-.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 55%,rgba(232,180,74,.55));pointer-events:none}
-.brand-txt strong{display:block;font-size:17px;line-height:1.2}
-.brand-txt span{display:block;font-size:12px;color:var(--sub);letter-spacing:.4px;text-transform:uppercase}
-.login h1{font-size:23px;margin:22px 0 4px;letter-spacing:-.2px}
-.login .lead{color:var(--sub);font-size:14px;margin:0 0 20px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.2px}
-.input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;
-  font-size:16px;background:#fbfcfe;outline:none;transition:border-color .15s, box-shadow .15s}
-.input:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(21,50,92,.10);background:#fff}
-.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy2));
-  color:#fff;font-weight:700;font-size:15.5px;letter-spacing:.2px;box-shadow:0 8px 20px rgba(11,31,58,.24);
-  transition:transform .08s, filter .15s}
-.btn:active{transform:scale(.985)}
-.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
-.btn.gold{background:linear-gradient(135deg,#d99a2b,#e8b44a);color:#1c1403;box-shadow:0 8px 20px rgba(217,154,43,.28)}
-.msg{min-height:20px;font-size:13.5px;margin:10px 0 0;text-align:center;color:var(--red)}
+.login{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px;overflow:hidden;background:#06251c}
+.login::before{content:"";position:absolute;inset:0;background:url('/assets/store.jpg') center/cover no-repeat;transform:scale(1.03);filter:saturate(1.05) contrast(1.02)}
+.login::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,24,18,.82) 0%,rgba(5,32,24,.52) 36%,rgba(4,22,17,.9) 100%),
+  radial-gradient(640px 420px at 12% 88%,rgba(201,162,93,.3),transparent 64%)}
+.login>*{position:relative;z-index:1}
+.login-top{width:100%;max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.login-main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 0 16px}
+.login-card{width:100%;max-width:446px;background:rgba(255,253,248,.97);border-radius:28px;padding:30px 28px 24px;
+  border:1px solid rgba(236,210,154,.65);
+  box-shadow:0 34px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.8);
+  animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card-brand{text-align:center;margin-bottom:19px}
+.emblem{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#125a45,#06251c);border:1px solid rgba(236,210,154,.6);
+  color:var(--gold2);font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;
+  box-shadow:0 16px 30px -12px rgba(6,37,28,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.wordmark{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:3.4px;color:var(--emerald);line-height:1.1;padding-inline-start:3px}
+.tagline{margin-top:6px;font-size:9.5px;letter-spacing:2.1px;text-transform:uppercase;color:var(--gold3);font-weight:800}
+.rule{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--sub);font-size:10px;letter-spacing:1.9px;text-transform:uppercase;white-space:nowrap}
+.rule i{flex:1;height:1px;min-width:14px;background:linear-gradient(90deg,transparent,var(--line))}
+.rule i:last-child{background:linear-gradient(90deg,var(--line),transparent)}
+.login h1{font-family:var(--serif);font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-.2px;text-align:center;color:var(--ink)}
+.login .lead{color:var(--sub);font-size:13.5px;margin:0 0 19px;text-align:center;line-height:1.55}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:700;color:#46534b;margin-bottom:7px;letter-spacing:.4px}
+.ctl{position:relative}
+.ctl .ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a2ada6;pointer-events:none}
+.input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 15px;font-size:16px;background:#fbf9f4;outline:none;color:var(--ink);
+  transition:border-color .15s,box-shadow .15s,background .15s}
+.input.has-ic{padding-inline-start:46px}
+.input.has-toggle{padding-inline-end:48px}
+.input:focus{border-color:var(--emerald2);box-shadow:0 0 0 4px rgba(18,90,69,.1);background:#fff}
+.pwd-toggle{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:none;border-radius:10px;background:transparent;color:#8d9992;display:flex;align-items:center;justify-content:center;padding:0}
+.pwd-toggle:hover{background:#f1ede4;color:var(--emerald)}
+.pwd-toggle svg{width:19px;height:19px}
+.btn{position:relative;width:100%;height:54px;border:none;border-radius:15px;overflow:hidden;
+  background:linear-gradient(135deg,#0a3a2c,#166a51);color:#fdf8ec;font-weight:800;font-size:15px;letter-spacing:.5px;
+  box-shadow:0 16px 28px -14px rgba(11,61,47,.75),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .1s,filter .15s,opacity .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.988)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:shine 4.4s ease-in-out infinite}
+@keyframes shine{0%,58%{left:-45%}100%{left:135%}}
+.btn.gold{background:linear-gradient(135deg,#b6873c,#e3c07b 55%,#c79c52);color:#241a08;
+  box-shadow:0 16px 28px -14px rgba(182,135,60,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost{background:#fff;color:var(--emerald);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost::after{display:none}
+.msg{min-height:20px;font-size:13px;margin:10px 0 0;text-align:center;color:var(--red);line-height:1.45}
 .msg.ok{color:var(--green)}
-.perks{margin:22px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);display:grid;gap:9px}
-.perk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
-.perk i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green-bg);color:var(--green);
-  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
-.login-foot{margin-top:16px;font-size:12px;color:#94a3b8;text-align:center}
-.lang-link{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5}
-.pill-lang{border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
-  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.perks{margin-top:18px;padding-top:15px;border-top:1px solid #efeade;display:grid;gap:9px}
+.perk{display:flex;align-items:center;gap:11px;font-size:13px;color:#3f4c44;line-height:1.4}
+.perk i{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#fbf3e2,#f0e0be);border:1px solid rgba(201,162,93,.35);
+  color:var(--gold3);font-style:normal;font-family:var(--serif);font-weight:700;font-size:13px}
+.login-foot{margin-top:14px;font-size:11.5px;color:#94a097;text-align:center;line-height:1.55}
+.login-legal{width:100%;max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;
+  color:rgba(251,246,234,.74);font-size:11px;letter-spacing:.3px;text-align:center}
+.login-legal svg{width:13px;height:13px;flex:none}
 
 /* ---------- 会员首页 ---------- */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.topbar .brand{gap:10px}
-.topbar .logo{width:38px;height:38px;border-radius:11px;font-size:16px}
-.topbar .brand-txt strong{font-size:15px}
-.topbar .brand-txt span{font-size:10.5px}
-.top-actions{display:flex;align-items:center;gap:8px}
-.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;height:34px;padding:0 12px;
-  font-size:12.5px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:5px}
-.member-card{position:relative;border-radius:22px;padding:20px 20px 18px;color:#fff;overflow:hidden;
-  background:linear-gradient(135deg,#081a33 0%,#12315b 55%,#1d4479 100%);
-  box-shadow:0 18px 36px rgba(11,31,58,.28);margin-bottom:14px}
-.member-card::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;
-  right:-90px;top:-110px;background:radial-gradient(circle,rgba(232,180,74,.38),transparent 68%)}
-.member-card::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
-  left:-70px;bottom:-100px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 66%)}
-.mc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.mc-brand{font-weight:800;letter-spacing:1.5px;font-size:13px;color:var(--gold2)}
-.mc-kind{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.mc-name{font-size:21px;font-weight:700;margin:16px 0 2px;position:relative;z-index:1;letter-spacing:.2px;word-break:break-word}
-.mc-cardno{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
-  letter-spacing:1.6px;color:rgba(255,255,255,.82);position:relative;z-index:1}
-.mc-bottom{display:flex;gap:18px;align-items:flex-end;margin-top:18px;position:relative;z-index:1}
-.mc-stat span{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.58);margin-bottom:2px}
-.mc-stat b{font-size:24px;font-weight:800;letter-spacing:-.4px}
-.mc-stat b small{font-size:12px;font-weight:600;opacity:.7;margin-left:2px}
-.mc-spacer{flex:1}
-.mc-badge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(232,180,74,.18);
-  border:1px solid rgba(232,180,74,.45);color:var(--gold2);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.dash{background:
+  radial-gradient(820px 420px at 88% -8%,#dfeee6 0%,transparent 62%),
+  radial-gradient(620px 380px at -12% 8%,#f6ead2 0%,transparent 58%),var(--bg);
+  background-attachment:fixed;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.topbar .logo{width:40px;height:40px;border-radius:12px;font-size:20px}
+.topbar .brand-txt strong{font-size:14.5px;letter-spacing:1.9px}
+.topbar .brand-txt span{font-size:9px;letter-spacing:1.2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.top-actions .pill{height:36px;padding:0 11px}
+.member-card{position:relative;border-radius:26px;padding:22px 22px 20px;color:#fdf8ec;overflow:hidden;margin-bottom:14px;
+  background:
+    radial-gradient(130% 150% at 100% 0%,rgba(236,210,154,.38) 0%,transparent 46%),
+    radial-gradient(110% 130% at 0% 110%,rgba(31,122,94,.55) 0%,transparent 58%),
+    linear-gradient(135deg,#05221a 0%,#0a382b 48%,#11503c 100%);
+  box-shadow:0 26px 50px -22px rgba(6,37,28,.65),inset 0 1px 0 rgba(255,255,255,.16)}
+.member-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
+.member-card::after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;inset-inline-end:-105px;top:-125px;pointer-events:none;
+  background:radial-gradient(circle,rgba(236,210,154,.45),transparent 68%)}
+.mc-watermark{position:absolute;inset-inline-end:8px;bottom:-52px;font-family:var(--serif);font-size:196px;line-height:1;font-weight:700;color:rgba(236,210,154,.1);pointer-events:none}
+.mc-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mc-brand{display:block;font-family:var(--serif);font-weight:700;letter-spacing:2.4px;font-size:15px;color:var(--gold2);line-height:1.15}
+.mc-kind{display:block;font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(253,248,236,.62);margin-top:3px}
+.mc-badge{flex:none;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:999px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(236,210,154,.16);border:1px solid rgba(236,210,154,.5);color:var(--gold2)}
+.mc-chiprow{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:18px}
+.mc-chip{width:40px;height:30px;border-radius:7px;position:relative;background:linear-gradient(135deg,#f6e3b8,#c9a25d 55%,#9c7838);
+  box-shadow:inset 0 0 0 1px rgba(60,40,10,.25)}
+.mc-chip::before{content:"";position:absolute;inset-inline:9px;top:8px;height:1px;background:rgba(70,46,12,.45);box-shadow:0 5px 0 rgba(70,46,12,.45),0 10px 0 rgba(70,46,12,.45)}
+.mc-chip::after{content:"";position:absolute;width:10px;height:14px;inset-inline-start:15px;top:8px;border:1px solid rgba(70,46,12,.5);border-radius:3px}
+.mc-wave{width:20px;height:20px;color:rgba(253,248,236,.62)}
+.mc-name{position:relative;z-index:1;font-family:var(--serif);font-size:24px;font-weight:700;margin:12px 0 4px;letter-spacing:.3px;word-break:break-word;line-height:1.2}
+.mc-cardno{position:relative;z-index:1;font-family:var(--mono);font-size:13.5px;letter-spacing:2px;color:rgba(253,248,236,.82)}
+.mc-bottom{position:relative;z-index:1;display:flex;gap:28px;align-items:flex-end;margin-top:20px}
+.mc-stat span{display:block;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(253,248,236,.58);margin-bottom:4px}
+.mc-stat b{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.3px;line-height:1}
+.mc-stat b small{font-family:var(--sans);font-size:12px;font-weight:600;opacity:.7;margin-inline-start:3px}
 
-.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-.stat span{display:block;font-size:11px;color:var(--sub);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block;word-break:break-word}
-.stat b small{font-size:11px;font-weight:600;color:var(--sub);margin-left:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 12px 12px;box-shadow:0 8px 22px rgba(19,32,25,.045)}
+.stat span{display:block;font-size:10.5px;color:var(--sub);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font-size:18px;font-weight:800;letter-spacing:-.3px;display:block;word-break:break-word;color:var(--ink)}
+.stat b small{font-size:11px;font-weight:600;color:var(--sub);margin-inline-start:2px}
+.stat.accent{background:linear-gradient(160deg,#f2faf6,#fffdf9);border-color:#d9ece3}
 .stat.accent b{color:var(--green)}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
-.panel-head h2{font-size:15.5px;margin:0;letter-spacing:-.1px}
-.panel-sub{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(19,32,25,.05);animation:rise .45s ease both}
+.panel-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.panel-ic{width:38px;height:38px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#fbf3e2,#f0e0be);border:1px solid rgba(201,162,93,.35);color:var(--gold3)}
+.panel-ic svg{width:19px;height:19px}
+.panel-head h2{font-family:var(--serif);font-size:17.5px;margin:0;letter-spacing:.1px;line-height:1.2}
+.panel-sub{font-size:12px;color:var(--sub);margin:0 0 12px;line-height:1.45}
+.panel-head .panel-sub{margin:2px 0 0}
+.panel-head + .code-box,.panel-head + .tabs{margin-top:2px}
+.panel > .panel-head:has(+ p.panel-sub){margin-bottom:6px}
 
-.redeem-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);
-  border-radius:14px;padding:10px;margin-bottom:12px}
-.step{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:21px;
-  font-weight:600;color:var(--navy);line-height:1;flex:none;display:flex;align-items:center;justify-content:center}
+.redeem-row{display:flex;align-items:center;gap:10px;background:#faf7f0;border:1px solid #efe9dc;border-radius:16px;padding:10px;margin-bottom:12px}
+.step{width:44px;height:44px;flex:none;border-radius:13px;border:1px solid var(--line);background:#fff;color:var(--emerald);
+  font-size:22px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .15s}
+.step:hover:not(:disabled){background:#f6f2e8}
+.step:active:not(:disabled){transform:scale(.94)}
 .step:disabled{opacity:.35}
 .redeem-info{flex:1;text-align:center;min-width:0}
-.redeem-info b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.2px}
-.redeem-info span{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
-.btn-redeem{height:46px;border-radius:12px}
-.redeem-note{font-size:11.5px;color:var(--sub);text-align:center;margin:9px 0 0}
+.redeem-info b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.redeem-info span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+.btn-redeem{height:50px;font-size:14px}
+.redeem-note{font-size:11.5px;color:var(--sub);text-align:center;margin:10px 0 0;line-height:1.5}
 .req-list{display:grid;gap:8px;margin-top:12px}
-.req{display:flex;align-items:center;gap:10px;border-radius:11px;padding:9px 11px;font-size:12.5px;border:1px solid var(--line);background:#fbfcfe}
-.req.pending{background:#fff9ec;border-color:#f3dfae}
-.req.done{background:var(--green-bg);border-color:#bfe8d8;color:#0b6b52}
-.req.failed{background:var(--red-bg);border-color:#f5c6c6;color:#a52a2a}
+.req{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-size:12.5px;border:1px solid var(--line);background:#fbf9f4}
+.req.pending{background:#fff9ec;border-color:#f0dfb6}
+.req.done{background:var(--green-bg);border-color:#bfe6d6;color:#0b6b52}
+.req.failed{background:var(--red-bg);border-color:#f3c6c3;color:#a1342c}
 .req .dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
 .req.pending .dot{animation:pulse 1.1s infinite}
 .req .txt{flex:1;min-width:0}
 .req .txt b{font-weight:700}
-.req .txt small{display:block;color:inherit;opacity:.72;font-size:11px}
+.req .txt small{display:block;color:inherit;opacity:.75;font-size:11px;margin-top:1px}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
-.code-box{display:flex;gap:14px;align-items:center}
-.code-box .barcode-wrap{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
-#barcode{max-width:100%;height:64px;display:block;margin:0 auto}
-.code-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#475569;letter-spacing:1px;margin-top:2px}
-.btn-expand{flex:none;height:42px;border-radius:11px;padding:0 14px;border:1.5px solid var(--navy);background:#fff;
-  color:var(--navy);font-weight:700;font-size:12.5px;white-space:nowrap}
+.code-box{display:flex;gap:12px;align-items:center}
+.barcode-wrap{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px 8px;text-align:center}
+#barcode{max-width:100%;height:68px;display:block;margin:0 auto}
+.code-num{font-family:var(--mono);font-size:12.5px;color:#46534b;letter-spacing:1.4px;margin-top:3px}
+.btn-expand{flex:none;min-height:44px;border-radius:13px;padding:0 15px;border:1.5px solid var(--emerald);background:#fff;
+  color:var(--emerald);font-weight:700;font-size:12.5px;white-space:nowrap;transition:background .15s,color .15s}
+.btn-expand:hover{background:var(--emerald);color:#fdf8ec}
 
-.tabs{display:flex;gap:6px;background:#f1f5f9;border-radius:11px;padding:4px;margin:2px 0 6px}
-.tab{flex:1;border:none;background:transparent;border-radius:8px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--sub)}
-.tab.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.08)}
-.flow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #f1f5f9}
+.tabs{display:flex;gap:5px;background:#efece3;border-radius:12px;padding:4px;margin:0 0 6px}
+.tab{flex:1;border:none;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--sub);transition:background .15s,color .15s,box-shadow .15s}
+.tab.on{background:#fff;color:var(--emerald);box-shadow:0 3px 10px rgba(19,32,25,.1)}
+.flow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #f2eee5}
 .flow:last-child{border-bottom:none}
-.flow-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:15px;flex:none;background:#eef2f7;color:var(--navy2)}
+.flow-ic{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;background:#eef2ef;color:var(--emerald2)}
 .flow-ic.plus{background:var(--green-bg);color:var(--green)}
 .flow-ic.minus{background:var(--red-bg);color:var(--red)}
 .flow-main{flex:1;min-width:0}
@@ -149,32 +224,68 @@ button{cursor:pointer}
 .flow-amt{font-size:14px;font-weight:800;white-space:nowrap}
 .flow-amt.plus{color:var(--green)}
 .flow-amt.minus{color:var(--red)}
-.empty{padding:22px 10px;text-align:center;color:#94a3b8;font-size:13px}
-.foot{font-size:11.5px;color:#94a3b8;text-align:center;margin-top:6px;line-height:1.6}
-.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);margin-left:6px}
-.sync-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
-.sync-pill.off i{background:#cbd5e1}
+.empty{padding:24px 10px;text-align:center;color:#99a39c;font-size:13px}
+.foot{text-align:center;margin-top:4px;line-height:1.7}
+.foot-sync{font-size:11.5px;color:#94a097}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);margin-inline-start:6px}
+.sync-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite}
+.sync-pill.off i{background:#cbd5cf;animation:none}
+.foot-sec{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;color:#9da69f;margin-top:4px}
+.foot-sec svg{width:12px;height:12px}
 
-/* ---------- 会员码弹窗 ---------- */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(6,15,30,.62);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-box{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px 20px 16px;
-  box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;animation:pop .16s ease-out}
-@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:scale(1);opacity:1}}
-.modal-box h3{margin:0 0 2px;font-size:17px}
+/* ---------- 弹窗 ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(4,20,15,.64);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-box{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:22px 20px 16px;text-align:center;
+  border:1px solid rgba(236,210,154,.55);box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:.55}to{transform:scale(1);opacity:1}}
+.modal-box h3{font-family:var(--serif);margin:0 0 2px;font-size:18px}
 .modal-box p{margin:0 0 14px;font-size:12.5px;color:var(--sub)}
-.modal-code{background:#fff;border:2px solid #0f172a;border-radius:14px;padding:14px 8px 10px}
+.modal-code{background:#fff;border:2px solid var(--emerald);border-radius:16px;padding:14px 8px 10px}
 #barcodeBig{width:100%;height:110px}
-.modal-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:800;
-  letter-spacing:2.5px;margin:10px 0 2px}
-.modal-name{font-size:13px;color:var(--sub);margin-bottom:14px}
+.modal-num{font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:2.5px;margin:10px 0 2px}
+.modal-name{font-size:13px;color:var(--sub);margin-bottom:4px}
+.modal-box .btn{margin-top:14px;height:48px}
 
-@media (max-width:380px){
-  .mc-stat b{font-size:21px}
-  .grid4{gap:7px}
-  .stat{padding:10px 9px}
+/* ---------- 语言选择 ---------- */
+.sheet-box{width:100%;max-width:440px;background:var(--card);border-radius:26px;padding:20px 18px 18px;
+  border:1px solid rgba(236,210,154,.55);box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .18s ease-out}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.sheet-head h3{font-family:var(--serif);font-size:19px;margin:0;color:var(--emerald)}
+.close-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.close-x:hover{background:#f6f2e8;color:var(--ink)}
+.lang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:min(62vh,420px);overflow:auto;padding:2px}
+.lang-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:start;
+  transition:border-color .15s,background .15s,transform .1s}
+.lang-item:hover{background:#faf7f0;transform:translateY(-1px)}
+.lang-item.on{border-color:var(--emerald2);background:#f1f8f4}
+.lang-code{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#fbf3e2,#f0e0be);border:1px solid rgba(201,162,93,.35);color:var(--gold3);font-size:11px;font-weight:800;letter-spacing:.6px}
+.lang-item.on .lang-code{background:linear-gradient(145deg,#125a45,#06251c);color:var(--gold2);border-color:transparent}
+.lang-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-check{width:16px;height:16px;flex:none;color:var(--emerald2);opacity:0}
+.lang-item.on .lang-check{opacity:1}
+[dir="rtl"] .lang-item,[dir="rtl"] .flow,[dir="rtl"] .panel-head,[dir="rtl"] .perk,[dir="rtl"] .brand{direction:rtl}
+
+@media (max-width:400px){
+  .wrap{padding:14px 12px 40px}
+  .login{padding:14px}
+  .login-card{padding:24px 18px 19px;border-radius:24px}
+  .wordmark{font-size:19px;letter-spacing:2.8px}
+  .member-card{padding:18px 17px 17px;border-radius:22px}
+  .mc-name{font-size:21px}
+  .mc-stat b{font-size:22px}
+  .mc-bottom{gap:20px}
+  .grid3{gap:7px}
+  .stat{padding:11px 9px}
   .stat b{font-size:16px}
-  .member-card{padding:17px 16px 15px}
+  .panel{padding:15px}
+  .topbar .brand-txt strong{font-size:12.5px;letter-spacing:1.4px}
+  .topbar .brand-txt span{display:none}
+  .lang-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -182,80 +293,128 @@ button{cursor:pointer}
 
 <!-- 登录 -->
 <div id="loginView" class="login">
-  <button id="langBtnLogin" class="pill-lang lang-link" type="button">ES / 中文</button>
-  <div class="login-card">
-    <div class="brand">
-      <div class="logo">CJ</div>
+  <div class="login-top">
+    <div class="brand brand-light">
+      <div class="logo">M</div>
       <div class="brand-txt">
-        <strong id="loginStore">CJ</strong>
-        <span data-i18n="club">Club de Clientes</span>
+        <strong class="js-brand">MERCAMONTIJO</strong>
+        <span data-i18n="tagline">Bazar Center · Venta Directa</span>
       </div>
     </div>
-    <h1 data-i18n="loginTitle">Tu tarjeta de cliente</h1>
-    <p class="lead" data-i18n="loginLead">Consulta tus puntos, tu saldo y canjéalos cuando quieras.</p>
-    <form id="loginForm" autocomplete="on" novalidate>
-      <div class="field">
-        <label for="cardInput" data-i18n="cardLabel">Número de tarjeta</label>
-        <input id="cardInput" class="input" type="text" inputmode="numeric" autocomplete="username"
-               maxlength="30" placeholder="10000001" required>
+    <button id="langBtnLogin" class="pill pill-dark" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      <span id="langCodeLogin">ES</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="login-main">
+    <div class="login-card">
+      <div class="card-brand">
+        <div class="emblem">M</div>
+        <div class="wordmark js-brand">MERCAMONTIJO</div>
+        <div class="tagline" data-i18n="tagline">Bazar Center · Venta Directa</div>
+        <div class="rule"><i></i><span data-i18n="club">Club de Clientes</span><i></i></div>
       </div>
-      <div class="field">
-        <label for="pwdInput" data-i18n="pwdLabel">Contraseña</label>
-        <input id="pwdInput" class="input" type="password" autocomplete="current-password"
-               maxlength="64" placeholder="••••••" required>
+      <h1 data-i18n="loginTitle">Tu tarjeta de cliente</h1>
+      <p class="lead" data-i18n="loginLead">Consulta tus puntos y tu saldo, y canjéalos al instante.</p>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="cardInput" data-i18n="cardLabel">Número de tarjeta</label>
+          <div class="ctl">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+            <input id="cardInput" class="input has-ic" type="text" inputmode="numeric" autocomplete="username"
+                   maxlength="30" placeholder="10000001" dir="ltr" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pwdInput" data-i18n="pwdLabel">Contraseña</label>
+          <div class="ctl">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            <input id="pwdInput" class="input has-ic has-toggle" type="password" autocomplete="current-password"
+                   maxlength="64" placeholder="••••••" dir="ltr" required>
+            <button id="pwdToggle" class="pwd-toggle" type="button" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="loginBtn" class="btn" type="submit" data-i18n="loginBtn">Entrar</button>
+        <p id="loginMsg" class="msg" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="perks">
+        <div class="perk"><i>1</i><span data-i18n="perk1">1 € de compra = 1 punto</span></div>
+        <div class="perk"><i>2</i><span data-i18n="perk2">100 puntos = 1 € de saldo</span></div>
+        <div class="perk"><i>3</i><span data-i18n="perk3">Canjea tus puntos tú mismo, al instante</span></div>
       </div>
-      <button id="loginBtn" class="btn" type="submit" data-i18n="loginBtn">Entrar</button>
-      <p id="loginMsg" class="msg" role="alert" aria-live="polite"></p>
-    </form>
-    <div class="perks">
-      <div class="perk"><i>1</i><span data-i18n="perk1">1 € de compra = 1 punto</span></div>
-      <div class="perk"><i>2</i><span data-i18n="perk2">100 puntos = 1 € de saldo en tu tarjeta</span></div>
-      <div class="perk"><i>3</i><span data-i18n="perk3">Canjea tus puntos tú mismo, al instante</span></div>
+      <div class="login-foot" data-i18n="loginFoot">Usa el número de tarjeta y la contraseña que te dieron en tienda.</div>
     </div>
-    <div class="login-foot" data-i18n="loginFoot">Usa el número de tarjeta y la contraseña que te dieron en tienda.</div>
+  </div>
+
+  <div class="login-legal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+    <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
   </div>
 </div>
 
 <!-- 会员首页 -->
-<div id="dashView" class="hidden">
+<div id="dashView" class="dash hidden">
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <div class="logo">CJ</div>
+        <div class="logo">M</div>
         <div class="brand-txt">
-          <strong id="dashStore">CJ</strong>
-          <span data-i18n="club">Club de Clientes</span>
+          <strong class="js-brand">MERCAMONTIJO</strong>
+          <span data-i18n="tagline">Bazar Center · Venta Directa</span>
         </div>
       </div>
       <div class="top-actions">
-        <button id="langBtn" class="icon-btn" type="button">ES / 中文</button>
-        <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logout">Salir</button>
+        <button id="langBtn" class="pill" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+          <span id="langCode">ES</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button id="logoutBtn" class="pill" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>
+          <span data-i18n="logout">Salir</span>
+        </button>
       </div>
     </div>
 
     <div class="member-card">
+      <span class="mc-watermark">M</span>
       <div class="mc-top">
-        <span class="mc-brand">CJ · MEMBER</span>
+        <div>
+          <span class="mc-brand js-brand">MERCAMONTIJO</span>
+          <span class="mc-kind" data-i18n="club">Club de Clientes</span>
+        </div>
         <span id="klBadge" class="mc-badge">Socio</span>
       </div>
+      <div class="mc-chiprow">
+        <div class="mc-chip"></div>
+        <svg class="mc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8.5 8.5a5 5 0 010 7M12 6a8 8 0 010 12M15.5 3.5a11.5 11.5 0 010 17"/></svg>
+      </div>
       <div id="mcName" class="mc-name">—</div>
-      <div id="mcCard" class="mc-cardno">—</div>
+      <div id="mcCard" class="mc-cardno" dir="ltr">—</div>
       <div class="mc-bottom">
         <div class="mc-stat"><span data-i18n="points">Puntos</span><b id="mcPoints">0</b></div>
         <div class="mc-stat"><span data-i18n="balance">Saldo</span><b><span id="mcBalance">0.00</span><small>€</small></b></div>
-        <div class="mc-spacer"></div>
       </div>
     </div>
 
-    <div class="grid4">
+    <div class="grid3">
       <div class="stat accent"><span data-i18n="availPoints">Puntos canjeables</span><b id="stAvail">0</b></div>
       <div class="stat"><span data-i18n="totalSpent">Consumo total</span><b><span id="stSpent">0.00</span><small>€</small></b></div>
       <div class="stat"><span data-i18n="memberSince">Cliente desde</span><b id="stSince">—</b></div>
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2 data-i18n="redeemTitle">Canjear puntos</h2></div>
-      <p class="panel-sub" id="redeemSub">100 puntos = 1 € de saldo</p>
+      <div class="panel-head">
+        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M8 7h6.5a2.5 2.5 0 010 5H9a2.5 2.5 0 000 5h7"/></svg></div>
+        <div>
+          <h2 data-i18n="redeemTitle">Canjear puntos</h2>
+          <p class="panel-sub" id="redeemSub">100 puntos = 1 € de saldo</p>
+        </div>
+      </div>
       <div class="redeem-row">
         <button id="minusBtn" class="step" type="button" aria-label="minus">−</button>
         <div class="redeem-info">
@@ -270,19 +429,25 @@ button{cursor:pointer}
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2 data-i18n="codeTitle">Mi código de socio</h2></div>
+      <div class="panel-head">
+        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/><path d="M2 9h20M2 15h20" opacity=".35"/></svg></div>
+        <h2 data-i18n="codeTitle">Mi código de socio</h2>
+      </div>
       <p class="panel-sub" data-i18n="codeSub">Muéstralo en caja para sumar puntos.</p>
       <div class="code-box">
         <div class="barcode-wrap">
           <svg id="barcode"></svg>
-          <div id="codeNum" class="code-num">—</div>
+          <div id="codeNum" class="code-num" dir="ltr">—</div>
         </div>
         <button id="expandBtn" class="btn-expand" type="button" data-i18n="expand">Ampliar</button>
       </div>
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2 data-i18n="histTitle">Movimientos</h2></div>
+      <div class="panel-head">
+        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h2 data-i18n="histTitle">Movimientos</h2>
+      </div>
       <div class="tabs">
         <button id="tabPoints" class="tab on" type="button" data-i18n="tabPoints">Puntos</button>
         <button id="tabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
@@ -291,7 +456,11 @@ button{cursor:pointer}
     </div>
 
     <div class="foot">
-      <span id="syncTxt"></span><span id="syncPill" class="sync-pill"><i></i><span id="syncPillTxt"></span></span>
+      <div class="foot-sync"><span id="syncTxt"></span><span id="syncPill" class="sync-pill"><i></i><span id="syncPillTxt"></span></span></div>
+      <div class="foot-sec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
+      </div>
     </div>
   </div>
 </div>
@@ -303,10 +472,21 @@ button{cursor:pointer}
     <p data-i18n="modalSub">Acerca esta pantalla al lector de caja</p>
     <div class="modal-code">
       <svg id="barcodeBig"></svg>
-      <div id="modalNum" class="modal-num">—</div>
+      <div id="modalNum" class="modal-num" dir="ltr">—</div>
       <div id="modalName" class="modal-name">—</div>
     </div>
-    <button id="modalClose" class="btn ghost" type="button" style="margin-top:14px" data-i18n="close">Cerrar</button>
+    <button id="modalClose" class="btn ghost" type="button" data-i18n="close">Cerrar</button>
+  </div>
+</div>
+
+<!-- 语言选择 -->
+<div id="langModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <h3 id="langTitle" data-i18n="langTitle">Idioma</h3>
+      <button id="langClose" class="close-x" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="langList" class="lang-grid"></div>
   </div>
 </div>
 
@@ -315,89 +495,331 @@ button{cursor:pointer}
 (function(){
 'use strict';
 
+var BRAND = 'MERCAMONTIJO';
 var REDEEM = {rate:100, eur:1};
+var LANGS = [
+  {c:'es', n:'Español',   l:'es-ES', d:'ltr'},
+  {c:'en', n:'English',   l:'en-GB', d:'ltr'},
+  {c:'zh', n:'中文',       l:'zh-CN', d:'ltr'},
+  {c:'hi', n:'हिन्दी',      l:'hi-IN', d:'ltr'},
+  {c:'ur', n:'اردو',       l:'ur-PK', d:'rtl'},
+  {c:'ar', n:'العربية',    l:'ar',    d:'rtl'},
+  {c:'fr', n:'Français',  l:'fr-FR', d:'ltr'},
+  {c:'pt', n:'Português', l:'pt-PT', d:'ltr'},
+  {c:'ro', n:'Română',    l:'ro-RO', d:'ltr'},
+  {c:'ru', n:'Русский',   l:'ru-RU', d:'ltr'}
+];
+
 var I18N = {
   es: {
-    club:'Club de Clientes', loginTitle:'Tu tarjeta de cliente',
-    loginLead:'Consulta tus puntos, tu saldo y canjéalos cuando quieras.',
+    title:'MERCAMONTIJO · Club de Clientes', club:'Club de Clientes', tagline:'Bazar Center · Venta Directa',
+    loginTitle:'Tu tarjeta de cliente', loginLead:'Consulta tus puntos y tu saldo, y canjéalos al instante.',
     cardLabel:'Número de tarjeta', pwdLabel:'Contraseña', loginBtn:'Entrar',
-    perk1:'1 € de compra = 1 punto', perk2:'100 puntos = 1 € de saldo en tu tarjeta',
-    perk3:'Canjea tus puntos tú mismo, al instante',
+    perk1:'1 € de compra = 1 punto', perk2:'100 puntos = 1 € de saldo', perk3:'Canjea tus puntos tú mismo, al instante',
     loginFoot:'Usa el número de tarjeta y la contraseña que te dieron en tienda.',
-    logout:'Salir', points:'Puntos', balance:'Saldo', availPoints:'Puntos canjeables',
-    totalSpent:'Consumo total', memberSince:'Cliente desde',
+    security:'Conexión segura · Tus datos están protegidos', langTitle:'Idioma', logout:'Salir',
+    points:'Puntos', balance:'Saldo', availPoints:'Puntos canjeables', totalSpent:'Consumo total', memberSince:'Cliente desde',
     redeemTitle:'Canjear puntos', redeemBtn:'Canjear ahora',
     redeemSub:function(r,e){return fmt(r)+' puntos = '+fmt(e)+' € de saldo';},
     redeemAvail:function(a){return 'Disponibles: '+fmt(a)+' pts';},
-    redeemNone:'Te faltan puntos para canjear (mínimo '+fmt(REDEEM.rate)+' pts).',
+    redeemNone:function(){return 'Te faltan puntos para canjear (mínimo '+fmt(REDEEM.rate)+' pts).';},
     redeemNote:'El saldo se añade a tu tarjeta en unos segundos. Esta página se actualiza sola.',
     codeTitle:'Mi código de socio', codeSub:'Muéstralo en caja para sumar puntos.',
     expand:'Ampliar', histTitle:'Movimientos', tabPoints:'Puntos', tabCzk:'Saldo',
-    empty:'Todavía no hay movimientos.', modalTitle:'Código de socio',
-    modalSub:'Acerca esta pantalla al lector de caja', close:'Cerrar',
+    empty:'Todavía no hay movimientos.',
+    modalTitle:'Código de socio', modalSub:'Acerca esta pantalla al lector de caja', close:'Cerrar',
     sync:'Actualizado', syncing:'Sincronizando…',
     errBad:'Número o contraseña incorrectos. Si aún no tienes contraseña, pídesela al personal.',
     errLock:'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
     errNet:'No se puede conectar. Comprueba tu conexión e inténtalo de nuevo.',
     errInput:'Introduce tu número de tarjeta y tu contraseña.',
-    errRedeem:'No se pudo canjear. Inténtalo de nuevo.',
-    errInsuff:'No tienes puntos suficientes.', errMember:'Esta tarjeta no está activa.',
-    pending:'Procesando canje…', done:'Canjeado', failed:'No se pudo canjear',
-    pts:'pts', flowConsume:'Compra', flowRedeem:'Canje a saldo', flowAdjust:'Ajuste',
-    flowOpen:'Apertura de tarjeta', flowRecharge:'Recarga', flowPay:'Pago con saldo',
-    flowRefill:'Bono por recarga', flowSpendBonus:'Bono por compra',
-    title:'CJ · Club de Clientes', langLabel:'中文', noCode:'Sin código',
-    noteInsufficient:'Puntos insuficientes', noteMemberMissing:'Tarjeta no encontrada',
-    noteCardMismatch:'La tarjeta no coincide', noteVoid:'Tarjeta no activa',
-    noteBad:'Solicitud no válida'
+    errRedeem:'No se pudo canjear. Inténtalo de nuevo.', errInsuff:'No tienes puntos suficientes.', errMember:'Esta tarjeta no está activa.',
+    pending:'Procesando canje…', done:'Canjeado', failed:'No se pudo canjear', pts:'pts',
+    flowConsume:'Compra', flowRedeem:'Canje a saldo', flowAdjust:'Ajuste', flowOpen:'Apertura de tarjeta',
+    flowRecharge:'Recarga', flowPay:'Pago con saldo', flowRefill:'Bono por recarga', flowSpendBonus:'Bono por compra',
+    noteInsufficient:'Puntos insuficientes', noteMemberMissing:'Tarjeta no encontrada', noteCardMismatch:'La tarjeta no coincide',
+    noteVoid:'Tarjeta no activa', noteBad:'Solicitud no válida'
+  },
+  en: {
+    title:'MERCAMONTIJO · Members Club', club:'Members Club', tagline:'Bazar Center · Direct Sale',
+    loginTitle:'Your membership card', loginLead:'Check your points and balance, and redeem them instantly.',
+    cardLabel:'Card number', pwdLabel:'Password', loginBtn:'Sign in',
+    perk1:'€1 spent = 1 point', perk2:'100 points = €1 store credit', perk3:'Redeem your points yourself, instantly',
+    loginFoot:'Use the card number and password given to you in store.',
+    security:'Secure connection · Your data is protected', langTitle:'Language', logout:'Sign out',
+    points:'Points', balance:'Balance', availPoints:'Redeemable points', totalSpent:'Total spent', memberSince:'Member since',
+    redeemTitle:'Redeem points', redeemBtn:'Redeem now',
+    redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € credit';},
+    redeemAvail:function(a){return 'Available: '+fmt(a)+' pts';},
+    redeemNone:function(){return 'Not enough points to redeem (minimum '+fmt(REDEEM.rate)+' pts).';},
+    redeemNote:'The credit is added to your card within seconds. This page refreshes automatically.',
+    codeTitle:'My member code', codeSub:'Show it at the till to earn points.',
+    expand:'Enlarge', histTitle:'Activity', tabPoints:'Points', tabCzk:'Balance', empty:'No activity yet.',
+    modalTitle:'Member code', modalSub:'Hold this screen close to the till scanner', close:'Close',
+    sync:'Updated', syncing:'Syncing…',
+    errBad:'Incorrect card number or password. If you do not have a password yet, ask a member of staff.',
+    errLock:'Too many attempts. Please wait a few minutes and try again.',
+    errNet:'Cannot connect. Check your internet connection and try again.',
+    errInput:'Enter your card number and password.', errRedeem:'Could not redeem. Please try again.',
+    errInsuff:'You do not have enough points.', errMember:'This card is not active.',
+    pending:'Processing redemption…', done:'Redeemed', failed:'Redemption failed', pts:'pts',
+    flowConsume:'Purchase', flowRedeem:'Redeemed to balance', flowAdjust:'Adjustment', flowOpen:'Card opened',
+    flowRecharge:'Top-up', flowPay:'Paid with balance', flowRefill:'Top-up bonus', flowSpendBonus:'Purchase bonus',
+    noteInsufficient:'Not enough points', noteMemberMissing:'Card not found', noteCardMismatch:'Card does not match',
+    noteVoid:'Card not active', noteBad:'Invalid request'
   },
   zh: {
-    club:'会员中心', loginTitle:'我的会员卡',
-    loginLead:'随时查看积分、储值余额，并自助兑换。',
+    title:'MERCAMONTIJO · 会员俱乐部', club:'会员俱乐部', tagline:'百货中心 · 厂家直销',
+    loginTitle:'我的会员卡', loginLead:'随时查看积分与储值余额，一键自助兑换。',
     cardLabel:'会员卡号', pwdLabel:'登录密码', loginBtn:'登录',
-    perk1:'消费 1 € = 1 积分', perk2:'100 积分 = 1 € 储值余额',
-    perk3:'积分可自助兑换，立即到账',
-    loginFoot:'请使用店员给你的卡号和登录密码。',
-    logout:'退出', points:'积分', balance:'储值余额', availPoints:'可兑换积分',
-    totalSpent:'累计消费', memberSince:'开卡日期',
+    perk1:'消费 1 € = 1 积分', perk2:'100 积分 = 1 € 储值', perk3:'积分自助兑换，立即到账',
+    loginFoot:'请使用店员提供给您的卡号和密码。',
+    security:'安全连接 · 您的数据已加密保护', langTitle:'选择语言', logout:'退出',
+    points:'积分', balance:'储值余额', availPoints:'可兑换积分', totalSpent:'累计消费', memberSince:'开卡日期',
     redeemTitle:'积分兑换储值', redeemBtn:'立即兑换',
     redeemSub:function(r,e){return fmt(r)+' 积分 = '+fmt(e)+' € 储值';},
     redeemAvail:function(a){return '可用积分：'+fmt(a)+' 分';},
-    redeemNone:'积分不足，至少需要 '+fmt(REDEEM.rate)+' 分才能兑换。',
+    redeemNone:function(){return '积分不足，至少需要 '+fmt(REDEEM.rate)+' 分才能兑换。';},
     redeemNote:'兑换后几秒内自动充入会员卡，本页面会自动刷新。',
     codeTitle:'电子会员码', codeSub:'到店消费时向收银员出示此条码。',
-    expand:'放大', histTitle:'会员流水', tabPoints:'积分', tabCzk:'储值',
-    empty:'暂无流水记录。', modalTitle:'电子会员码',
-    modalSub:'请将屏幕靠近收银扫码器', close:'关闭',
+    expand:'放大', histTitle:'会员流水', tabPoints:'积分', tabCzk:'储值', empty:'暂无流水记录。',
+    modalTitle:'电子会员码', modalSub:'请将屏幕靠近收银扫码器', close:'关闭',
     sync:'已同步', syncing:'正在同步…',
-    errBad:'卡号或密码不正确。如还未设置密码，请联系店员。',
-    errLock:'尝试次数过多，请几分钟后再试。',
-    errNet:'网络连接失败，请检查网络后重试。',
-    errInput:'请输入卡号和密码。',
-    errRedeem:'兑换失败，请稍后再试。',
-    errInsuff:'积分不足。', errMember:'会员卡不存在或已停用。',
-    pending:'兑换处理中…', done:'兑换成功', failed:'兑换失败',
-    pts:'分', flowConsume:'会员消费', flowRedeem:'积分兑换储值', flowAdjust:'手动调整',
-    flowOpen:'开卡发行', flowRecharge:'会员充值', flowPay:'储值消费',
-    flowRefill:'推荐充值返利', flowSpendBonus:'推荐消费返利',
-    title:'CJ · 会员中心', langLabel:'ES', noCode:'暂无码',
-    noteInsufficient:'积分不足', noteMemberMissing:'会员卡不存在',
-    noteCardMismatch:'卡号不匹配', noteVoid:'会员卡已停用', noteBad:'兑换请求无效'
+    errBad:'卡号或密码不正确。如还未设置密码，请联系店员。', errLock:'尝试次数过多，请几分钟后再试。',
+    errNet:'网络连接失败，请检查网络后重试。', errInput:'请输入卡号和密码。',
+    errRedeem:'兑换失败，请稍后再试。', errInsuff:'积分不足。', errMember:'会员卡不存在或已停用。',
+    pending:'兑换处理中…', done:'兑换成功', failed:'兑换失败', pts:'分',
+    flowConsume:'会员消费', flowRedeem:'积分兑换储值', flowAdjust:'手动调整', flowOpen:'开卡发行',
+    flowRecharge:'会员充值', flowPay:'储值消费', flowRefill:'充值返利', flowSpendBonus:'消费返利',
+    noteInsufficient:'积分不足', noteMemberMissing:'会员卡不存在', noteCardMismatch:'卡号不匹配',
+    noteVoid:'会员卡已停用', noteBad:'兑换请求无效'
+  },
+  hi: {
+    title:'MERCAMONTIJO · सदस्य क्लब', club:'सदस्य क्लब', tagline:'बाज़ार सेंटर · सीधी बिक्री',
+    loginTitle:'आपका सदस्यता कार्ड', loginLead:'अपने पॉइंट्स और बैलेंस देखें और तुरंत रिडीम करें।',
+    cardLabel:'कार्ड नंबर', pwdLabel:'पासवर्ड', loginBtn:'लॉग इन करें',
+    perk1:'1 € खरीद = 1 पॉइंट', perk2:'100 पॉइंट्स = 1 € बैलेंस', perk3:'अपने पॉइंट्स खुद रिडीम करें, तुरंत',
+    loginFoot:'स्टोर पर दिए गए कार्ड नंबर और पासवर्ड का उपयोग करें।',
+    security:'सुरक्षित कनेक्शन · आपका डेटा सुरक्षित है', langTitle:'भाषा', logout:'लॉग आउट',
+    points:'पॉइंट्स', balance:'बैलेंस', availPoints:'रिडीम करने योग्य पॉइंट्स', totalSpent:'कुल खरीद', memberSince:'सदस्य बने',
+    redeemTitle:'पॉइंट्स रिडीम करें', redeemBtn:'अभी रिडीम करें',
+    redeemSub:function(r,e){return fmt(r)+' पॉइंट्स = '+fmt(e)+' € बैलेंस';},
+    redeemAvail:function(a){return 'उपलब्ध: '+fmt(a)+' पॉइंट्स';},
+    redeemNone:function(){return 'पर्याप्त पॉइंट्स नहीं (कम से कम '+fmt(REDEEM.rate)+' पॉइंट्स)।';},
+    redeemNote:'बैलेंस कुछ ही सेकंड में आपके कार्ड में जुड़ जाएगा। यह पेज अपने आप अपडेट होता है।',
+    codeTitle:'मेरा सदस्य कोड', codeSub:'पॉइंट्स पाने के लिए इसे काउंटर पर दिखाएँ।',
+    expand:'बड़ा करें', histTitle:'लेन-देन', tabPoints:'पॉइंट्स', tabCzk:'बैलेंस', empty:'अभी तक कोई लेन-देन नहीं।',
+    modalTitle:'सदस्य कोड', modalSub:'इस स्क्रीन को काउंटर स्कैनर के पास रखें', close:'बंद करें',
+    sync:'अपडेट हुआ', syncing:'सिंक हो रहा है…',
+    errBad:'कार्ड नंबर या पासवर्ड गलत है। अगर पासवर्ड नहीं है तो स्टाफ से माँगें।',
+    errLock:'बहुत ज़्यादा प्रयास। कुछ मिनट बाद फिर कोशिश करें।',
+    errNet:'कनेक्ट नहीं हो पा रहा। इंटरनेट जाँचें और फिर कोशिश करें।',
+    errInput:'कार्ड नंबर और पासवर्ड डालें।', errRedeem:'रिडीम नहीं हो पाया। फिर कोशिश करें।',
+    errInsuff:'पर्याप्त पॉइंट्स नहीं हैं।', errMember:'यह कार्ड सक्रिय नहीं है।',
+    pending:'रिडीम हो रहा है…', done:'रिडीम हुआ', failed:'रिडीम विफल', pts:'पॉइंट',
+    flowConsume:'खरीद', flowRedeem:'बैलेंस में रिडीम', flowAdjust:'समायोजन', flowOpen:'कार्ड जारी',
+    flowRecharge:'रिचार्ज', flowPay:'बैलेंस से भुगतान', flowRefill:'रिचार्ज बोनस', flowSpendBonus:'खरीद बोनस',
+    noteInsufficient:'पर्याप्त पॉइंट्स नहीं', noteMemberMissing:'कार्ड नहीं मिला', noteCardMismatch:'कार्ड मेल नहीं खाता',
+    noteVoid:'कार्ड सक्रिय नहीं', noteBad:'अमान्य अनुरोध'
+  },
+  ur: {
+    title:'MERCAMONTIJO · ممبرز کلب', club:'ممبرز کلب', tagline:'بازار سینٹر · براہ راست فروخت',
+    loginTitle:'آپ کا ممبرشپ کارڈ', loginLead:'اپنے پوائنٹس اور بیلنس دیکھیں اور فوراً ریڈیم کریں۔',
+    cardLabel:'کارڈ نمبر', pwdLabel:'پاس ورڈ', loginBtn:'لاگ ان',
+    perk1:'1 € کی خریداری = 1 پوائنٹ', perk2:'100 پوائنٹس = 1 € بیلنس', perk3:'اپنے پوائنٹس خود فوراً ریڈیم کریں',
+    loginFoot:'اسٹور پر دیا گیا کارڈ نمبر اور پاس ورڈ استعمال کریں۔',
+    security:'محفوظ کنکشن · آپ کا ڈیٹا محفوظ ہے', langTitle:'زبان', logout:'لاگ آؤٹ',
+    points:'پوائنٹس', balance:'بیلنس', availPoints:'قابلِ ریڈیم پوائنٹس', totalSpent:'کل خریداری', memberSince:'ممبر از',
+    redeemTitle:'پوائنٹس ریڈیم کریں', redeemBtn:'ابھی ریڈیم کریں',
+    redeemSub:function(r,e){return fmt(r)+' پوائنٹس = '+fmt(e)+' € بیلنس';},
+    redeemAvail:function(a){return 'دستیاب: '+fmt(a)+' پوائنٹس';},
+    redeemNone:function(){return 'کافی پوائنٹس نہیں (کم از کم '+fmt(REDEEM.rate)+' پوائنٹس)۔';},
+    redeemNote:'بیلنس چند سیکنڈ میں کارڈ میں شامل ہو جائے گا۔ یہ صفحہ خود بخود اپڈیٹ ہوتا ہے۔',
+    codeTitle:'میرا ممبر کوڈ', codeSub:'پوائنٹس حاصل کرنے کے لیے اسے کاؤنٹر پر دکھائیں۔',
+    expand:'بڑا کریں', histTitle:'لین دین', tabPoints:'پوائنٹس', tabCzk:'بیلنس', empty:'ابھی کوئی لین دین نہیں۔',
+    modalTitle:'ممبر کوڈ', modalSub:'اس اسکرین کو کاؤنٹر اسکینر کے قریب رکھیں', close:'بند کریں',
+    sync:'اپڈیٹ ہوا', syncing:'سنک ہو رہا ہے…',
+    errBad:'کارڈ نمبر یا پاس ورڈ غلط ہے۔ اگر پاس ورڈ نہیں ہے تو اسٹاف سے لیں۔',
+    errLock:'بہت زیادہ کوششیں۔ چند منٹ بعد دوبارہ کوشش کریں۔',
+    errNet:'کنیکٹ نہیں ہو سکا۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔',
+    errInput:'کارڈ نمبر اور پاس ورڈ درج کریں۔', errRedeem:'ریڈیم نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+    errInsuff:'کافی پوائنٹس نہیں ہیں۔', errMember:'یہ کارڈ فعال نہیں ہے۔',
+    pending:'ریڈیم ہو رہا ہے…', done:'ریڈیم ہو گیا', failed:'ریڈیم ناکام', pts:'پوائنٹس',
+    flowConsume:'خریداری', flowRedeem:'بیلنس میں ریڈیم', flowAdjust:'ایڈجسٹمنٹ', flowOpen:'کارڈ جاری',
+    flowRecharge:'ری چارج', flowPay:'بیلنس سے ادائیگی', flowRefill:'ری چارج بونس', flowSpendBonus:'خریداری بونس',
+    noteInsufficient:'کافی پوائنٹس نہیں', noteMemberMissing:'کارڈ نہیں ملا', noteCardMismatch:'کارڈ مماثل نہیں',
+    noteVoid:'کارڈ فعال نہیں', noteBad:'غلط درخواست'
+  },
+  ar: {
+    title:'MERCAMONTIJO · نادي العملاء', club:'نادي العملاء', tagline:'بازار سنتر · بيع مباشر',
+    loginTitle:'بطاقة العضوية', loginLead:'اطّلع على نقاطك ورصيدك واستبدلهما فورًا.',
+    cardLabel:'رقم البطاقة', pwdLabel:'كلمة المرور', loginBtn:'دخول',
+    perk1:'كل 1 € مشتريات = نقطة واحدة', perk2:'100 نقطة = 1 € رصيد في بطاقتك', perk3:'استبدل نقاطك بنفسك فورًا',
+    loginFoot:'استخدم رقم البطاقة وكلمة المرور اللذين حصلت عليهما في المتجر.',
+    security:'اتصال آمن · بياناتك محمية', langTitle:'اللغة', logout:'خروج',
+    points:'النقاط', balance:'الرصيد', availPoints:'نقاط قابلة للاستبدال', totalSpent:'إجمالي المشتريات', memberSince:'عضو منذ',
+    redeemTitle:'استبدال النقاط', redeemBtn:'استبدل الآن',
+    redeemSub:function(r,e){return fmt(r)+' نقطة = '+fmt(e)+' € رصيد';},
+    redeemAvail:function(a){return 'المتاح: '+fmt(a)+' نقطة';},
+    redeemNone:function(){return 'نقاطك غير كافية للاستبدال (الحد الأدنى '+fmt(REDEEM.rate)+' نقطة).';},
+    redeemNote:'يُضاف الرصيد إلى بطاقتك خلال ثوانٍ. تُحدَّث هذه الصفحة تلقائيًا.',
+    codeTitle:'رمز العضوية', codeSub:'اعرضه عند الصندوق لجمع النقاط.',
+    expand:'تكبير', histTitle:'الحركات', tabPoints:'النقاط', tabCzk:'الرصيد', empty:'لا توجد حركات بعد.',
+    modalTitle:'رمز العضوية', modalSub:'قرّب هذه الشاشة من ماسح الصندوق', close:'إغلاق',
+    sync:'تم التحديث', syncing:'جارٍ المزامنة…',
+    errBad:'رقم البطاقة أو كلمة المرور غير صحيحة. إذا لم تكن لديك كلمة مرور بعد فاطلبها من الموظفين.',
+    errLock:'محاولات كثيرة جدًا. انتظر بضع دقائق ثم أعد المحاولة.',
+    errNet:'تعذّر الاتصال. تحقق من اتصالك بالإنترنت وأعد المحاولة.',
+    errInput:'أدخل رقم البطاقة وكلمة المرور.', errRedeem:'تعذّر الاستبدال. حاول مرة أخرى.',
+    errInsuff:'ليس لديك نقاط كافية.', errMember:'هذه البطاقة غير مفعّلة.',
+    pending:'جارٍ معالجة الاستبدال…', done:'تم الاستبدال', failed:'فشل الاستبدال', pts:'نقطة',
+    flowConsume:'شراء', flowRedeem:'استبدال إلى الرصيد', flowAdjust:'تعديل', flowOpen:'إصدار البطاقة',
+    flowRecharge:'شحن', flowPay:'دفع من الرصيد', flowRefill:'مكافأة شحن', flowSpendBonus:'مكافأة شراء',
+    noteInsufficient:'نقاط غير كافية', noteMemberMissing:'البطاقة غير موجودة', noteCardMismatch:'البطاقة غير متطابقة',
+    noteVoid:'البطاقة غير مفعّلة', noteBad:'طلب غير صالح'
+  },
+  fr: {
+    title:'MERCAMONTIJO · Club de clients', club:'Club de clients', tagline:'Bazar Center · Vente directe',
+    loginTitle:'Votre carte de fidélité', loginLead:'Consultez vos points et votre solde, et convertissez-les instantanément.',
+    cardLabel:'Numéro de carte', pwdLabel:'Mot de passe', loginBtn:'Se connecter',
+    perk1:'1 € d\'achat = 1 point', perk2:'100 points = 1 € de solde', perk3:'Convertissez vos points vous-même, instantanément',
+    loginFoot:'Utilisez le numéro de carte et le mot de passe fournis en magasin.',
+    security:'Connexion sécurisée · Vos données sont protégées', langTitle:'Langue', logout:'Déconnexion',
+    points:'Points', balance:'Solde', availPoints:'Points convertibles', totalSpent:'Total dépensé', memberSince:'Membre depuis',
+    redeemTitle:'Convertir mes points', redeemBtn:'Convertir maintenant',
+    redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € de solde';},
+    redeemAvail:function(a){return 'Disponibles : '+fmt(a)+' pts';},
+    redeemNone:function(){return 'Pas assez de points (minimum '+fmt(REDEEM.rate)+' pts).';},
+    redeemNote:'Le solde est ajouté à votre carte en quelques secondes. Cette page se met à jour automatiquement.',
+    codeTitle:'Mon code membre', codeSub:'Présentez-le en caisse pour cumuler des points.',
+    expand:'Agrandir', histTitle:'Historique', tabPoints:'Points', tabCzk:'Solde', empty:'Aucune opération pour le moment.',
+    modalTitle:'Code membre', modalSub:'Approchez cet écran du lecteur de caisse', close:'Fermer',
+    sync:'Mis à jour', syncing:'Synchronisation…',
+    errBad:'Numéro ou mot de passe incorrect. Si vous n\'avez pas encore de mot de passe, demandez-le au personnel.',
+    errLock:'Trop de tentatives. Réessayez dans quelques minutes.',
+    errNet:'Connexion impossible. Vérifiez votre réseau et réessayez.',
+    errInput:'Saisissez votre numéro de carte et votre mot de passe.', errRedeem:'La conversion a échoué. Veuillez réessayer.',
+    errInsuff:'Vous n\'avez pas assez de points.', errMember:'Cette carte n\'est pas active.',
+    pending:'Conversion en cours…', done:'Converti', failed:'Échec de la conversion', pts:'pts',
+    flowConsume:'Achat', flowRedeem:'Conversion en solde', flowAdjust:'Ajustement', flowOpen:'Ouverture de carte',
+    flowRecharge:'Rechargement', flowPay:'Paiement par solde', flowRefill:'Bonus de rechargement', flowSpendBonus:'Bonus d\'achat',
+    noteInsufficient:'Points insuffisants', noteMemberMissing:'Carte introuvable', noteCardMismatch:'La carte ne correspond pas',
+    noteVoid:'Carte inactive', noteBad:'Demande invalide'
+  },
+  pt: {
+    title:'MERCAMONTIJO · Clube de Clientes', club:'Clube de Clientes', tagline:'Bazar Center · Venda direta',
+    loginTitle:'O seu cartão de cliente', loginLead:'Consulte os seus pontos e saldo e troque-os na hora.',
+    cardLabel:'Número do cartão', pwdLabel:'Palavra-passe', loginBtn:'Entrar',
+    perk1:'1 € em compras = 1 ponto', perk2:'100 pontos = 1 € de saldo', perk3:'Troque os seus pontos na hora',
+    loginFoot:'Use o número do cartão e a palavra-passe que recebeu na loja.',
+    security:'Ligação segura · Os seus dados estão protegidos', langTitle:'Idioma', logout:'Sair',
+    points:'Pontos', balance:'Saldo', availPoints:'Pontos para troca', totalSpent:'Total gasto', memberSince:'Cliente desde',
+    redeemTitle:'Trocar pontos', redeemBtn:'Trocar agora',
+    redeemSub:function(r,e){return fmt(r)+' pontos = '+fmt(e)+' € de saldo';},
+    redeemAvail:function(a){return 'Disponíveis: '+fmt(a)+' pts';},
+    redeemNone:function(){return 'Pontos insuficientes (mínimo '+fmt(REDEEM.rate)+' pts).';},
+    redeemNote:'O saldo é adicionado ao cartão em segundos. Esta página atualiza-se automaticamente.',
+    codeTitle:'O meu código de cliente', codeSub:'Mostre-o na caixa para acumular pontos.',
+    expand:'Ampliar', histTitle:'Movimentos', tabPoints:'Pontos', tabCzk:'Saldo', empty:'Ainda não há movimentos.',
+    modalTitle:'Código de cliente', modalSub:'Aproxime este ecrã ao leitor da caixa', close:'Fechar',
+    sync:'Atualizado', syncing:'A sincronizar…',
+    errBad:'Número ou palavra-passe incorretos. Se ainda não tem palavra-passe, peça-a ao pessoal.',
+    errLock:'Demasiadas tentativas. Aguarde alguns minutos e tente novamente.',
+    errNet:'Não é possível ligar. Verifique a ligação à internet e tente novamente.',
+    errInput:'Introduza o número do cartão e a palavra-passe.', errRedeem:'Não foi possível trocar. Tente novamente.',
+    errInsuff:'Não tem pontos suficientes.', errMember:'Este cartão não está ativo.',
+    pending:'A processar troca…', done:'Trocado', failed:'Falha na troca', pts:'pts',
+    flowConsume:'Compra', flowRedeem:'Troca para saldo', flowAdjust:'Ajuste', flowOpen:'Abertura de cartão',
+    flowRecharge:'Carregamento', flowPay:'Pagamento com saldo', flowRefill:'Bónus de carregamento', flowSpendBonus:'Bónus de compra',
+    noteInsufficient:'Pontos insuficientes', noteMemberMissing:'Cartão não encontrado', noteCardMismatch:'O cartão não coincide',
+    noteVoid:'Cartão inativo', noteBad:'Pedido inválido'
+  },
+  ro: {
+    title:'MERCAMONTIJO · Clubul clienților', club:'Clubul clienților', tagline:'Bazar Center · Vânzare directă',
+    loginTitle:'Cardul tău de client', loginLead:'Vezi punctele și soldul și transformă-le instant.',
+    cardLabel:'Număr card', pwdLabel:'Parolă', loginBtn:'Intră',
+    perk1:'1 € cumpărături = 1 punct', perk2:'100 puncte = 1 € sold', perk3:'Transformă punctele singur, instant',
+    loginFoot:'Folosește numărul cardului și parola primite în magazin.',
+    security:'Conexiune securizată · Datele tale sunt protejate', langTitle:'Limbă', logout:'Ieși',
+    points:'Puncte', balance:'Sold', availPoints:'Puncte de transformat', totalSpent:'Total cheltuit', memberSince:'Client din',
+    redeemTitle:'Transformă puncte', redeemBtn:'Transformă acum',
+    redeemSub:function(r,e){return fmt(r)+' puncte = '+fmt(e)+' € sold';},
+    redeemAvail:function(a){return 'Disponibile: '+fmt(a)+' pct';},
+    redeemNone:function(){return 'Puncte insuficiente (minim '+fmt(REDEEM.rate)+' pct).';},
+    redeemNote:'Soldul se adaugă pe card în câteva secunde. Pagina se actualizează automat.',
+    codeTitle:'Codul meu de client', codeSub:'Arată-l la casă pentru a acumula puncte.',
+    expand:'Mărește', histTitle:'Mișcări', tabPoints:'Puncte', tabCzk:'Sold', empty:'Încă nu există mișcări.',
+    modalTitle:'Cod client', modalSub:'Apropie ecranul de scannerul de la casă', close:'Închide',
+    sync:'Actualizat', syncing:'Se sincronizează…',
+    errBad:'Număr sau parolă incorecte. Dacă nu ai încă parolă, cere-o personalului.',
+    errLock:'Prea multe încercări. Așteaptă câteva minute și încearcă din nou.',
+    errNet:'Nu se poate conecta. Verifică internetul și încearcă din nou.',
+    errInput:'Introdu numărul cardului și parola.', errRedeem:'Nu s-a putut transforma. Încearcă din nou.',
+    errInsuff:'Nu ai suficiente puncte.', errMember:'Acest card nu este activ.',
+    pending:'Se procesează…', done:'Transformate', failed:'Transformare eșuată', pts:'pct',
+    flowConsume:'Cumpărare', flowRedeem:'Transformare în sold', flowAdjust:'Ajustare', flowOpen:'Deschidere card',
+    flowRecharge:'Reîncărcare', flowPay:'Plată din sold', flowRefill:'Bonus reîncărcare', flowSpendBonus:'Bonus cumpărare',
+    noteInsufficient:'Puncte insuficiente', noteMemberMissing:'Card negăsit', noteCardMismatch:'Cardul nu corespunde',
+    noteVoid:'Card inactiv', noteBad:'Cerere nevalidă'
+  },
+  ru: {
+    title:'MERCAMONTIJO · Клуб клиентов', club:'Клуб клиентов', tagline:'Базар-центр · Прямые продажи',
+    loginTitle:'Ваша карта клиента', loginLead:'Смотрите баллы и баланс и обменивайте их мгновенно.',
+    cardLabel:'Номер карты', pwdLabel:'Пароль', loginBtn:'Войти',
+    perk1:'1 € покупок = 1 балл', perk2:'100 баллов = 1 € на балансе', perk3:'Обменивайте баллы сами, мгновенно',
+    loginFoot:'Используйте номер карты и пароль, выданные в магазине.',
+    security:'Защищённое соединение · Ваши данные под защитой', langTitle:'Язык', logout:'Выйти',
+    points:'Баллы', balance:'Баланс', availPoints:'Доступно баллов', totalSpent:'Всего покупок', memberSince:'Клиент с',
+    redeemTitle:'Обменять баллы', redeemBtn:'Обменять',
+    redeemSub:function(r,e){return fmt(r)+' баллов = '+fmt(e)+' € на баланс';},
+    redeemAvail:function(a){return 'Доступно: '+fmt(a)+' б.';},
+    redeemNone:function(){return 'Недостаточно баллов (минимум '+fmt(REDEEM.rate)+').';},
+    redeemNote:'Баланс зачислится на карту за несколько секунд. Страница обновляется автоматически.',
+    codeTitle:'Мой код клиента', codeSub:'Покажите его на кассе, чтобы получить баллы.',
+    expand:'Увеличить', histTitle:'История', tabPoints:'Баллы', tabCzk:'Баланс', empty:'Пока нет операций.',
+    modalTitle:'Код клиента', modalSub:'Поднесите экран к сканеру на кассе', close:'Закрыть',
+    sync:'Обновлено', syncing:'Синхронизация…',
+    errBad:'Неверный номер карты или пароль. Если пароля ещё нет, попросите его у сотрудника.',
+    errLock:'Слишком много попыток. Подождите несколько минут и попробуйте снова.',
+    errNet:'Нет соединения. Проверьте интернет и попробуйте снова.',
+    errInput:'Введите номер карты и пароль.', errRedeem:'Не удалось обменять. Попробуйте снова.',
+    errInsuff:'Недостаточно баллов.', errMember:'Эта карта неактивна.',
+    pending:'Обработка обмена…', done:'Обменено', failed:'Обмен не выполнен', pts:'б.',
+    flowConsume:'Покупка', flowRedeem:'Обмен на баланс', flowAdjust:'Корректировка', flowOpen:'Открытие карты',
+    flowRecharge:'Пополнение', flowPay:'Оплата с баланса', flowRefill:'Бонус за пополнение', flowSpendBonus:'Бонус за покупку',
+    noteInsufficient:'Недостаточно баллов', noteMemberMissing:'Карта не найдена', noteCardMismatch:'Карта не совпадает',
+    noteVoid:'Карта неактивна', noteBad:'Неверный запрос'
   }
 };
-var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0};
+
+var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', busy:false, timer:null, lastSync:0, loginBusy:false};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
 
+function langMeta(code){
+  for(var i=0;i<LANGS.length;i++){ if(LANGS[i].c === code) return LANGS[i]; }
+  return LANGS[0];
+}
 function pickLang(){
   try{
-    var saved = localStorage.getItem('cj_vip_lang');
-    if(saved === 'zh' || saved === 'es') return saved;
-    var nav = (navigator.language || 'es').toLowerCase();
-    return nav.indexOf('zh') === 0 ? 'zh' : 'es';
-  }catch(e){return 'es';}
+    var saved = localStorage.getItem('mm_vip_lang');
+    var ok = false;
+    for(var i=0;i<LANGS.length;i++){ if(LANGS[i].c === saved) ok = true; }
+    if(ok) return saved;
+    var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'es'];
+    for(var j=0;j<navs.length;j++){
+      var p = String(navs[j] || '').toLowerCase().split('-')[0];
+      var map = {es:'es', ca:'es', gl:'es', en:'en', zh:'zh', ar:'ar', ur:'ur', fr:'fr', pt:'pt', ro:'ro', ru:'ru', hi:'hi'};
+      if(map[p]) return map[p];
+    }
+  }catch(e){}
+  return 'es';
 }
-function T(k){ return (I18N[state.lang] && I18N[state.lang][k]) || I18N.es[k] || k; }
+function T(k){
+  var cur = I18N[state.lang] && I18N[state.lang][k];
+  if(cur === undefined || cur === null) cur = I18N.es[k];
+  return cur === undefined ? k : cur;
+}
 function fmt(n){
   n = Number(n || 0);
   if(Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
@@ -406,22 +828,51 @@ function fmt(n){
 function money(n){ return Number(n || 0).toFixed(2); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function setBrand(){
+  var els = document.querySelectorAll('.js-brand');
+  for(var i=0;i<els.length;i++) els[i].textContent = BRAND;
+}
 function applyI18n(){
-  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'es';
+  var meta = langMeta(state.lang);
+  document.documentElement.lang = meta.c === 'zh' ? 'zh-CN' : meta.c;
+  document.documentElement.dir = meta.d;
   document.title = T('title');
   var els = document.querySelectorAll('[data-i18n]');
   for(var i=0;i<els.length;i++){ els[i].textContent = T(els[i].getAttribute('data-i18n')); }
-  var btns = [$('langBtnLogin'), $('langBtn')];
-  for(var j=0;j<btns.length;j++) btns[j].textContent = T('langLabel');
+  $('langCodeLogin').textContent = state.lang.toUpperCase();
+  $('langCode').textContent = state.lang.toUpperCase();
   $('redeemSub').textContent = T('redeemSub')(REDEEM.rate, REDEEM.eur);
+  if(!state.loginBusy) $('loginBtn').textContent = T('loginBtn');
   if(state.me) renderAll();
 }
-function toggleLang(){
-  state.lang = state.lang === 'es' ? 'zh' : 'es';
-  try{localStorage.setItem('cj_vip_lang', state.lang);}catch(e){}
+function buildLangList(){
+  var box = $('langList');
+  var html = '';
+  for(var i=0;i<LANGS.length;i++){
+    var L = LANGS[i];
+    html += '<button type="button" class="lang-item' + (L.c === state.lang ? ' on' : '') + '" data-lang="' + L.c + '">' +
+      '<span class="lang-code">' + L.c.toUpperCase() + '</span>' +
+      '<span class="lang-name">' + esc(L.n) + '</span>' +
+      '<svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+      '</button>';
+  }
+  box.innerHTML = html;
+}
+function openLang(){
+  buildLangList();
+  $('langModal').classList.remove('hidden');
+}
+function closeLang(){ $('langModal').classList.add('hidden'); }
+function setLang(code){
+  var ok = false;
+  for(var i=0;i<LANGS.length;i++){ if(LANGS[i].c === code) ok = true; }
+  if(!ok) return;
+  state.lang = code;
+  try{ localStorage.setItem('mm_vip_lang', code); }catch(e){}
+  closeLang();
   applyI18n();
   $('loginMsg').textContent = '';
-  if(state.me) { renderFlows(); renderRedeem(); }
+  if(state.me){ renderFlows(); renderRedeem(); renderReqs(); }
 }
 function api(path, opts){
   opts = opts || {};
@@ -442,7 +893,7 @@ function setLoginMsg(t, ok){
 }
 function showLogin(){
   state.token = ''; state.me = null;
-  try{ localStorage.removeItem('cj_vip_token'); }catch(e){}
+  try{ localStorage.removeItem('mm_vip_token'); localStorage.removeItem('cj_vip_token'); }catch(e){}
   $('dashView').classList.add('hidden');
   $('loginView').classList.remove('hidden');
   stopTimer();
@@ -457,7 +908,7 @@ function showDash(){
 function stopTimer(){ if(state.timer){ clearTimeout(state.timer); state.timer = null; } }
 function schedule(ms){
   stopTimer();
-  state.timer = setTimeout(function(){ if(vis !== 'hidden' && state.token) refreshMe(); }, ms);
+  state.timer = setTimeout(function(){ if(vis !== 'hidden' && state.token) refreshMe(true); }, ms);
 }
 
 function login(e){
@@ -465,14 +916,14 @@ function login(e){
   var card = ($('cardInput').value || '').replace(/[\s\-]/g,'');
   var pwd = $('pwdInput').value || '';
   if(!card || !pwd){ setLoginMsg(T('errInput')); return; }
-  var btn = $('loginBtn'); btn.disabled = true; btn.textContent = T('syncing');
+  var btn = $('loginBtn'); state.loginBusy = true; btn.disabled = true; btn.textContent = T('syncing');
   setLoginMsg('');
   api('/api/login', {method:'POST', body:{card:card, password:pwd}})
     .then(function(j){
       state.token = j.token;
-      try{ localStorage.setItem('cj_vip_token', j.token); }catch(e){}
+      try{ localStorage.setItem('mm_vip_token', j.token); localStorage.removeItem('cj_vip_token'); }catch(e){}
       state.me = j.me; state.blocks = 1;
-      showDash(); renderAll();
+      showDash(); state.lastSync = Date.now(); renderAll();
       schedule(8000);
     })
     .catch(function(err){
@@ -480,7 +931,7 @@ function login(e){
       else if(err.code === 'too_many_tries') setLoginMsg(T('errLock'));
       else setLoginMsg(T('errNet'));
     })
-    .then(function(){ btn.disabled = false; btn.textContent = T('loginBtn'); });
+    .then(function(){ state.loginBusy = false; btn.disabled = false; btn.textContent = T('loginBtn'); });
 }
 
 function refreshMe(silent){
@@ -536,10 +987,10 @@ function drawBarcode(card){
       }
     }catch(e){}
   }
-  draw('#barcode', {format:'CODE128', width:1.7, height:58, displayValue:false, margin:6,
-    background:'#ffffff', lineColor:'#0f172a'});
+  draw('#barcode', {format:'CODE128', width:1.7, height:60, displayValue:false, margin:6,
+    background:'#ffffff', lineColor:'#132019'});
   draw('#barcodeBig', {format:'CODE128', width:2.2, height:104, displayValue:false, margin:8,
-    background:'#ffffff', lineColor:'#0f172a'});
+    background:'#ffffff', lineColor:'#132019'});
 }
 
 function maxBlocks(){
@@ -560,7 +1011,7 @@ function renderRedeem(){
   $('plusBtn').disabled = !can || state.blocks >= maxB;
   $('redeemBtn').disabled = !can;
   $('redeemBtn').textContent = can ? (T('redeemBtn') + ' · ' + fmt(pts) + ' ' + T('pts') + ' → ' + money(eur) + ' €') : T('redeemBtn');
-  $('redeemNote').textContent = can ? T('redeemNote') : T('redeemNone');
+  $('redeemNote').textContent = can ? T('redeemNote') : T('redeemNone')();
 }
 function doRedeem(){
   if(!state.me || maxBlocks() < 1) return;
@@ -598,7 +1049,6 @@ function renderReqs(){
   }).join('');
   box.innerHTML = html; box.classList.remove('hidden');
   if(list.some(function(r){return r.status==='pending';})){
-    // 确保轮询更快
     if(vis !== 'hidden') schedule(1500);
   }
 }
@@ -621,7 +1071,7 @@ function flowMemo(kind, obj){
   }
   if(memo === '开卡发行') return T('flowOpen');
   if(memo === '会员充值') return T('flowRecharge');
-  if(memo === '储卡消费') return T('flowPay');
+  if(memo === '储卡消费' || memo === '储值消费') return T('flowPay');
   if(memo === '积分兑换储值' || memo === '积分转储值') return T('flowRedeem');
   return memo;
 }
@@ -630,10 +1080,13 @@ function fmtDate(s){
   var raw = String(s).replace('T',' ');
   var d = new Date(raw.replace(/-/g,'/'));
   if(isNaN(d.getTime())) return raw.slice(0,16);
-  if(state.lang === 'zh'){
-    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  try{
+    var loc = langMeta(state.lang).l + '-u-ca-gregory-nu-latn';
+    return new Intl.DateTimeFormat(loc, {day:'2-digit', month:'2-digit', year:'numeric',
+      hour:'2-digit', minute:'2-digit', hour12:false}).format(d);
+  }catch(e){
+    return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
-  return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
 function renderFlows(){
   if(!state.me){ return; }
@@ -674,12 +1127,22 @@ function closeModal(){ $('codeModal').classList.add('hidden'); }
 $('loginForm').addEventListener('submit', login);
 $('logoutBtn').addEventListener('click', function(){
   state.token = '';
-  try{ localStorage.removeItem('cj_vip_token'); }catch(e){}
+  try{ localStorage.removeItem('mm_vip_token'); }catch(e){}
   api('/api/logout', {method:'POST', body:{}}).catch(function(){});
   showLogin();
 });
-$('langBtnLogin').addEventListener('click', toggleLang);
-$('langBtn').addEventListener('click', toggleLang);
+$('langBtnLogin').addEventListener('click', openLang);
+$('langBtn').addEventListener('click', openLang);
+$('langClose').addEventListener('click', closeLang);
+$('langModal').addEventListener('click', function(e){
+  if(e.target === $('langModal')){ closeLang(); return; }
+  var item = e.target.closest ? e.target.closest('.lang-item') : null;
+  if(item && item.getAttribute('data-lang')) setLang(item.getAttribute('data-lang'));
+});
+$('pwdToggle').addEventListener('click', function(){
+  var el = $('pwdInput');
+  el.type = el.type === 'password' ? 'text' : 'password';
+});
 $('minusBtn').addEventListener('click', function(){
   if(state.blocks > 1){ state.blocks--; renderRedeem(); }
 });
@@ -692,10 +1155,8 @@ $('tabCzk').addEventListener('click', function(){ state.tab='czk'; renderFlows()
 $('expandBtn').addEventListener('click', openModal);
 $('modalClose').addEventListener('click', closeModal);
 $('codeModal').addEventListener('click', function(e){ if(e.target === $('codeModal')) closeModal(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
-document.addEventListener('visibilitychange', function(){
-  vis = document.visibilityState || 'visible';
-  if(vis !== 'hidden' && state.token) refreshMe(true);
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeModal(); closeLang(); }
 });
 
 // 保活：页面开着时每 4 分钟 ping 一次（Render 免费版不休眠）
@@ -703,21 +1164,24 @@ setInterval(function(){ fetch('/api/ping', {cache:'no-store'}).catch(function(){
 
 // ---------- boot ----------
 state.lang = pickLang();
+setBrand();
 applyI18n();
 fetch('/api/config', {cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j && j.redeem){ REDEEM = j.redeem; }
   if(j && j.store && j.store.name){
-    $('loginStore').textContent = j.store.name; $('dashStore').textContent = j.store.name;
+    var nm = String(j.store.name || '').trim();
+    if(nm && nm.toUpperCase() !== 'CJ' && nm.toUpperCase() !== 'JD'){ BRAND = nm; setBrand(); }
   }
   if(state.me) renderRedeem();
 }).catch(function(){});
-try{ state.token = localStorage.getItem('cj_vip_token') || ''; }catch(e){ state.token = ''; }
+try{
+  state.token = localStorage.getItem('mm_vip_token') || localStorage.getItem('cj_vip_token') || '';
+}catch(e){ state.token = ''; }
 if(state.token){
   api('/api/me').then(function(j){
-    state.me = j; state.blocks = 1; showDash(); renderAll(); schedule(8000);
-  }).catch(function(err){
-    if(err.status === 401){ showLogin(); }
-    else { showLogin(); }
+    state.me = j; state.blocks = 1; state.lastSync = Date.now(); showDash(); renderAll(); schedule(8000);
+  }).catch(function(){
+    showLogin();
   });
 }
 })();
