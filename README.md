@@ -14,6 +14,7 @@ MERCAMONTIJO 的会员储值云端页面。Render 免费 Web Service 跑服务�
 - 顾客页面：卡号 / 手机号 / 邮箱 + 密码登录；储值余额、累计消费、储值流水；电子会员码（Code128 条码）。页面禁止缩放，西班牙语「Total de Compras」，会员页带汉堡菜单。首页流水只显示最近 5 条，点「查看全部」进入「全部记录」页看完整记录；云端保留最近 150 条流水。
 - 新会员注册：门店控制面板开号只需【手机号 + 卡类型 + 初始登录密码】；顾客首次用初始密码登录后进入注册页，填写姓名、身份证、电话（默认预填开号手机号）、邮箱并设置 6-20 位新密码，提交后同时修改密码并生成注册资料，经云端 `pending_profile` 同步由门店 `pda_server.exe` 回写凌扬 `t_vip_info`（`hr` / `z#` / `ten` / `Email`），完成后回执 `ack profile`。老会员（`must_change=0`）直接登录即可。
 - 消费返储值：购买后按消费 1% 即时返到储值余额（凌扬侧规则），不再产生积分、不再需要积分兑换；`/api/redeem` 已停用（返回 410 `redeem_disabled`），页面不再显示积分与兑换。历史积分按 100:1 一次性转储值并清零。
+- 封号 / 删除会员（v1.46）：门店控制面板可封号（`t_vip_info.date_void=1`，同步为会员 `void` 字段）或删除会员。封号后会员用正确密码登录返回 403 `banned`，`/api/me`、`/api/register_info`、`/api/register`、`/api/change_password` 也返回 403 `banned`，页面提示账号已停用；解封后原密码恢复登录。删除会员后门店快照不再包含该卡号，云端 `push` 自动清除其会员资料、密码哈希、流水与 `pending_auth` / `pending_profile`；页面/接口按未授权处理（401）。
 - 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求、顾客改密（`pending_auth`）与注册资料（`pending_profile`），在凌扬数据库里更新密码与资料后回执。
 - 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`（含 `pending_profile`）、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
