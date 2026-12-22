@@ -18,6 +18,7 @@ MERCAMONTIJO 的会员储值云端页面。Render 免费 Web Service 跑服务�
 - 门店前台（v1.51）：未登录访客（且非 `?invite=` 注册链接）先看到门店展示页 `#homeView`：门头大图、营业时间（周一至周六 09:15–21:30，周日休息；按 `Europe/Madrid` 时区动态显示「营业中 / 已打烊」并高亮今天）、地址与怎么到（`Av. del Progreso, S/N, junto al supermercado DIA, 06480 Montijo, Badajoz`）、Google 评分（4.1 分 / 41 条评价，含星级、查看评价、写评价按钮）以及会员俱乐部入口。页面只用可点击的外链打开 Google Maps / Google 评价，不嵌入地图脚本；10 种语言（含 RTL）。登录页顶部新增「返回店铺」；登录/注册/会员首页自动隐藏前台，退出登录回到前台；专属注册链接 `?invite=` 仍直接进注册页。
 - 已登录停留首页 / 菜单新增项 / 使用条款（v1.52）：浏览器里已有登录令牌时打开网站**停留在门店首页**（不再自动跳到会员卡页），首页各入口按钮文字自动变为「我的会员卡 / Mi tarjeta」，点击才进入会员卡；退出登录回到访客前台。会员卡页汉堡菜单顶部新增「回到首页」与「个人信息」：「个人信息」页展示姓名、证件号、电话、邮箱（读取 `/api/register_info`）、会员卡号、等级、开卡日期、储值余额、积分、累计消费。新增「使用条款」弹窗（6 条：会员卡、余额与 1% 返利、注册与账户安全、个人数据保护、网站使用与知识产权、接受与变更，底部含版权），入口位于门店首页页脚、登录页、改密/注册页底部、会员卡页页脚、抽屉底部与个人信息页；注册页新增必选勾选框「我已阅读并同意《使用条款》和《隐私政策》」（点击可打开条款弹窗），未勾选阻止提交并标红提示；注册请求附带 `terms: true`（服务端忽略，无需改 `app.py`）。全部文案 10 种语言（含 RTL）。页脚版权统一为 `© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.`。
 - 封号 / 删除会员（v1.46）：门店控制面板可封号（`t_vip_info.date_void=1`，同步为会员 `void` 字段）或删除会员。封号后会员用正确密码登录返回 403 `banned`，`/api/me`、`/api/register_info`、`/api/register`、`/api/change_password` 也返回 403 `banned`，页面提示账号已停用；解封后原密码恢复登录。删除会员后门店快照不再包含该卡号，云端 `push` 自动清除其会员资料、密码哈希、流水与 `pending_auth` / `pending_profile`；页面/接口按未授权处理（401）。
+- 版权与内容保护（v1.53 / v1.54）：页脚版权统一为 `© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.`；v1.54 起全站禁止选中/拖拽文字与图片，屏蔽右键菜单、复制与剪切（登录/注册/改密等输入框内仍可正常输入、选择、粘贴）。
 - 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求、顾客改密（`pending_auth`）与注册资料（`pending_profile`），在凌扬数据库里更新密码与资料后回执。
 - 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`（含 `pending_profile`）、`data/auth.json`、`data/flows.json`、`data/redeems.json`、`data/invites.json`（注册邀请令牌；每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
@@ -87,3 +88,11 @@ python app.py        # 默认 0.0.0.0:8080，可用 PORT 覆盖
 - 个人信息页：基础字段来自 `/api/me`，证件号 / 电话 / 邮箱在进入页面时请求 `/api/register_info` 获取（沿用现有只读接口，不改后端）；资料修改提示到店办理。
 - 使用条款文案、勾选提示、个人信息与菜单项共 35 个新 i18n 键 × 10 种语言，统一放在 `I18N` 各语言块末尾（`homeBackStore` 之后）；如需修改条款内容，改各语言 `termsS1T`…`termsS6B` 与 `termsCopyright` 即可。
 - 版权行：会员首页页脚、会员卡页脚、个人信息页页脚、条款弹窗底部均显示 `termsCopyright`（`© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.`，10 语言同步）；条款弹窗层级 `z-index:70`，可从抽屉、登录页、注册页与各页脚打开，Esc 或点遮罩关闭。
+
+## 内容保护（v1.54）
+
+- 改动仅 `web/index.html`（`app.py` 未改，安装包无需重编，10 种语言与 RTL 均生效）。
+- CSS（`</style>` 前）：`html,body` 设置 `-webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; -webkit-touch-callout:none`；`img,svg,canvas,video` 加上 `-webkit-user-drag:none; user-drag:none` 及禁止选中/长按菜单；`input,textarea,select` 恢复 `user-select:text`，保证登录、注册、改密等输入框仍可正常输入、选择与粘贴。
+- JS（内联 IIFE，紧跟在页面防缩放 `keydown` 监听之后）：`selectstart` 在非输入控件上 `preventDefault`；`dragstart` 全页阻止；`contextmenu`、`copy`、`cut` 在非输入控件上阻止；页面初始化时把已有 `img` 的 `draggable` 设为 `false`。
+- `editable(target)` 判定：标签名为 `input` / `textarea` / `select` 或 `isContentEditable=true` 时不拦截，其余（文字、图片、按钮、卡片等）全部禁止选中与右键。
+- 纯前端防护（防普通访客误选与随手复制），不改变任何接口与数据；如需临时放开，删掉该 CSS 块与 `// v1.54` 开头的 IIFE 即可。
