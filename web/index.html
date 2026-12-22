@@ -1024,7 +1024,7 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
             </div>
           </div>
           <div class="field">
-            <label for="cpIdcard" data-i18n="regIdcard">DNI / NIE / Pasaporte</label>
+            <label for="cpIdcard" data-i18n="regIdcard">DNI / NIE</label>
             <div class="ctl">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.7-1.4 1.8-2 3-2s2.3.6 3 2M14 10h4M14 14h3"/></svg>
               <input id="cpIdcard" class="input has-ic" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="DNI / NIE" data-i18n-ph="regIdcard" dir="ltr" required>
@@ -1299,7 +1299,7 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
       <h3 class="prof-h" data-i18n="profilePersonal">Datos personales</h3>
       <div class="prof-list">
         <div class="prof-row"><span data-i18n="profileName">Nombre y apellidos</span><b id="pfName">—</b></div>
-        <div class="prof-row"><span data-i18n="profileId">DNI / NIE / Pasaporte</span><b id="pfId" dir="ltr">—</b></div>
+        <div class="prof-row"><span data-i18n="profileId">DNI / NIE</span><b id="pfId" dir="ltr">—</b></div>
         <div class="prof-row"><span data-i18n="profilePhone">Teléfono</span><b id="pfPhone" dir="ltr">—</b></div>
         <div class="prof-row"><span data-i18n="profileEmail">Correo electrónico</span><b id="pfEmail" dir="ltr">—</b></div>
       </div>
@@ -1495,13 +1495,13 @@ var I18N = {
     "regTitle": "Completa tu registro",
     "regLead": "Es tu primer acceso. Rellena tus datos y crea una contraseña nueva.",
     "regName": "Nombre y apellidos",
-    "regIdcard": "DNI / NIE / Pasaporte",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Teléfono",
     "regEmail": "Correo electrónico",
     "regBtn": "Guardar y entrar",
     "regHint": "Completa tus datos y crea una contraseña de 6 a 20 caracteres.",
     "regErrName": "Introduce tu nombre completo.",
-    "regErrId": "DNI / NIE no válido (4–20 letras o números).",
+    "regErrId": "DNI no válido (8 números + letra) o NIE no válido (X/Y/Z + 7 números + letra).",
     "regErrPhone": "Teléfono no válido (6–15 dígitos).",
     "regErrEmail": "Correo electrónico no válido.",
     "regErrPhoneTaken": "Ese teléfono ya está registrado en otra cuenta.",
@@ -1562,7 +1562,7 @@ var I18N = {
     "profileSub": "Información de tu cuenta",
     "profilePersonal": "Datos personales",
     "profileName": "Nombre y apellidos",
-    "profileId": "DNI / NIE / Pasaporte",
+    "profileId": "DNI / NIE",
     "profilePhone": "Teléfono",
     "profileEmail": "Correo electrónico",
     "profileCardTitle": "Mi tarjeta",
@@ -1688,13 +1688,13 @@ var I18N = {
     "regTitle": "Complete your registration",
     "regLead": "This is your first sign-in. Fill in your details and create a new password.",
     "regName": "Full name",
-    "regIdcard": "ID / Passport",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Phone number",
     "regEmail": "Email address",
     "regBtn": "Save and enter",
     "regHint": "Fill in your details and create a password of 6 to 20 characters.",
     "regErrName": "Enter your full name.",
-    "regErrId": "Invalid ID (4–20 letters or numbers).",
+    "regErrId": "Invalid DNI (8 digits + letter) or NIE (X/Y/Z + 7 digits + letter).",
     "regErrPhone": "Invalid phone number (6–15 digits).",
     "regErrEmail": "Invalid email address.",
     "regErrPhoneTaken": "That phone number is already registered to another account.",
@@ -1755,7 +1755,7 @@ var I18N = {
     "profileSub": "Your account information",
     "profilePersonal": "Personal details",
     "profileName": "Full name",
-    "profileId": "DNI / NIE / Passport",
+    "profileId": "DNI / NIE",
     "profilePhone": "Phone",
     "profileEmail": "Email",
     "profileCardTitle": "My card",
@@ -1881,13 +1881,13 @@ var I18N = {
     "regTitle": "完成会员注册",
     "regLead": "这是你的首次登录，请填写资料并设置新密码。",
     "regName": "姓名",
-    "regIdcard": "身份证号",
+    "regIdcard": "DNI / NIE",
     "regPhone": "电话号码",
     "regEmail": "邮箱地址",
     "regBtn": "保存并进入",
     "regHint": "请填写以上资料，并设置 6–20 位新密码。",
     "regErrName": "请填写姓名。",
-    "regErrId": "身份证号格式不正确（4–20 位字母或数字）。",
+    "regErrId": "身份证号不正确：DNI 为 8 位数字加字母，NIE 为 X/Y/Z 加 7 位数字和字母（校验字母需正确）。",
     "regErrPhone": "电话号码格式不正确（6–15 位数字）。",
     "regErrEmail": "邮箱格式不正确。",
     "regErrPhoneTaken": "该手机号已被其他会员使用。",
@@ -1948,7 +1948,7 @@ var I18N = {
     "profileSub": "您的账户资料",
     "profilePersonal": "个人资料",
     "profileName": "姓名",
-    "profileId": "DNI / NIE / 护照",
+    "profileId": "DNI / NIE",
     "profilePhone": "电话",
     "profileEmail": "邮箱",
     "profileCardTitle": "我的会员卡",
@@ -2074,13 +2074,13 @@ var I18N = {
     "regTitle": "अपना पंजीकरण पूरा करें",
     "regLead": "यह आपका पहला लॉगिन है। अपनी जानकारी भरें और नया पासवर्ड बनाएं।",
     "regName": "पूरा नाम",
-    "regIdcard": "आईडी / पासपोर्ट नंबर",
+    "regIdcard": "DNI / NIE",
     "regPhone": "फ़ोन नंबर",
     "regEmail": "ईमेल पता",
     "regBtn": "सहेजें और आगे बढ़ें",
     "regHint": "अपनी जानकारी भरें और 6–20 अक्षरों का नया पासवर्ड बनाएं।",
     "regErrName": "कृपया अपना पूरा नाम भरें।",
-    "regErrId": "अमान्य आईडी नंबर (4–20 अक्षर या अंक)।",
+    "regErrId": "अमान्य DNI (8 अंक + अक्षर) या NIE (X/Y/Z + 7 अंक + अक्षर)।",
     "regErrPhone": "अमान्य फ़ोन नंबर (6–15 अंक)।",
     "regErrEmail": "अमान्य ईमेल पता।",
     "regErrPhoneTaken": "यह फ़ोन नंबर पहले से किसी अन्य खाते में दर्ज है।",
@@ -2141,7 +2141,7 @@ var I18N = {
     "profileSub": "आपके खाते की जानकारी",
     "profilePersonal": "व्यक्तिगत जानकारी",
     "profileName": "पूरा नाम",
-    "profileId": "DNI / NIE / पासपोर्ट",
+    "profileId": "DNI / NIE",
     "profilePhone": "फ़ोन",
     "profileEmail": "ईमेल",
     "profileCardTitle": "मेरा कार्ड",
@@ -2267,13 +2267,13 @@ var I18N = {
     "regTitle": "اپنی رجسٹریشن مکمل کریں",
     "regLead": "یہ آپ کا پہلا لاگ ان ہے۔ اپنی معلومات بھریں اور نیا پاس ورڈ بنائیں۔",
     "regName": "پورا نام",
-    "regIdcard": "شناختی کارڈ / پاسپورٹ نمبر",
+    "regIdcard": "DNI / NIE",
     "regPhone": "فون نمبر",
     "regEmail": "ای میل پتہ",
     "regBtn": "محفوظ کریں اور آگے بڑھیں",
     "regHint": "اپنی معلومات بھریں اور 6–20 حروف کا نیا پاس ورڈ بنائیں۔",
     "regErrName": "براہ کرم اپنا پورا نام درج کریں۔",
-    "regErrId": "غلط شناختی نمبر (4–20 حروف یا ہندسے)۔",
+    "regErrId": "غلط DNI (8 ہندسے + حرف) یا NIE (X/Y/Z + 7 ہندسے + حرف)۔",
     "regErrPhone": "غلط فون نمبر (6–15 ہندسے)۔",
     "regErrEmail": "غلط ای میل پتہ۔",
     "regErrPhoneTaken": "یہ فون نمبر پہلے سے کسی اور اکاؤنٹ میں درج ہے۔",
@@ -2334,7 +2334,7 @@ var I18N = {
     "profileSub": "آپ کے اکاؤنٹ کی معلومات",
     "profilePersonal": "ذاتی معلومات",
     "profileName": "پورا نام",
-    "profileId": "DNI / NIE / پاسپورٹ",
+    "profileId": "DNI / NIE",
     "profilePhone": "فون",
     "profileEmail": "ای میل",
     "profileCardTitle": "میرا کارڈ",
@@ -2460,13 +2460,13 @@ var I18N = {
     "regTitle": "أكمل تسجيلك",
     "regLead": "هذا أول تسجيل دخول لك. أكمل بياناتك وأنشئ كلمة مرور جديدة.",
     "regName": "الاسم الكامل",
-    "regIdcard": "رقم الهوية / جواز السفر",
+    "regIdcard": "DNI / NIE",
     "regPhone": "رقم الهاتف",
     "regEmail": "البريد الإلكتروني",
     "regBtn": "حفظ والدخول",
     "regHint": "أكمل بياناتك وأنشئ كلمة مرور من 6 إلى 20 حرفًا.",
     "regErrName": "يرجى إدخال الاسم الكامل.",
-    "regErrId": "رقم هوية غير صالح (4–20 حرفًا أو رقمًا).",
+    "regErrId": "رقم DNI غير صالح (8 أرقام + حرف) أو NIE (X/Y/Z + 7 أرقام + حرف).",
     "regErrPhone": "رقم هاتف غير صالح (6–15 رقمًا).",
     "regErrEmail": "بريد إلكتروني غير صالح.",
     "regErrPhoneTaken": "رقم الهاتف هذا مسجل بالفعل في حساب آخر.",
@@ -2527,7 +2527,7 @@ var I18N = {
     "profileSub": "معلومات حسابك",
     "profilePersonal": "البيانات الشخصية",
     "profileName": "الاسم الكامل",
-    "profileId": "DNI / NIE / جواز السفر",
+    "profileId": "DNI / NIE",
     "profilePhone": "الهاتف",
     "profileEmail": "البريد الإلكتروني",
     "profileCardTitle": "بطاقتي",
@@ -2653,13 +2653,13 @@ var I18N = {
     "regTitle": "Finalisez votre inscription",
     "regLead": "C'est votre première connexion. Complétez vos informations et créez un nouveau mot de passe.",
     "regName": "Nom complet",
-    "regIdcard": "Pièce d'identité / Passeport",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Téléphone",
     "regEmail": "Adresse e-mail",
     "regBtn": "Enregistrer et entrer",
     "regHint": "Complétez vos informations et créez un mot de passe de 6 à 20 caractères.",
     "regErrName": "Veuillez saisir votre nom complet.",
-    "regErrId": "Pièce d'identité invalide (4–20 lettres ou chiffres).",
+    "regErrId": "DNI invalide (8 chiffres + lettre) ou NIE (X/Y/Z + 7 chiffres + lettre).",
     "regErrPhone": "Numéro de téléphone invalide (6 à 15 chiffres).",
     "regErrEmail": "Adresse e-mail invalide.",
     "regErrPhoneTaken": "Ce numéro est déjà utilisé par un autre compte.",
@@ -2720,7 +2720,7 @@ var I18N = {
     "profileSub": "Informations de votre compte",
     "profilePersonal": "Données personnelles",
     "profileName": "Nom et prénom",
-    "profileId": "DNI / NIE / Passeport",
+    "profileId": "DNI / NIE",
     "profilePhone": "Téléphone",
     "profileEmail": "E-mail",
     "profileCardTitle": "Ma carte",
@@ -2846,13 +2846,13 @@ var I18N = {
     "regTitle": "Conclua o seu registo",
     "regLead": "É o seu primeiro acesso. Preencha os seus dados e crie uma nova palavra-passe.",
     "regName": "Nome completo",
-    "regIdcard": "Documento de identidade / Passaporte",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Telefone",
     "regEmail": "Endereço de e-mail",
     "regBtn": "Guardar e entrar",
     "regHint": "Preencha os seus dados e crie uma palavra-passe de 6 a 20 caracteres.",
     "regErrName": "Introduza o seu nome completo.",
-    "regErrId": "Documento inválido (4–20 letras ou números).",
+    "regErrId": "DNI inválido (8 números + letra) ou NIE (X/Y/Z + 7 números + letra).",
     "regErrPhone": "Telefone inválido (6–15 dígitos).",
     "regErrEmail": "Endereço de e-mail inválido.",
     "regErrPhoneTaken": "Este telefone já está registado noutra conta.",
@@ -2913,7 +2913,7 @@ var I18N = {
     "profileSub": "Informações da sua conta",
     "profilePersonal": "Dados pessoais",
     "profileName": "Nome completo",
-    "profileId": "DNI / NIE / Passaporte",
+    "profileId": "DNI / NIE",
     "profilePhone": "Telefone",
     "profileEmail": "E-mail",
     "profileCardTitle": "O meu cartão",
@@ -3039,13 +3039,13 @@ var I18N = {
     "regTitle": "Finalizează înregistrarea",
     "regLead": "Este prima ta autentificare. Completează-ți datele și creează o parolă nouă.",
     "regName": "Nume complet",
-    "regIdcard": "Act de identitate / Pașaport",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Telefon",
     "regEmail": "Adresă de e-mail",
     "regBtn": "Salvează și intră",
     "regHint": "Completează datele și creează o parolă de 6–20 caractere.",
     "regErrName": "Introdu numele complet.",
-    "regErrId": "Act de identitate invalid (4–20 litere sau cifre).",
+    "regErrId": "DNI invalid (8 cifre + literă) sau NIE (X/Y/Z + 7 cifre + literă).",
     "regErrPhone": "Număr de telefon invalid (6–15 cifre).",
     "regErrEmail": "Adresă de e-mail invalidă.",
     "regErrPhoneTaken": "Acest număr de telefon este deja înregistrat pe alt cont.",
@@ -3106,7 +3106,7 @@ var I18N = {
     "profileSub": "Informațiile contului dvs.",
     "profilePersonal": "Date personale",
     "profileName": "Nume și prenume",
-    "profileId": "DNI / NIE / Pașaport",
+    "profileId": "DNI / NIE",
     "profilePhone": "Telefon",
     "profileEmail": "E-mail",
     "profileCardTitle": "Cardul meu",
@@ -3232,13 +3232,13 @@ var I18N = {
     "regTitle": "Завершите регистрацию",
     "regLead": "Это ваш первый вход. Заполните данные и придумайте новый пароль.",
     "regName": "Имя и фамилия",
-    "regIdcard": "Удостоверение личности / Паспорт",
+    "regIdcard": "DNI / NIE",
     "regPhone": "Телефон",
     "regEmail": "Электронная почта",
     "regBtn": "Сохранить и войти",
     "regHint": "Заполните данные и создайте пароль из 6–20 символов.",
     "regErrName": "Укажите имя и фамилию.",
-    "regErrId": "Неверный документ (4–20 букв или цифр).",
+    "regErrId": "Неверный DNI (8 цифр + буква) или NIE (X/Y/Z + 7 цифр + буква).",
     "regErrPhone": "Неверный номер телефона (6–15 цифр).",
     "regErrEmail": "Неверный адрес электронной почты.",
     "regErrPhoneTaken": "Этот номер уже зарегистрирован на другом аккаунте.",
@@ -3299,7 +3299,7 @@ var I18N = {
     "profileSub": "Информация о вашем аккаунте",
     "profilePersonal": "Личные данные",
     "profileName": "Имя и фамилия",
-    "profileId": "DNI / NIE / Паспорт",
+    "profileId": "DNI / NIE",
     "profilePhone": "Телефон",
     "profileEmail": "Эл. почта",
     "profileCardTitle": "Моя карта",
@@ -3723,6 +3723,16 @@ function doLogout(){
   api('/api/logout', {method:'POST', body:{}}).catch(function(){});
   showHome();
 }
+function normId(v){ return String(v || '').replace(/[\s.\-]/g, '').toUpperCase(); }
+function validId(v){
+  var s = normId(v), L = 'TRWAGMYFPDXBNJZSQVHLCKE';
+  if(/^\d{8}[A-Z]$/.test(s)) return L.charAt(parseInt(s.slice(0, 8), 10) % 23) === s.charAt(8);
+  if(/^[XYZ]\d{7}[A-Z]$/.test(s)){
+    var n = String('XYZ'.indexOf(s.charAt(0))) + s.slice(1, 8);
+    return L.charAt(parseInt(n, 10) % 23) === s.charAt(8);
+  }
+  return false;
+}
 function changePwd(e){
   if(e) e.preventDefault();
   if(state.cpBusy) return;
@@ -3733,11 +3743,11 @@ function changePwd(e){
   var body = {};
   if(reg){
     var name = ($('cpName').value || '').trim();
-    var idcard = ($('cpIdcard').value || '').trim().toUpperCase();
+    var idcard = normId($('cpIdcard').value);
     var phone = ($('cpPhone').value || '').trim();
     var email = ($('cpEmail').value || '').trim().toLowerCase();
     if(!name){ msg.className = 'msg'; msg.textContent = T('regErrName'); return; }
-    if(!/^[0-9A-Za-z-]{4,20}$/.test(idcard)){ msg.className = 'msg'; msg.textContent = T('regErrId'); return; }
+    if(!validId(idcard)){ msg.className = 'msg'; msg.textContent = T('regErrId'); return; }
     var digits = phone.replace(/\D/g, '');
     if(digits.length < 6 || digits.length > 15){ msg.className = 'msg'; msg.textContent = T('regErrPhone'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className = 'msg'; msg.textContent = T('regErrEmail'); return; }
