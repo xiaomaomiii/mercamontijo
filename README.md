@@ -103,3 +103,9 @@ python app.py        # 默认 0.0.0.0:8080，可用 PORT 覆盖
 - 规则：DNI = 8 位数字 + 1 位校验字母；NIE = 首字母 X（0）/ Y（1）/ Z（2）+ 7 位数字 + 1 位校验字母；校验字母算法 `TRWAGMYFPDXBNJZSQVHLCKE[数字 % 23]`（NIE 先把首字母换成数字再算）。输入允许空格、点、连字符（如 `12.345.678-Z`、`X 1234567 L`），保存为去掉分隔符的大写号码。
 - 改 `web/index.html`：新增 `normId()` / `validId()`，注册页 `changePwd()` 提交前校验并规范化；10 种语言 `regIdcard` / `profileId` 改为 `DNI / NIE`，`regErrId` 提示 DNI/NIE 规则；移除「护照」字样。
 - 改 `app.py`：新增 `valid_idcard()`，`/api/register` 验证并规范化 `idcard`，不合法返回 400 `bad_idcard`。`pda_server.exe` / 控制面板 / 安装包无需重编。
+
+## 网站保活（v1.56）
+
+- Render 免费 Web Service 闲置约 15 分钟会休眠，休眠后首次访问需要 30–60 秒冷启动。
+- 新增 `.github/workflows/keepalive.yml`（GitHub Actions）：每 5 分钟自动 `GET https://mercamontijo.onrender.com/api/ping`，失败时最多重试 3 次（每次间隔 5 秒、单次超时 50 秒）；也支持在 Actions 页面手动 `workflow_dispatch` 触发。门店 `pda_server.exe` 在营业时每 10 秒同步本就会唤醒站点；该定时任务覆盖夜间与门店关机时段。
+- 说明：GitHub Actions 定时触发可能有几分钟延迟，5 分钟间隔可确保 15 分钟休眠阈值内至少收到一次请求；若代码仓库连续 60 天无提交，GitHub 可能自动停用定时工作流，重新启用即可。
