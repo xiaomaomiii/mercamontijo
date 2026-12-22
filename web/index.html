@@ -700,6 +700,10 @@ body.menu-open{overflow:hidden}
 .prof-row b{font-size:13px;font-weight:700;color:var(--ink);text-align:end;word-break:break-word;min-width:0}
 .prof-note{font-size:11.5px;color:var(--sub);line-height:1.55;margin:8px 0 0;padding:10px 12px;background:#f7fbf1;border:1px solid var(--line);border-radius:12px}
 .prof-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;color:var(--sub);line-height:1.5}
+/* v1.54: 禁止选中文字与图片（输入框保留正常输入/选择/粘贴） */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,canvas,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
 @media (max-width:720px){
   .home-foot-legal{justify-content:flex-start}
   .terms-sheet{max-height:calc(100dvh - 28px);padding:16px 14px 12px}
@@ -4040,6 +4044,23 @@ document.addEventListener('wheel', function(e){ if(e.ctrlKey){ e.preventDefault(
 document.addEventListener('keydown', function(e){
   if((e.ctrlKey || e.metaKey) && ['+','-','=','0'].indexOf(e.key) >= 0){ e.preventDefault(); }
 });
+// v1.54: 禁止选中/拖拽文字与图片、阻止复制与右键菜单（输入框内仍可正常编辑、粘贴）
+(function(){
+  function editable(t){
+    if(!t) return false;
+    var n = (t.tagName || '').toLowerCase();
+    return n === 'input' || n === 'textarea' || n === 'select' || t.isContentEditable === true;
+  }
+  document.addEventListener('selectstart', function(e){ if(!editable(e.target)) e.preventDefault(); }, {passive:false});
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); }, {passive:false});
+  document.addEventListener('contextmenu', function(e){ if(!editable(e.target)) e.preventDefault(); });
+  document.addEventListener('copy', function(e){ if(!editable(e.target)) e.preventDefault(); });
+  document.addEventListener('cut', function(e){ if(!editable(e.target)) e.preventDefault(); });
+  try{
+    var imgs = document.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){ imgs[i].setAttribute('draggable', 'false'); }
+  }catch(e){}
+})();
 
 // 保活：页面开着时每 4 分钟 ping 一次（Render 免费版不休眠）
 setInterval(function(){ fetch('/api/ping', {cache:'no-store'}).catch(function(){}); }, 240000);
