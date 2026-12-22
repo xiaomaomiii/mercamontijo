@@ -322,10 +322,13 @@ class Store(object):
             old_members = old.get('members') if isinstance(old.get('members'), dict) else {}
             if not cleaned_members and old_members:
                 raise ValueError('refuse_empty_members')
+            # v1.46: 会员被删除后，云端同步清理其密码 / 流水 / 待处理项，避免残留
+            cleaned_auth = {_c: _r for _c, _r in cleaned_auth.items() if _c in cleaned_members}
+            cleaned_flows = {_c: _f for _c, _f in cleaned_flows.items() if _c in cleaned_members}
             pending_profile = {}
             for _c, _pp in (old.get('pending_profile') or {}).items():
                 _c = str(_c or '').strip()
-                if CARD_RE.match(_c) and isinstance(_pp, dict):
+                if _c in cleaned_members and CARD_RE.match(_c) and isinstance(_pp, dict):
                     _pp = {'name': str(_pp.get('name') or '').strip()[:120],
                            'idcard': str(_pp.get('idcard') or '').strip().upper()[:30],
                            'phone': str(_pp.get('phone') or '').strip()[:100],
@@ -337,12 +340,13 @@ class Store(object):
                             cleaned_members[_c][_k] = _pp[_k]
             old_auth_data = self._get('auth') or {}
             old_auth = old_auth_data.get('auth') or {}
-            if not cleaned_auth and old_auth:
+            # 仅当现有会员的旧密码全部消失时才拒绝（全员无密码属于合法状态；删除会员不算异常）
+            if not cleaned_auth and old_auth and any(_c in old_auth for _c in cleaned_members):
                 raise ValueError('refuse_empty_auth')
             pending_auth = {}
             for _c, _prec in (old_auth_data.get('pending_auth') or {}).items():
                 _c = str(_c or '').strip()
-                if CARD_RE.match(_c) and isinstance(_prec, dict):
+                if _c in cleaned_members and CARD_RE.match(_c) and isinstance(_prec, dict):
                     pending_auth[_c] = dict(_prec)
             # 顾客已在网站改密、门店还没确认前：门店推来的旧密码不能覆盖云端新密码
             for _c, _prec in pending_auth.items():
@@ -983,6 +987,15 @@ class Handler(BaseHTTPRequestHandler):
                 card = self._auth_card()
                 if not card:
                     return self._err(401, 'unauthorized')
+                try:
+                    STORE.ensure_loaded()
+                except Exception:
+                    return self._err(503, 'service_unavailable')
+                m = STORE.member(card)
+                if not m:
+                    return self._err(401, 'unauthorized')
+                if int(m.get('void') or 0) != 0:
+                    return self._err(403, 'banned')
                 if self._must_change(card):
                     return self._err(403, 'must_change_password')
                 try:
@@ -1070,14 +1083,20 @@ class Handler(BaseHTTPRequestHandler):
             _log('login store error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
         card = ''
+        banned = False
         for c, m in STORE.find_login_members(ident):
-            if not CARD_RE.match(c) or int(m.get('void') or 0) != 0:
+            if not CARD_RE.match(c):
                 continue
             rec = STORE.auth_of(c)
             if rec and verify_pwd(pwd, rec):
+                if int(m.get('void') or 0) != 0:
+                    banned = True
+                    continue
                 card = c
                 break
         if not card:
+            if banned:
+                return self._err(403, 'banned')
             LIMITER.fail(rkey)
             time.sleep(0.35)
             return self._err(401, 'bad_login')
@@ -1103,8 +1122,10 @@ class Handler(BaseHTTPRequestHandler):
             _log('register_info store error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
         m = STORE.member(card)
-        if not m or int(m.get('void') or 0) != 0:
+        if not m:
             return self._err(401, 'unauthorized')
+        if int(m.get('void') or 0) != 0:
+            return self._err(403, 'banned')
         return self._json({'ok': True, 'card': card,
                            'must_change': self._must_change(card),
                            'need_profile': not _profile_done(m),
@@ -1139,6 +1160,11 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             _log('register store error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
+        m = STORE.member(card)
+        if not m:
+            return self._err(401, 'unauthorized')
+        if int(m.get('void') or 0) != 0:
+            return self._err(403, 'banned')
         cur = STORE.auth_of(card)
         if not cur:
             return self._err(401, 'unauthorized')
@@ -1178,6 +1204,11 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             _log('chpwd store error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
+        m = STORE.member(card)
+        if not m:
+            return self._err(401, 'unauthorized')
+        if int(m.get('void') or 0) != 0:
+            return self._err(403, 'banned')
         cur = STORE.auth_of(card)
         if not cur:
             return self._err(401, 'unauthorized')
