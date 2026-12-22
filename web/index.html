@@ -2316,6 +2316,7 @@ function flowMemo(obj){
   if(memo === '会员充值') return T('flowRecharge');
   if(memo === '储卡消费' || memo === '储值消费') return T('flowPay');
   if(memo === '积分兑换储值' || memo === '积分转储值') return T('flowRedeem');
+  if(memo === '消费返储值' || memo === '消费返利') return T('flowSpendBonus');
   if(memo) return memo;
   if(fs === 1) return T('flowSpendBonus');
   var mp = {2:T('flowRecharge'), 3:T('flowPay'), 7:T('flowRefill'), 8:T('flowSpendBonus')};
