@@ -19,6 +19,7 @@ MERCAMONTIJO 的会员储值云端页面。Render 免费 Web Service 跑服务�
 - 已登录停留首页 / 菜单新增项 / 使用条款（v1.52）：浏览器里已有登录令牌时打开网站**停留在门店首页**（不再自动跳到会员卡页），首页各入口按钮文字自动变为「我的会员卡 / Mi tarjeta」，点击才进入会员卡；退出登录回到访客前台。会员卡页汉堡菜单顶部新增「回到首页」与「个人信息」：「个人信息」页展示姓名、证件号、电话、邮箱（读取 `/api/register_info`）、会员卡号、等级、开卡日期、储值余额、积分、累计消费。新增「使用条款」弹窗（6 条：会员卡、余额与 1% 返利、注册与账户安全、个人数据保护、网站使用与知识产权、接受与变更，底部含版权），入口位于门店首页页脚、登录页、改密/注册页底部、会员卡页页脚、抽屉底部与个人信息页；注册页新增必选勾选框「我已阅读并同意《使用条款》和《隐私政策》」（点击可打开条款弹窗），未勾选阻止提交并标红提示；注册请求附带 `terms: true`（服务端忽略，无需改 `app.py`）。全部文案 10 种语言（含 RTL）。页脚版权统一为 `© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.`。
 - 封号 / 删除会员（v1.46）：门店控制面板可封号（`t_vip_info.date_void=1`，同步为会员 `void` 字段）或删除会员。封号后会员用正确密码登录返回 403 `banned`，`/api/me`、`/api/register_info`、`/api/register`、`/api/change_password` 也返回 403 `banned`，页面提示账号已停用；解封后原密码恢复登录。删除会员后门店快照不再包含该卡号，云端 `push` 自动清除其会员资料、密码哈希、流水与 `pending_auth` / `pending_profile`；页面/接口按未授权处理（401）。
 - 版权与内容保护（v1.53 / v1.54）：页脚版权统一为 `© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.`；v1.54 起全站禁止选中/拖拽文字与图片，屏蔽右键菜单、复制与剪切（登录/注册/改密等输入框内仍可正常输入、选择、粘贴）。
+- 证件校验（v1.55）：会员注册证件号仅接受西班牙 DNI（8 位数字 + 校验字母）或 NIE（X/Y/Z + 7 位数字 + 校验字母），自动去除空格/点/连字符并转大写；前端与云端 `/api/register` 均校验，10 种语言错误提示，证件标签统一为「DNI / NIE」。
 - 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求、顾客改密（`pending_auth`）与注册资料（`pending_profile`），在凌扬数据库里更新密码与资料后回执。
 - 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`（含 `pending_profile`）、`data/auth.json`、`data/flows.json`、`data/redeems.json`、`data/invites.json`（注册邀请令牌；每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
@@ -96,3 +97,9 @@ python app.py        # 默认 0.0.0.0:8080，可用 PORT 覆盖
 - JS（内联 IIFE，紧跟在页面防缩放 `keydown` 监听之后）：`selectstart` 在非输入控件上 `preventDefault`；`dragstart` 全页阻止；`contextmenu`、`copy`、`cut` 在非输入控件上阻止；页面初始化时把已有 `img` 的 `draggable` 设为 `false`。
 - `editable(target)` 判定：标签名为 `input` / `textarea` / `select` 或 `isContentEditable=true` 时不拦截，其余（文字、图片、按钮、卡片等）全部禁止选中与右键。
 - 纯前端防护（防普通访客误选与随手复制），不改变任何接口与数据；如需临时放开，删掉该 CSS 块与 `// v1.54` 开头的 IIFE 即可。
+
+## 证件校验（v1.55）
+
+- 规则：DNI = 8 位数字 + 1 位校验字母；NIE = 首字母 X（0）/ Y（1）/ Z（2）+ 7 位数字 + 1 位校验字母；校验字母算法 `TRWAGMYFPDXBNJZSQVHLCKE[数字 % 23]`（NIE 先把首字母换成数字再算）。输入允许空格、点、连字符（如 `12.345.678-Z`、`X 1234567 L`），保存为去掉分隔符的大写号码。
+- 改 `web/index.html`：新增 `normId()` / `validId()`，注册页 `changePwd()` 提交前校验并规范化；10 种语言 `regIdcard` / `profileId` 改为 `DNI / NIE`，`regErrId` 提示 DNI/NIE 规则；移除「护照」字样。
+- 改 `app.py`：新增 `valid_idcard()`，`/api/register` 验证并规范化 `idcard`，不合法返回 400 `bad_idcard`。`pda_server.exe` / 控制面板 / 安装包无需重编。
