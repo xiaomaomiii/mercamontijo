@@ -662,6 +662,51 @@ body.menu-open{overflow:hidden}
   .login-back span{display:none}
   .login-top-right{gap:5px}
 }
+/* ================= v1.52: 个人信息 / 使用条款 / 注册同意 ================= */
+.legal-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#2c6414;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.legal-link:hover{color:#173a0c}
+.foot-legal{margin-top:6px;font-size:10.5px;color:#8f9b86;line-height:1.7}
+.foot-legal .legal-link{font-size:10.5px}
+.home-foot-legal{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:3px}
+.home-foot-legal .legal-link{font-size:11px}
+.drawer-terms{display:block;width:auto;margin:12px auto 0;background:none;border:0;padding:0;color:rgba(250,252,239,.64);font:inherit;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.drawer-terms:hover{color:#d7f36a}
+.terms-field{margin-top:2px}
+.terms-row{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:14px;background:#f6faee;border:1px solid var(--line);transition:border-color .15s,background .15s}
+.terms-row.err{border-color:#e3a196;background:#fff6f3}
+.terms-row input[type="checkbox"]{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#2c6414;cursor:pointer}
+.terms-txt{font-size:11.5px;line-height:1.55;color:#4a5a40;min-width:0}
+.terms-txt label{cursor:pointer}
+.terms-inline-link{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#2c6414;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.terms-inline-link:hover{color:#173a0c}
+#termsModal{z-index:70}
+.terms-sheet{max-width:560px;max-height:min(88vh,760px);display:flex;flex-direction:column;text-align:start;padding-bottom:14px}
+.terms-scroll{overflow:auto;padding:2px 6px 6px;margin:0 -2px;font-size:12.5px;line-height:1.62;color:#44543b;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.terms-updated{font-size:11px;color:var(--sub);margin:0 0 4px}
+.terms-scroll h4{font-family:var(--serif);font-size:14.5px;color:var(--emerald);margin:13px 0 3px}
+.terms-scroll h4:first-of-type{margin-top:6px}
+.terms-scroll p{margin:0 0 4px}
+.terms-copy{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--sub);text-align:center}
+.terms-sheet .btn{margin-top:12px;height:46px;flex:none}
+.prof-card{border-radius:24px;padding:18px 16px 14px;border:1px solid rgba(23,58,12,.09);background:linear-gradient(180deg,#ffffff,#fdfef9);box-shadow:0 20px 44px -26px rgba(20,40,10,.38),inset 0 1px 0 rgba(255,255,255,.95)}
+.prof-hero{display:flex;align-items:center;gap:12px;padding:2px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.prof-hero b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.25}
+.prof-hero span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:1.2px;color:var(--sub);margin-top:2px}
+.prof-h{font-family:var(--serif);font-size:14.5px;color:var(--emerald);margin:14px 4px 4px}
+.prof-list{display:grid;gap:0}
+.prof-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px dashed rgba(23,58,12,.1)}
+.prof-row:last-child{border-bottom:0}
+.prof-row span{font-size:12px;color:var(--sub);flex:none;max-width:46%}
+.prof-row b{font-size:13px;font-weight:700;color:var(--ink);text-align:end;word-break:break-word;min-width:0}
+.prof-note{font-size:11.5px;color:var(--sub);line-height:1.55;margin:8px 0 0;padding:10px 12px;background:#f7fbf1;border:1px solid var(--line);border-radius:12px}
+.prof-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;color:var(--sub);line-height:1.5}
+@media (max-width:720px){
+  .home-foot-legal{justify-content:flex-start}
+  .terms-sheet{max-height:calc(100dvh - 28px);padding:16px 14px 12px}
+}
+@media (max-width:430px){
+  .terms-scroll{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -852,7 +897,7 @@ body.menu-open{overflow:hidden}
       </div>
       <div class="home-foot-meta">
         <div>Av. del Progreso, S/N · 06480 Montijo, Badajoz</div>
-        <div>© 2026 MERCAMONTIJO · <span data-i18n="club">Club de Clientes</span></div>
+        <div class="home-foot-legal"><button id="homeTermsBtn" class="legal-link" type="button" data-i18n="termsLink">Términos de uso</button><span>·</span><span data-i18n="termsCopyright">© 2026 Bazar MercaMontijo · Todos los derechos reservados.</span></div>
       </div>
     </div>
   </footer>
@@ -932,6 +977,8 @@ body.menu-open{overflow:hidden}
   <div class="login-legal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
     <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
+    <span>·</span>
+    <button id="loginTermsBtn" class="legal-link" type="button" data-i18n="termsLink">Términos de uso</button>
   </div>
 </div>
 
@@ -993,6 +1040,15 @@ body.menu-open{overflow:hidden}
               <input id="cpEmail" class="input has-ic" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="nombre@correo.com" dir="ltr" required>
             </div>
           </div>
+          <div class="field terms-field">
+            <div id="cpTermsRow" class="terms-row">
+              <input id="cpTerms" type="checkbox">
+              <div class="terms-txt">
+                <label for="cpTerms" data-i18n="termsAcceptPre">He leído y acepto los</label>
+                <button id="cpTermsLink" class="terms-inline-link" type="button" data-i18n="termsDocs">Términos de uso y la Política de privacidad</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="field">
           <label for="cpNew" data-i18n="cpNewLabel">Contraseña nueva</label>
@@ -1020,6 +1076,8 @@ body.menu-open{overflow:hidden}
   <div class="login-legal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
     <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
+    <span>·</span>
+    <button id="cpLegalTermsBtn" class="legal-link" type="button" data-i18n="termsLink">Términos de uso</button>
   </div>
 </div>
 
@@ -1100,6 +1158,7 @@ body.menu-open{overflow:hidden}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
         <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
       </div>
+      <div class="foot-legal"><button id="dashTermsBtn" class="legal-link" type="button" data-i18n="termsLink">Términos de uso</button><span> · </span><span data-i18n="termsCopyright">© 2026 Bazar MercaMontijo · Todos los derechos reservados.</span></div>
     </div>
   </div>
 </div>
@@ -1153,6 +1212,14 @@ body.menu-open{overflow:hidden}
     <div><small data-i18n="totalSpent">Total de Compras</small><b><span id="daSpent">0.00</span> €</b></div>
   </div>
   <nav class="drawer-nav" aria-label="Menu">
+    <button class="ditem" id="menuHomeBtn" type="button">
+      <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+      <span class="dlabel" data-i18n="menuHome">Ir al inicio</span>
+    </button>
+    <button class="ditem" id="menuProfileBtn" type="button">
+      <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
+      <span class="dlabel" data-i18n="menuProfile">Mis datos</span>
+    </button>
     <button class="ditem" type="button" data-nav="top">
       <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
       <span class="dlabel" data-i18n="menuOverview">Resumen</span>
@@ -1179,6 +1246,7 @@ body.menu-open{overflow:hidden}
       <span class="dlabel" data-i18n="menuLogout">Cerrar sesión</span>
     </button>
   </nav>
+  <button id="drawerTermsBtn" class="drawer-terms" type="button" data-i18n="termsLink">Términos de uso</button>
   <div class="drawer-foot">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
     <span data-i18n="security">Conexión segura · Tus datos están protegidos</span>
@@ -1199,6 +1267,56 @@ body.menu-open{overflow:hidden}
   </div>
 </div>
 
+<!-- 个人信息（v1.52） -->
+<div id="profileView" class="hist-view hidden">
+  <div class="hist-wrap">
+    <div class="hist-head">
+      <button id="profileBack" class="hist-back" type="button" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="hist-title">
+        <b data-i18n="profileTitle">Mis datos</b>
+        <span data-i18n="profileSub">Información de tu cuenta</span>
+      </div>
+      <button id="langBtnProfile" class="pill" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+        <span id="langCodeProfile">ES</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="prof-card">
+      <div class="prof-hero">
+        <div class="da-avatar" id="pfAvatar">M</div>
+        <div>
+          <b id="pfNameTop">—</b>
+          <span id="pfCardTop" dir="ltr">—</span>
+        </div>
+      </div>
+      <h3 class="prof-h" data-i18n="profilePersonal">Datos personales</h3>
+      <div class="prof-list">
+        <div class="prof-row"><span data-i18n="profileName">Nombre y apellidos</span><b id="pfName">—</b></div>
+        <div class="prof-row"><span data-i18n="profileId">DNI / NIE / Pasaporte</span><b id="pfId" dir="ltr">—</b></div>
+        <div class="prof-row"><span data-i18n="profilePhone">Teléfono</span><b id="pfPhone" dir="ltr">—</b></div>
+        <div class="prof-row"><span data-i18n="profileEmail">Correo electrónico</span><b id="pfEmail" dir="ltr">—</b></div>
+      </div>
+      <h3 class="prof-h" data-i18n="profileCardTitle">Mi tarjeta</h3>
+      <div class="prof-list">
+        <div class="prof-row"><span data-i18n="profileCardNo">Número de socio</span><b id="pfCard" dir="ltr">—</b></div>
+        <div class="prof-row"><span data-i18n="profileCategory">Categoría</span><b id="pfKl">—</b></div>
+        <div class="prof-row"><span data-i18n="memberSince">Cliente desde</span><b id="pfSince">—</b></div>
+        <div class="prof-row"><span data-i18n="balance">Saldo</span><b id="pfBalance">0.00 €</b></div>
+        <div class="prof-row"><span data-i18n="points">Puntos</span><b id="pfPoints">0</b></div>
+        <div class="prof-row"><span data-i18n="totalSpent">Total de Compras</span><b id="pfSpent">0.00 €</b></div>
+      </div>
+      <p class="prof-note" data-i18n="profileNote">Para cambiar tus datos personales, indícalo en tienda.</p>
+      <div class="prof-foot">
+        <button id="profileTermsBtn" class="legal-link" type="button" data-i18n="termsLink">Términos de uso</button>
+        <span data-i18n="termsCopyright">© 2026 Bazar MercaMontijo · Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 语言选择 -->
 <div id="langModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="langTitle">
   <div class="sheet-box">
@@ -1207,6 +1325,33 @@ body.menu-open{overflow:hidden}
       <button id="langClose" class="close-x" type="button" aria-label="Close">×</button>
     </div>
     <div id="langList" class="lang-grid"></div>
+  </div>
+</div>
+
+<!-- 使用条款（v1.52） -->
+<div id="termsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="sheet-box terms-sheet">
+    <div class="sheet-head">
+      <h3 id="termsTitle" data-i18n="termsTitle">Términos y condiciones de uso</h3>
+      <button id="termsClose" class="close-x" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="termsScroll" class="terms-scroll" tabindex="0">
+      <p class="terms-updated" data-i18n="termsUpdated">Última actualización: diciembre de 2026</p>
+      <h4 data-i18n="termsS1T">1. La tarjeta del Club de Clientes</h4>
+      <p data-i18n="termsS1B">La tarjeta de socio es personal e intransferible y sirve para identificarte y acumular ventajas en Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Su uso está reservado a su titular.</p>
+      <h4 data-i18n="termsS2T">2. Saldo y devolución del 1%</h4>
+      <p data-i18n="termsS2B">En cada compra se devuelve a tu saldo el 1% del importe, que podrás usar como descuento en compras posteriores en tienda. El saldo no se canjea por dinero en efectivo; las condiciones de uso y vigencia pueden consultarse en tienda.</p>
+      <h4 data-i18n="termsS3T">3. Registro y seguridad de la cuenta</h4>
+      <p data-i18n="termsS3B">Para activar la tarjeta y acceder a tu área personal debes registrarte con datos verdaderos y actualizados, y crear una contraseña personal. Eres responsable de guardar tu contraseña; si detectas un uso no autorizado, comunícalo de inmediato en tienda.</p>
+      <h4 data-i18n="termsS4T">4. Protección de datos personales</h4>
+      <p data-i18n="termsS4B">Tus datos (nombre, documento de identidad, teléfono y correo) se tratan solo para gestionar tu pertenencia al club, tu saldo y comunicaciones relacionadas con la tienda. Se conservan de forma segura y puedes solicitar su acceso, rectificación o supresión en tienda.</p>
+      <h4 data-i18n="termsS5T">5. Uso del sitio web y propiedad intelectual</h4>
+      <p data-i18n="termsS5B">Los contenidos, textos, diseños, marcas y logotipos de esta web y de la tarjeta son propiedad de Bazar MercaMontijo o se usan con autorización. Queda prohibida su reproducción o uso sin permiso; el servicio puede interrumpirse temporalmente por mantenimiento.</p>
+      <h4 data-i18n="termsS6T">6. Aceptación y cambios</h4>
+      <p data-i18n="termsS6B">El uso de la tarjeta y de este sitio implica la aceptación de estos términos. Podemos actualizarlos; la versión vigente se publicará en esta página y, si no estás de acuerdo, deberás dejar de usar el servicio.</p>
+      <div class="terms-copy" data-i18n="termsCopyright">© 2026 Bazar MercaMontijo · Todos los derechos reservados.</div>
+    </div>
+    <button id="termsOk" class="btn ghost" type="button" data-i18n="termsOk">Entendido</button>
   </div>
 </div>
 
@@ -1405,7 +1550,41 @@ var I18N = {
     "homeClubTitle": "Cada compra te devuelve un 1%",
     "homeClubText": "Pide tu tarjeta de socio en tienda: el 1% de cada compra vuelve a tu saldo al instante y lo enseñas desde el móvil en caja.",
     "homeLoginBtn": "Entrar en mi tarjeta",
-    "homeBackStore": "Volver a la tienda"
+    "homeBackStore": "Volver a la tienda",
+    "navMyCard": "Mi tarjeta",
+    "menuHome": "Ir al inicio",
+    "menuProfile": "Mis datos",
+    "profileTitle": "Mis datos",
+    "profileSub": "Información de tu cuenta",
+    "profilePersonal": "Datos personales",
+    "profileName": "Nombre y apellidos",
+    "profileId": "DNI / NIE / Pasaporte",
+    "profilePhone": "Teléfono",
+    "profileEmail": "Correo electrónico",
+    "profileCardTitle": "Mi tarjeta",
+    "profileCardNo": "Número de socio",
+    "profileCategory": "Categoría",
+    "profileNote": "Para cambiar tus datos personales, indícalo en tienda.",
+    "termsLink": "Términos de uso",
+    "termsTitle": "Términos y condiciones de uso",
+    "termsUpdated": "Última actualización: diciembre de 2026",
+    "termsS1T": "1. La tarjeta del Club de Clientes",
+    "termsS1B": "La tarjeta de socio es personal e intransferible y sirve para identificarte y acumular ventajas en Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Su uso está reservado a su titular.",
+    "termsS2T": "2. Saldo y devolución del 1%",
+    "termsS2B": "En cada compra se devuelve a tu saldo el 1% del importe, que podrás usar como descuento en compras posteriores en tienda. El saldo no se canjea por dinero en efectivo; las condiciones de uso y vigencia pueden consultarse en tienda.",
+    "termsS3T": "3. Registro y seguridad de la cuenta",
+    "termsS3B": "Para activar la tarjeta y acceder a tu área personal debes registrarte con datos verdaderos y actualizados, y crear una contraseña personal. Eres responsable de guardar tu contraseña; si detectas un uso no autorizado, comunícalo de inmediato en tienda.",
+    "termsS4T": "4. Protección de datos personales",
+    "termsS4B": "Tus datos (nombre, documento de identidad, teléfono y correo) se tratan solo para gestionar tu pertenencia al club, tu saldo y comunicaciones relacionadas con la tienda. Se conservan de forma segura y puedes solicitar su acceso, rectificación o supresión en tienda.",
+    "termsS5T": "5. Uso del sitio web y propiedad intelectual",
+    "termsS5B": "Los contenidos, textos, diseños, marcas y logotipos de esta web y de la tarjeta son propiedad de Bazar MercaMontijo o se usan con autorización. Queda prohibida su reproducción o uso sin permiso; el servicio puede interrumpirse temporalmente por mantenimiento.",
+    "termsS6T": "6. Aceptación y cambios",
+    "termsS6B": "El uso de la tarjeta y de este sitio implica la aceptación de estos términos. Podemos actualizarlos; la versión vigente se publicará en esta página y, si no estás de acuerdo, deberás dejar de usar el servicio.",
+    "termsAcceptPre": "He leído y acepto los",
+    "termsDocs": "Términos de uso y la Política de privacidad",
+    "termsErr": "Marca la casilla para aceptar los Términos de uso y continuar.",
+    "termsOk": "Entendido",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · Todos los derechos reservados."
   },
   "en": {
     "title": "MERCAMONTIJO · Members Club",
@@ -1564,7 +1743,41 @@ var I18N = {
     "homeClubTitle": "Get 1% back on every purchase",
     "homeClubText": "Ask for your member card in store: 1% of every purchase goes straight back to your balance, and you can show it from your phone at the till.",
     "homeLoginBtn": "Open my card",
-    "homeBackStore": "Back to the shop"
+    "homeBackStore": "Back to the shop",
+    "navMyCard": "My card",
+    "menuHome": "Go to home",
+    "menuProfile": "My details",
+    "profileTitle": "My details",
+    "profileSub": "Your account information",
+    "profilePersonal": "Personal details",
+    "profileName": "Full name",
+    "profileId": "DNI / NIE / Passport",
+    "profilePhone": "Phone",
+    "profileEmail": "Email",
+    "profileCardTitle": "My card",
+    "profileCardNo": "Member number",
+    "profileCategory": "Category",
+    "profileNote": "To change your personal details, please ask in store.",
+    "termsLink": "Terms of use",
+    "termsTitle": "Terms and conditions of use",
+    "termsUpdated": "Last updated: December 2026",
+    "termsS1T": "1. The Members Club card",
+    "termsS1B": "The membership card is personal and non-transferable and is used to identify you and collect benefits at Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Its use is reserved for its holder.",
+    "termsS2T": "2. Balance and 1% cashback",
+    "termsS2B": "On every purchase, 1% of the amount is returned to your balance, which can be used as a discount on later purchases in store. The balance cannot be exchanged for cash; conditions of use and validity may be checked in store.",
+    "termsS3T": "3. Registration and account security",
+    "termsS3B": "To activate your card and access your account you must register with true, up-to-date details and create a personal password. You are responsible for keeping your password safe; if you notice unauthorised use, tell us in store immediately.",
+    "termsS4T": "4. Personal data protection",
+    "termsS4B": "Your data (name, ID document, phone and email) are used only to manage your membership, balance and store-related communications. They are kept securely, and you may request access, rectification or deletion in store.",
+    "termsS5T": "5. Website use and intellectual property",
+    "termsS5B": "The content, texts, designs, brands and logos of this website and card belong to Bazar MercaMontijo or are used with permission. Reproduction or use without permission is prohibited; the service may be temporarily interrupted for maintenance.",
+    "termsS6T": "6. Acceptance and changes",
+    "termsS6B": "Using the card and this website implies acceptance of these terms. We may update them; the current version will be published on this page, and if you disagree you must stop using the service.",
+    "termsAcceptPre": "I have read and accept the",
+    "termsDocs": "Terms of Use and Privacy Policy",
+    "termsErr": "Please tick the box to accept the Terms of Use and continue.",
+    "termsOk": "Got it",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · All rights reserved."
   },
   "zh": {
     "title": "MERCAMONTIJO · 会员俱乐部",
@@ -1723,7 +1936,41 @@ var I18N = {
     "homeClubTitle": "每笔消费返 1%",
     "homeClubText": "到店即可办理会员卡：每笔消费的 1% 即时返还到储值余额，结账时用手机出示会员码即可。",
     "homeLoginBtn": "进入我的会员卡",
-    "homeBackStore": "返回店铺首页"
+    "homeBackStore": "返回店铺首页",
+    "navMyCard": "我的会员卡",
+    "menuHome": "回到首页",
+    "menuProfile": "个人信息",
+    "profileTitle": "个人信息",
+    "profileSub": "您的账户资料",
+    "profilePersonal": "个人资料",
+    "profileName": "姓名",
+    "profileId": "DNI / NIE / 护照",
+    "profilePhone": "电话",
+    "profileEmail": "邮箱",
+    "profileCardTitle": "我的会员卡",
+    "profileCardNo": "会员卡号",
+    "profileCategory": "会员等级",
+    "profileNote": "如需修改个人资料，请到门店告知店员。",
+    "termsLink": "使用条款",
+    "termsTitle": "使用条款与条件",
+    "termsUpdated": "最后更新：2026年12月",
+    "termsS1T": "1. 会员卡",
+    "termsS1B": "会员卡仅限本人使用，不可转让，用于在 Bazar MercaMontijo（Av. del Progreso, S/N, 06480 Montijo, Badajoz）确认会员身份并享受相关权益。",
+    "termsS2T": "2. 余额与 1% 返利",
+    "termsS2B": "每笔消费会将金额的 1% 返还到您的余额，可在门店下次购物时抵扣使用。余额不可兑换现金；具体使用条件和有效期可到店咨询。",
+    "termsS3T": "3. 注册与账户安全",
+    "termsS3B": "激活会员卡并登录个人中心时，请填写真实、最新的个人信息，并设置个人密码。请妥善保管密码；如发现他人未经授权使用，请立即告知门店。",
+    "termsS4T": "4. 个人信息保护",
+    "termsS4B": "您的姓名、证件号码、电话和邮箱仅用于管理会员资格、余额及门店相关通知，并会被安全保存。您可到店申请查阅、更正或删除您的个人信息。",
+    "termsS5T": "5. 网站使用与知识产权",
+    "termsS5B": "本网站及会员卡的内容、文字、设计、品牌和标识归 Bazar MercaMontijo 所有或经授权使用，未经许可不得复制或使用。网站可能因维护而暂时中断。",
+    "termsS6T": "6. 条款接受与变更",
+    "termsS6B": "使用会员卡和本网站即表示您接受本条款。我们可能会更新条款，最新版本将在本页面公布；如不同意，请停止使用相关服务。",
+    "termsAcceptPre": "我已阅读并同意",
+    "termsDocs": "《使用条款》和《隐私政策》",
+    "termsErr": "请勾选同意使用条款后再继续。",
+    "termsOk": "知道了",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · 保留所有权利。"
   },
   "hi": {
     "title": "MERCAMONTIJO · सदस्य क्लब",
@@ -1882,7 +2129,41 @@ var I18N = {
     "homeClubTitle": "हर खरीद पर 1% वापस",
     "homeClubText": "दुकान पर अपना सदस्य कार्ड माँगें: हर खरीद का 1% तुरंत आपके बैलेंस में वापस आता है, और आप इसे काउंटर पर फ़ोन से दिखा सकते हैं।",
     "homeLoginBtn": "मेरा कार्ड खोलें",
-    "homeBackStore": "दुकान पर वापस जाएँ"
+    "homeBackStore": "दुकान पर वापस जाएँ",
+    "navMyCard": "मेरा कार्ड",
+    "menuHome": "होम पर जाएँ",
+    "menuProfile": "मेरी जानकारी",
+    "profileTitle": "मेरी जानकारी",
+    "profileSub": "आपके खाते की जानकारी",
+    "profilePersonal": "व्यक्तिगत जानकारी",
+    "profileName": "पूरा नाम",
+    "profileId": "DNI / NIE / पासपोर्ट",
+    "profilePhone": "फ़ोन",
+    "profileEmail": "ईमेल",
+    "profileCardTitle": "मेरा कार्ड",
+    "profileCardNo": "सदस्य नंबर",
+    "profileCategory": "श्रेणी",
+    "profileNote": "व्यक्तिगत जानकारी बदलने के लिए दुकान में बताएं।",
+    "termsLink": "उपयोग की शर्तें",
+    "termsTitle": "उपयोग के नियम और शर्तें",
+    "termsUpdated": "अंतिम अपडेट: दिसंबर 2026",
+    "termsS1T": "1. सदस्य क्लब कार्ड",
+    "termsS1B": "सदस्यता कार्ड व्यक्तिगत और हस्तांतरणीय नहीं है और Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz) में पहचान व लाभ के लिए उपयोग होता है। इसका उपयोग केवल धारक के लिए है।",
+    "termsS2T": "2. बैलेंस और 1% वापसी",
+    "termsS2B": "हर खरीद पर राशि का 1% आपके बैलेंस में वापस मिलता है, जिसे दुकान में अगली खरीद पर छूट के रूप में उपयोग किया जा सकता है। बैलेंस नकद में नहीं बदला जा सकता; उपयोग और वैधता की शर्तें दुकान में जान सकते हैं।",
+    "termsS3T": "3. पंजीकरण और खाता सुरक्षा",
+    "termsS3B": "कार्ड सक्रिय करने और अपने खाते में प्रवेश करने के लिए सही व अद्यतन जानकारी दें और अपना व्यक्तिगत पासवर्ड बनाएं। पासवर्ड की सुरक्षा आपकी जिम्मेदारी है; अनधिकृत उपयोग दिखे तो तुरंत दुकान को बताएं।",
+    "termsS4T": "4. व्यक्तिगत डेटा की सुरक्षा",
+    "termsS4B": "आपका डेटा (नाम, पहचान पत्र, फ़ोन, ईमेल) केवल सदस्यता, बैलेंस और दुकान से जुड़ी सूचनाओं के प्रबंधन के लिए उपयोग होता है और सुरक्षित रूप से रखा जाता है। आप दुकान में इसकी जानकारी, सुधार या हटाने का अनुरोध कर सकते हैं।",
+    "termsS5T": "5. वेबसाइट का उपयोग और बौद्धिक संपदा",
+    "termsS5B": "इस वेबसाइट और कार्ड की सामग्री, लेख, डिज़ाइन, ब्रांड और लोगो Bazar MercaMontijo की संपत्ति हैं या अनुमति से उपयोग किए गए हैं। बिना अनुमति नकल या उपयोग मना है; रखरखाव के कारण सेवा अस्थायी रूप से रुक सकती है।",
+    "termsS6T": "6. स्वीकृति और बदलाव",
+    "termsS6B": "कार्ड और इस वेबसाइट का उपयोग करने का अर्थ है कि आप इन शर्तों को स्वीकार करते हैं। हम इन्हें अपडेट कर सकते हैं; नवीनतम संस्करण इस पृष्ठ पर प्रकाशित होगा और असहमति होने पर सेवा का उपयोग बंद करें।",
+    "termsAcceptPre": "मैंने पढ़ लिया है और स्वीकार करता/करती हूँ",
+    "termsDocs": "उपयोग की शर्तें और गोपनीयता नीति",
+    "termsErr": "आगे बढ़ने के लिए उपयोग की शर्तों को स्वीकार करने का बॉक्स टिक करें।",
+    "termsOk": "समझ गए",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · सर्वाधिकार सुरक्षित।"
   },
   "ur": {
     "title": "MERCAMONTIJO · ممبرز کلب",
@@ -2041,7 +2322,41 @@ var I18N = {
     "homeClubTitle": "ہر خریداری پر 1% واپس",
     "homeClubText": "دکان سے اپنا ممبر کارڈ مانگیں: ہر خریداری کا 1% فوراً آپ کے بیلنس میں واپس آتا ہے، اور آپ اسے کاؤنٹر پر موبائل سے دکھا سکتے ہیں۔",
     "homeLoginBtn": "میرا کارڈ کھولیں",
-    "homeBackStore": "دکان پر واپس جائیں"
+    "homeBackStore": "دکان پر واپس جائیں",
+    "navMyCard": "میرا کارڈ",
+    "menuHome": "ہوم پر جائیں",
+    "menuProfile": "میری معلومات",
+    "profileTitle": "میری معلومات",
+    "profileSub": "آپ کے اکاؤنٹ کی معلومات",
+    "profilePersonal": "ذاتی معلومات",
+    "profileName": "پورا نام",
+    "profileId": "DNI / NIE / پاسپورٹ",
+    "profilePhone": "فون",
+    "profileEmail": "ای میل",
+    "profileCardTitle": "میرا کارڈ",
+    "profileCardNo": "ممبر نمبر",
+    "profileCategory": "کیٹیگری",
+    "profileNote": "ذاتی معلومات تبدیل کرنے کے لیے دکان پر بتائیں۔",
+    "termsLink": "استعمال کی شرائط",
+    "termsTitle": "استعمال کی شرائط و ضوابط",
+    "termsUpdated": "آخری اپ ڈیٹ: دسمبر 2026",
+    "termsS1T": "1. ممبر کلب کارڈ",
+    "termsS1B": "ممبرشپ کارڈ ذاتی ہے اور منتقل نہیں ہو سکتا؛ یہ Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz) میں شناخت اور فوائد کے لیے استعمال ہوتا ہے۔ اس کا استعمال صرف کارڈ رکھنے والے کے لیے ہے۔",
+    "termsS2T": "2. بیلنس اور 1% واپسی",
+    "termsS2B": "ہر خریداری پر رقم کا 1% آپ کے بیلنس میں واپس آتا ہے، جسے دکان میں اگلی خریداری پر رعایت کے طور پر استعمال کیا جا سکتا ہے۔ بیلنس نقد میں تبدیل نہیں ہوتا؛ استعمال اور مدت کی شرائط دکان سے معلوم کی جا سکتی ہیں۔",
+    "termsS3T": "3. رجسٹریشن اور اکاؤنٹ کی حفاظت",
+    "termsS3B": "کارڈ فعال کرنے اور اپنے اکاؤنٹ تک رسائی کے لیے درست اور تازہ معلومات درج کریں اور ذاتی پاس ورڈ بنائیں۔ پاس ورڈ کی حفاظت آپ کی ذمہ داری ہے؛ غیر مجاز استعمال کی صورت میں فوراً دکان کو بتائیں۔",
+    "termsS4T": "4. ذاتی معلومات کا تحفظ",
+    "termsS4B": "آپ کا ڈیٹا (نام، شناختی دستاویز، فون اور ای میل) صرف ممبرشپ، بیلنس اور دکان سے متعلق اطلاعات کے انتظام کے لیے استعمال ہوتا ہے اور محفوظ طریقے سے رکھا جاتا ہے۔ آپ دکان میں معلومات تک رسائی، درستگی یا حذف کرنے کی درخواست کر سکتے ہیں۔",
+    "termsS5T": "5. ویب سائٹ کا استعمال اور املاکِ دانش",
+    "termsS5B": "اس ویب سائٹ اور کارڈ کا مواد، متن، ڈیزائن، برانڈ اور لوگو Bazar MercaMontijo کی ملکیت ہیں یا اجازت سے استعمال ہوئے ہیں۔ بغیر اجازت نقل یا استعمال ممنوع ہے؛ دیکھ بھال کی وجہ سے سروس عارضی طور پر رک سکتی ہے۔",
+    "termsS6T": "6. قبولیت اور تبدیلیاں",
+    "termsS6B": "کارڈ اور اس ویب سائٹ کا استعمال ان شرائط کی قبولیت ہے۔ ہم انہیں اپ ڈیٹ کر سکتے ہیں؛ تازہ ترین ورژن اس صفحے پر شائع ہوگا اور اختلاف کی صورت میں سروس کا استعمال بند کریں۔",
+    "termsAcceptPre": "میں نے پڑھ لیا ہے اور قبول کرتا/کرتی ہوں",
+    "termsDocs": "استعمال کی شرائط اور پرائیویسی پالیسی",
+    "termsErr": "آگے بڑھنے کے لیے استعمال کی شرائط قبول کرنے کا خانہ منتخب کریں۔",
+    "termsOk": "سمجھ گیا",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · جملہ حقوق محفوظ ہیں۔"
   },
   "ar": {
     "title": "MERCAMONTIJO · نادي العملاء",
@@ -2200,7 +2515,41 @@ var I18N = {
     "homeClubTitle": "استرجع 1% من كل عملية شراء",
     "homeClubText": "اطلب بطاقة العضوية من المتجر: يعود 1% من كل شراء إلى رصيدك فورًا، ويمكنك عرضها من هاتفك عند الصندوق.",
     "homeLoginBtn": "فتح بطاقتي",
-    "homeBackStore": "العودة إلى المتجر"
+    "homeBackStore": "العودة إلى المتجر",
+    "navMyCard": "بطاقتي",
+    "menuHome": "العودة إلى الرئيسية",
+    "menuProfile": "بياناتي",
+    "profileTitle": "بياناتي",
+    "profileSub": "معلومات حسابك",
+    "profilePersonal": "البيانات الشخصية",
+    "profileName": "الاسم الكامل",
+    "profileId": "DNI / NIE / جواز السفر",
+    "profilePhone": "الهاتف",
+    "profileEmail": "البريد الإلكتروني",
+    "profileCardTitle": "بطاقتي",
+    "profileCardNo": "رقم العضوية",
+    "profileCategory": "الفئة",
+    "profileNote": "لتغيير بياناتك الشخصية، يرجى إبلاغ المتجر.",
+    "termsLink": "شروط الاستخدام",
+    "termsTitle": "الشروط والأحكام",
+    "termsUpdated": "آخر تحديث: ديسمبر 2026",
+    "termsS1T": "1. بطاقة نادي العملاء",
+    "termsS1B": "بطاقة العضوية شخصية وغير قابلة للتحويل، وتُستخدم لتحديد هويتك والاستفادة من المزايا في Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). استخدامها محصور بصاحبها.",
+    "termsS2T": "2. الرصيد واسترداد 1%",
+    "termsS2B": "في كل عملية شراء يُعاد 1% من المبلغ إلى رصيدك، ويمكن استخدامه كخصم في المشتريات التالية من المتجر. لا يمكن تحويل الرصيد إلى نقد؛ ويمكن معرفة شروط الاستخدام والصلاحية من المتجر.",
+    "termsS3T": "3. التسجيل وأمان الحساب",
+    "termsS3B": "لتفعيل البطاقة والدخول إلى حسابك يجب التسجيل ببيانات صحيحة ومحدثة وإنشاء كلمة مرور شخصية. أنت مسؤول عن حفظ كلمة المرور؛ وفي حال ملاحظة أي استخدام غير مصرح به أخبر المتجر فورًا.",
+    "termsS4T": "4. حماية البيانات الشخصية",
+    "termsS4B": "تُستخدم بياناتك (الاسم، وثيقة الهوية، الهاتف والبريد الإلكتروني) فقط لإدارة عضويتك ورصيدك والرسائل المتعلقة بالمتجر، وتُحفظ بشكل آمن. يمكنك طلب الاطلاع عليها أو تصحيحها أو حذفها من المتجر.",
+    "termsS5T": "5. استخدام الموقع وحقوق الملكية الفكرية",
+    "termsS5B": "محتوى هذا الموقع والبطاقة ونصوصهما وتصاميمهما وعلاماتهما وشعاراتهما مملوكة لـ Bazar MercaMontijo أو مستخدمة بإذن. يُمنع النسخ أو الاستخدام دون إذن؛ وقد تتوقف الخدمة مؤقتًا لأعمال الصيانة.",
+    "termsS6T": "6. القبول والتعديلات",
+    "termsS6B": "استخدام البطاقة وهذا الموقع يعني الموافقة على هذه الشروط. قد نقوم بتحديثها؛ وسيُنشر الإصدار الساري على هذه الصفحة، وإذا لم توافق فيجب عليك التوقف عن استخدام الخدمة.",
+    "termsAcceptPre": "قرأت وأوافق على",
+    "termsDocs": "شروط الاستخدام وسياسة الخصوصية",
+    "termsErr": "يرجى تحديد المربع للموافقة على شروط الاستخدام والمتابعة.",
+    "termsOk": "حسنًا",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · جميع الحقوق محفوظة."
   },
   "fr": {
     "title": "MERCAMONTIJO · Club de clients",
@@ -2359,7 +2708,41 @@ var I18N = {
     "homeClubTitle": "1 % remboursé sur chaque achat",
     "homeClubText": "Demandez votre carte de membre en magasin : 1 % de chaque achat revient immédiatement sur votre solde, et vous la présentez depuis votre téléphone en caisse.",
     "homeLoginBtn": "Ouvrir ma carte",
-    "homeBackStore": "Retour à la boutique"
+    "homeBackStore": "Retour à la boutique",
+    "navMyCard": "Ma carte",
+    "menuHome": "Retour à l'accueil",
+    "menuProfile": "Mes coordonnées",
+    "profileTitle": "Mes coordonnées",
+    "profileSub": "Informations de votre compte",
+    "profilePersonal": "Données personnelles",
+    "profileName": "Nom et prénom",
+    "profileId": "DNI / NIE / Passeport",
+    "profilePhone": "Téléphone",
+    "profileEmail": "E-mail",
+    "profileCardTitle": "Ma carte",
+    "profileCardNo": "Numéro de membre",
+    "profileCategory": "Catégorie",
+    "profileNote": "Pour modifier vos données personnelles, signalez-le en magasin.",
+    "termsLink": "Conditions d'utilisation",
+    "termsTitle": "Conditions générales d'utilisation",
+    "termsUpdated": "Dernière mise à jour : décembre 2026",
+    "termsS1T": "1. La carte du Club de Clients",
+    "termsS1B": "La carte de membre est personnelle et non transférable ; elle sert à vous identifier et à profiter des avantages chez Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Son utilisation est réservée à son titulaire.",
+    "termsS2T": "2. Solde et remise de 1 %",
+    "termsS2B": "À chaque achat, 1 % du montant est reversé sur votre solde, utilisable en réduction sur vos achats suivants en magasin. Le solde n'est pas échangeable contre de l'argent liquide ; les conditions d'utilisation et de validité peuvent être consultées en magasin.",
+    "termsS3T": "3. Inscription et sécurité du compte",
+    "termsS3B": "Pour activer votre carte et accéder à votre espace, inscrivez-vous avec des données exactes et à jour et créez un mot de passe personnel. Vous êtes responsable de la confidentialité de votre mot de passe ; en cas d'utilisation non autorisée, prévenez immédiatement le magasin.",
+    "termsS4T": "4. Protection des données personnelles",
+    "termsS4B": "Vos données (nom, pièce d'identité, téléphone et e-mail) servent uniquement à gérer votre adhésion, votre solde et les communications liées au magasin. Elles sont conservées de manière sécurisée et vous pouvez demander leur accès, leur rectification ou leur suppression en magasin.",
+    "termsS5T": "5. Utilisation du site et propriété intellectuelle",
+    "termsS5B": "Les contenus, textes, designs, marques et logos de ce site et de la carte appartiennent à Bazar MercaMontijo ou sont utilisés avec autorisation. Toute reproduction ou utilisation sans autorisation est interdite ; le service peut être interrompu temporairement pour maintenance.",
+    "termsS6T": "6. Acceptation et modifications",
+    "termsS6B": "L'utilisation de la carte et de ce site implique l'acceptation des présentes conditions. Nous pouvons les mettre à jour ; la version en vigueur sera publiée sur cette page et, en cas de désaccord, vous devrez cesser d'utiliser le service.",
+    "termsAcceptPre": "J'ai lu et j'accepte les",
+    "termsDocs": "Conditions d'utilisation et la Politique de confidentialité",
+    "termsErr": "Veuillez cocher la case pour accepter les Conditions d'utilisation et continuer.",
+    "termsOk": "D'accord",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · Tous droits réservés."
   },
   "pt": {
     "title": "MERCAMONTIJO · Clube de Clientes",
@@ -2518,7 +2901,41 @@ var I18N = {
     "homeClubTitle": "Receba 1% em cada compra",
     "homeClubText": "Peça o seu cartão de sócio na loja: 1% de cada compra volta para o seu saldo na hora, e pode mostrá-lo do telemóvel no caixa.",
     "homeLoginBtn": "Abrir o meu cartão",
-    "homeBackStore": "Voltar à loja"
+    "homeBackStore": "Voltar à loja",
+    "navMyCard": "O meu cartão",
+    "menuHome": "Ir para o início",
+    "menuProfile": "Os meus dados",
+    "profileTitle": "Os meus dados",
+    "profileSub": "Informações da sua conta",
+    "profilePersonal": "Dados pessoais",
+    "profileName": "Nome completo",
+    "profileId": "DNI / NIE / Passaporte",
+    "profilePhone": "Telefone",
+    "profileEmail": "E-mail",
+    "profileCardTitle": "O meu cartão",
+    "profileCardNo": "Número de sócio",
+    "profileCategory": "Categoria",
+    "profileNote": "Para alterar os seus dados pessoais, indique-o na loja.",
+    "termsLink": "Termos de utilização",
+    "termsTitle": "Termos e condições de utilização",
+    "termsUpdated": "Última atualização: dezembro de 2026",
+    "termsS1T": "1. O cartão do Clube de Clientes",
+    "termsS1B": "O cartão de sócio é pessoal e intransmissível e serve para o identificar e acumular vantagens no Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). A sua utilização está reservada ao titular.",
+    "termsS2T": "2. Saldo e devolução de 1%",
+    "termsS2B": "Em cada compra, 1% do valor é devolvido ao seu saldo, que pode usar como desconto em compras futuras na loja. O saldo não é trocável por dinheiro em espécie; as condições de utilização e validade podem ser consultadas na loja.",
+    "termsS3T": "3. Registo e segurança da conta",
+    "termsS3B": "Para ativar o cartão e aceder à sua área pessoal deve registar-se com dados verdadeiros e atualizados e criar uma palavra-passe pessoal. É responsável por guardar a palavra-passe; se detetar uso não autorizado, informe de imediato a loja.",
+    "termsS4T": "4. Proteção de dados pessoais",
+    "termsS4B": "Os seus dados (nome, documento de identificação, telefone e e-mail) são utilizados apenas para gerir a sua adesão, o saldo e comunicações relacionadas com a loja, e são guardados de forma segura. Pode pedir o acesso, a retificação ou a eliminação na loja.",
+    "termsS5T": "5. Utilização do site e propriedade intelectual",
+    "termsS5B": "Os conteúdos, textos, designs, marcas e logótipos deste site e do cartão pertencem ao Bazar MercaMontijo ou são usados com autorização. É proibida a reprodução ou utilização sem autorização; o serviço pode ser interrompido temporariamente para manutenção.",
+    "termsS6T": "6. Aceitação e alterações",
+    "termsS6B": "A utilização do cartão e deste site implica a aceitação destes termos. Podemos atualizá-los; a versão em vigor será publicada nesta página e, se não concordar, deverá deixar de utilizar o serviço.",
+    "termsAcceptPre": "Li e aceito os",
+    "termsDocs": "Termos de Utilização e a Política de Privacidade",
+    "termsErr": "Assinale a caixa para aceitar os Termos de Utilização e continuar.",
+    "termsOk": "Entendido",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · Todos os direitos reservados."
   },
   "ro": {
     "title": "MERCAMONTIJO · Clubul clienților",
@@ -2677,7 +3094,41 @@ var I18N = {
     "homeClubTitle": "Primești 1% înapoi la fiecare cumpărătură",
     "homeClubText": "Cere cardul de membru în magazin: 1% din fiecare cumpărătură se întoarce imediat în soldul tău și îl poți arăta de pe telefon la casă.",
     "homeLoginBtn": "Deschide cardul meu",
-    "homeBackStore": "Înapoi la magazin"
+    "homeBackStore": "Înapoi la magazin",
+    "navMyCard": "Cardul meu",
+    "menuHome": "Înapoi la pagina principală",
+    "menuProfile": "Datele mele",
+    "profileTitle": "Datele mele",
+    "profileSub": "Informațiile contului dvs.",
+    "profilePersonal": "Date personale",
+    "profileName": "Nume și prenume",
+    "profileId": "DNI / NIE / Pașaport",
+    "profilePhone": "Telefon",
+    "profileEmail": "E-mail",
+    "profileCardTitle": "Cardul meu",
+    "profileCardNo": "Număr de membru",
+    "profileCategory": "Categorie",
+    "profileNote": "Pentru a modifica datele personale, anunțați în magazin.",
+    "termsLink": "Termeni de utilizare",
+    "termsTitle": "Termeni și condiții de utilizare",
+    "termsUpdated": "Ultima actualizare: decembrie 2026",
+    "termsS1T": "1. Cardul Clubului de Clienți",
+    "termsS1B": "Cardul de membru este personal și netransmisibil și servește la identificare și la acumularea avantajelor la Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Utilizarea lui este rezervată titularului.",
+    "termsS2T": "2. Soldul și returnarea a 1%",
+    "termsS2B": "La fiecare cumpărare, 1% din sumă se întoarce în soldul dvs., care poate fi folosit ca reducere la achizițiile ulterioare din magazin. Soldul nu poate fi schimbat în numerar; condițiile de utilizare și valabilitate pot fi consultate în magazin.",
+    "termsS3T": "3. Înregistrarea și securitatea contului",
+    "termsS3B": "Pentru a activa cardul și a accesa contul trebuie să vă înregistrați cu date reale și actualizate și să creați o parolă personală. Sunteți responsabil pentru păstrarea parolei; dacă observați o utilizare neautorizată, spuneți imediat în magazin.",
+    "termsS4T": "4. Protecția datelor personale",
+    "termsS4B": "Datele dvs. (nume, document de identitate, telefon și e-mail) sunt folosite doar pentru gestionarea calității de membru, a soldului și a comunicărilor legate de magazin și sunt păstrate în siguranță. Puteți solicita accesul, rectificarea sau ștergerea lor în magazin.",
+    "termsS5T": "5. Utilizarea site-ului și proprietatea intelectuală",
+    "termsS5B": "Conținutul, textele, designul, mărcile și logo-urile acestui site și ale cardului aparțin Bazar MercaMontijo sau sunt folosite cu autorizare. Reproducerea sau utilizarea fără permisiune este interzisă; serviciul poate fi întrerupt temporar pentru mentenanță.",
+    "termsS6T": "6. Acceptare și modificări",
+    "termsS6B": "Utilizarea cardului și a acestui site implică acceptarea acestor termeni. Îi putem actualiza; versiunea în vigoare va fi publicată pe această pagină, iar dacă nu sunteți de acord trebuie să opriți utilizarea serviciului.",
+    "termsAcceptPre": "Am citit și accept",
+    "termsDocs": "Termenii de utilizare și Politica de confidențialitate",
+    "termsErr": "Bifați căsuța pentru a accepta Termenii de utilizare și a continua.",
+    "termsOk": "Am înțeles",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · Toate drepturile rezervate."
   },
   "ru": {
     "title": "MERCAMONTIJO · Клуб клиентов",
@@ -2836,11 +3287,45 @@ var I18N = {
     "homeClubTitle": "Возвращаем 1% с каждой покупки",
     "homeClubText": "Попросите карту участника в магазине: 1% с каждой покупки сразу возвращается на ваш баланс, а показать её можно с телефона на кассе.",
     "homeLoginBtn": "Открыть мою карту",
-    "homeBackStore": "Назад в магазин"
+    "homeBackStore": "Назад в магазин",
+    "navMyCard": "Моя карта",
+    "menuHome": "На главную",
+    "menuProfile": "Мои данные",
+    "profileTitle": "Мои данные",
+    "profileSub": "Информация о вашем аккаунте",
+    "profilePersonal": "Личные данные",
+    "profileName": "Имя и фамилия",
+    "profileId": "DNI / NIE / Паспорт",
+    "profilePhone": "Телефон",
+    "profileEmail": "Эл. почта",
+    "profileCardTitle": "Моя карта",
+    "profileCardNo": "Номер участника",
+    "profileCategory": "Категория",
+    "profileNote": "Чтобы изменить личные данные, обратитесь в магазин.",
+    "termsLink": "Условия использования",
+    "termsTitle": "Условия и положения использования",
+    "termsUpdated": "Последнее обновление: декабрь 2026 г.",
+    "termsS1T": "1. Карта Клуба клиентов",
+    "termsS1B": "Карта участника является личной и не подлежит передаче; она используется для подтверждения личности и получения преимуществ в Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Её использование предназначено только для владельца.",
+    "termsS2T": "2. Баланс и возврат 1%",
+    "termsS2B": "С каждой покупки 1% суммы возвращается на ваш баланс, который можно использовать как скидку при последующих покупках в магазине. Баланс не обменивается на наличные; условия использования и срок действия можно уточнить в магазине.",
+    "termsS3T": "3. Регистрация и безопасность аккаунта",
+    "termsS3B": "Для активации карты и доступа в личный кабинет укажите достоверные и актуальные данные и создайте личный пароль. Вы отвечаете за сохранность пароля; при обнаружении несанкционированного доступа сразу сообщите в магазин.",
+    "termsS4T": "4. Защита персональных данных",
+    "termsS4B": "Ваши данные (имя, документ, удостоверяющий личность, телефон и электронная почта) используются только для управления членством, балансом и сообщениями магазина и хранятся в безопасности. Вы можете запросить доступ, исправление или удаление данных в магазине.",
+    "termsS5T": "5. Использование сайта и интеллектуальная собственность",
+    "termsS5B": "Содержимое, тексты, дизайн, бренды и логотипы этого сайта и карты принадлежат Bazar MercaMontijo или используются с разрешения. Копирование и использование без разрешения запрещены; работа сервиса может временно приостанавливаться для обслуживания.",
+    "termsS6T": "6. Принятие и изменения",
+    "termsS6B": "Использование карты и этого сайта означает принятие настоящих условий. Мы можем их обновлять; действующая версия публикуется на этой странице, и при несогласии вы должны прекратить использование сервиса.",
+    "termsAcceptPre": "Я прочитал(а) и принимаю",
+    "termsDocs": "Условия использования и Политику конфиденциальности",
+    "termsErr": "Отметьте флажок, чтобы принять Условия использования и продолжить.",
+    "termsOk": "Понятно",
+    "termsCopyright": "© 2026 Bazar MercaMontijo · Все права защищены."
   }
 };
 
-var state = {lang:'es', token:'', me:null, busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false, cpMode:'change', inviteToken:''};
+var state = {lang:'es', token:'', me:null, busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false, cpMode:'change', inviteToken:'', profileExtra:null};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
 
@@ -2892,6 +3377,7 @@ function applyI18n(){
   $('langCodeCp').textContent = state.lang.toUpperCase();
   $('langCode').textContent = state.lang.toUpperCase();
   $('langCodeHist').textContent = state.lang.toUpperCase();
+  var lcp = $('langCodeProfile'); if(lcp) lcp.textContent = state.lang.toUpperCase();
   var lch = $('langCodeHome'); if(lch) lch.textContent = state.lang.toUpperCase();
   var lbh = $('loginBackHome'); if(lbh) lbh.setAttribute('aria-label', T('homeBackStore'));
   var phs = document.querySelectorAll('[data-i18n-ph]');
@@ -2899,9 +3385,12 @@ function applyI18n(){
   var mb = $('menuBtn'); if(mb) mb.setAttribute('aria-label', T('menuOpen'));
   var hbk = $('histBack'); if(hbk) hbk.setAttribute('aria-label', T('back'));
   var dx = $('drawerClose'); if(dx) dx.setAttribute('aria-label', T('menuClose'));
+  var tcx = $('termsClose'); if(tcx) tcx.setAttribute('aria-label', T('close'));
   if(!state.loginBusy) $('loginBtn').textContent = T('loginBtn');
   applyCpTexts();
+  syncHomeAuth();
   renderHome();
+  renderProfile();
   if(state.me) renderAll();
 }
 // v1.51: 门店前台动态内容（评分/评价数/链接/营业状态/今天行高亮）
@@ -3007,16 +3496,94 @@ function api(path, opts){
 function setLoginMsg(t, ok){
   var el = $('loginMsg'); el.textContent = t || ''; el.className = 'msg' + (ok ? ' ok' : '');
 }
+// v1.52: 首页入口按登录态切换「会员入口 / 我的会员卡」
+function syncHomeAuth(){
+  var on = !!(state.token && state.me);
+  var btns = document.querySelectorAll('[data-home-login]');
+  for(var i=0;i<btns.length;i++){
+    var b = btns[i]; if(!b) continue;
+    var sp = b.querySelector('span'); if(!sp) continue;
+    if(on) sp.textContent = T('navMyCard');
+    else sp.textContent = (b.id === 'homeLoginHero' || b.id === 'homeLoginClub') ? T('homeLoginBtn') : T('navLogin');
+  }
+  var hv = $('homeView'); if(hv) hv.classList.toggle('logged', on);
+}
+function goHomeLogin(){
+  if(state.token && state.me){ closeMenu(); showDash(); return; }
+  if(state.token){
+    api('/api/me').then(function(j){
+      state.me = j; state.lastSync = Date.now();
+      showDash(); renderAll(); schedule(8000);
+    }).catch(function(){ showLogin(); });
+    return;
+  }
+  showLogin();
+}
+// v1.52: 个人信息
+function renderProfile(){
+  var pv = $('profileView'); if(!pv || !state.me) return;
+  var m = state.me.member || {};
+  var ex = state.profileExtra || {};
+  var has = !!state.profileExtra;
+  var name = m.name || '';
+  var card = String(m.card || '');
+  function set(id, v){ var el = $(id); if(el) el.textContent = v; }
+  set('pfNameTop', name || '—');
+  set('pfCardTop', card.replace(/(\d{4})(?=\d)/g, '$1 ') || '—');
+  set('pfName', name || '—');
+  set('pfId', has ? (ex.idcard || '—') : '…');
+  set('pfPhone', has ? (ex.phone || '—') : '…');
+  set('pfEmail', has ? (ex.email || '—') : '…');
+  set('pfCard', card || '—');
+  set('pfKl', m.kl_name || '—');
+  set('pfSince', String(m.created || '').slice(0,10) || '—');
+  set('pfBalance', money(m.balance) + ' €');
+  set('pfPoints', fmt(m.points));
+  set('pfSpent', money(m.spent) + ' €');
+  var av = $('pfAvatar'); if(av) av.textContent = String(name.trim().charAt(0) || 'M').toUpperCase();
+}
+function loadProfileExtra(){
+  state.profileExtra = null;
+  renderProfile();
+  api('/api/register_info').then(function(j){
+    if(!state.me) return;
+    state.profileExtra = j.profile || {};
+    renderProfile();
+  }).catch(function(){});
+}
+function showProfile(){
+  if(!state.me){ goHomeLogin(); return; }
+  closeMenu(); stopTimer();
+  $('homeView').classList.add('hidden');
+  $('loginView').classList.add('hidden');
+  $('cpView').classList.add('hidden');
+  $('dashView').classList.add('hidden');
+  $('histView').classList.add('hidden');
+  $('profileView').classList.remove('hidden');
+  renderProfile();
+  loadProfileExtra();
+  window.scrollTo(0,0);
+}
+// v1.52: 使用条款弹窗
+function openTerms(){
+  closeMenu();
+  var m = $('termsModal'); if(!m) return;
+  m.classList.remove('hidden');
+  var sc = $('termsScroll'); if(sc) sc.scrollTop = 0;
+}
+function closeTerms(){ var m = $('termsModal'); if(m) m.classList.add('hidden'); }
 function showHome(){
   stopTimer(); closeMenu();
   $('loginView').classList.add('hidden');
   $('cpView').classList.add('hidden');
   $('dashView').classList.add('hidden');
   $('histView').classList.add('hidden');
+  $('profileView').classList.add('hidden');
   $('homeView').classList.remove('hidden');
   setLoginMsg('');
   window.scrollTo(0,0);
   renderHome();
+  syncHomeAuth();
 }
 function showLogin(){
   state.token = ''; state.me = null; state.mustChange = false; state.inviteToken = '';
@@ -3025,6 +3592,7 @@ function showLogin(){
   $('dashView').classList.add('hidden');
   $('cpView').classList.add('hidden');
   $('histView').classList.add('hidden');
+  $('profileView').classList.add('hidden');
   $('loginView').classList.remove('hidden');
   closeMenu();
   stopTimer();
@@ -3037,6 +3605,7 @@ function showDash(){
   $('loginView').classList.add('hidden');
   $('cpView').classList.add('hidden');
   $('histView').classList.add('hidden');
+  $('profileView').classList.add('hidden');
   $('dashView').classList.remove('hidden');
   closeMenu();
   window.scrollTo(0,0);
@@ -3065,6 +3634,7 @@ function showChangePwd(must){
   $('loginView').classList.add('hidden');
   $('dashView').classList.add('hidden');
   $('histView').classList.add('hidden');
+  $('profileView').classList.add('hidden');
   $('cpView').classList.remove('hidden');
   closeMenu(); stopTimer();
   try{ $('cpNew').value=''; $('cpConfirm').value=''; }catch(e){}
@@ -3080,12 +3650,15 @@ function showRegister(profile){
   $('loginView').classList.add('hidden');
   $('dashView').classList.add('hidden');
   $('histView').classList.add('hidden');
+  $('profileView').classList.add('hidden');
   $('cpView').classList.remove('hidden');
   closeMenu(); stopTimer();
   function setv(id, v){ var el = $(id); if(el) el.value = v || ''; }
   setv('cpName', profile.name); setv('cpIdcard', profile.idcard);
   setv('cpPhone', profile.phone); setv('cpEmail', profile.email);
   try{ $('cpNew').value=''; $('cpConfirm').value=''; }catch(e){}
+  var tcb = $('cpTerms'); if(tcb) tcb.checked = false;
+  var trw = $('cpTermsRow'); if(trw) trw.classList.remove('err');
   var msg = $('cpMsg'); if(msg){ msg.textContent=''; msg.className='msg'; }
   applyCpTexts();
   window.scrollTo(0,0);
@@ -3164,7 +3737,14 @@ function changePwd(e){
     var digits = phone.replace(/\D/g, '');
     if(digits.length < 6 || digits.length > 15){ msg.className = 'msg'; msg.textContent = T('regErrPhone'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className = 'msg'; msg.textContent = T('regErrEmail'); return; }
-    body = {name:name, idcard:idcard, phone:phone, email:email};
+    var tcb = $('cpTerms');
+    if(!tcb || !tcb.checked){
+      var trw = $('cpTermsRow'); if(trw) trw.classList.add('err');
+      msg.className = 'msg'; msg.textContent = T('termsErr');
+      try{ if(tcb) tcb.focus(); }catch(e){}
+      return;
+    }
+    body = {name:name, idcard:idcard, phone:phone, email:email, terms:true, terms_version:'2026-12-22'};
     if(state.inviteToken) body.invite = state.inviteToken;
   }
   if(np.length < 6 || np.length > 20){ msg.className = 'msg'; msg.textContent = T('cpWeak'); return; }
@@ -3251,7 +3831,12 @@ function refreshMe(silent){
     schedule(8000);
   }).catch(function(err){
     if(err.code === 'banned'){ showLogin(); setLoginMsg(T('errBanned')); }
-    else if(err.status === 401){ showLogin(); setLoginMsg(T('errBad')); }
+    else if(err.status === 401){
+      state.token = ''; state.me = null; state.profileExtra = null;
+      try{ localStorage.removeItem('mm_vip_token'); localStorage.removeItem('cj_vip_token'); }catch(e){}
+      if($('homeView') && !$('homeView').classList.contains('hidden')){ syncHomeAuth(); stopTimer(); }
+      else { showLogin(); setLoginMsg(T('errBad')); }
+    }
     else if(err.code === 'must_change_password'){ loadRegisterInfo(); }
     else { $('syncPillTxt').textContent = T('errNet'); schedule(8000); }
   }).then(function(){ state.busy = false; });
@@ -3291,6 +3876,8 @@ function renderAll(){
   $('syncTxt').textContent = T('sync') + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   $('syncPillTxt').textContent = '';
   $('syncPill').classList.remove('off');
+  renderProfile();
+  syncHomeAuth();
 }
 function pad(n){ return (n<10?'0':'') + n; }
 function drawBarcode(card){
@@ -3361,6 +3948,7 @@ function renderFlows(){
 function showHist(){
   if(!state.me) return;
   closeMenu();
+  $('profileView').classList.add('hidden');
   $('dashView').classList.add('hidden');
   $('histView').classList.remove('hidden');
   renderHist();
@@ -3405,8 +3993,23 @@ $('langBtnHome').addEventListener('click', openLang);
 $('loginBackHome').addEventListener('click', showHome);
 var homeLoginBtns = document.querySelectorAll('[data-home-login]');
 for(var hli=0; hli<homeLoginBtns.length; hli++){
-  homeLoginBtns[hli].addEventListener('click', function(){ showLogin(); });
+  homeLoginBtns[hli].addEventListener('click', goHomeLogin);
 }
+$('menuHomeBtn').addEventListener('click', function(){ closeMenu(); showHome(); });
+$('menuProfileBtn').addEventListener('click', function(){ closeMenu(); showProfile(); });
+$('profileBack').addEventListener('click', function(){ showDash(); });
+$('langBtnProfile').addEventListener('click', openLang);
+$('profileTermsBtn').addEventListener('click', openTerms);
+$('drawerTermsBtn').addEventListener('click', openTerms);
+$('dashTermsBtn').addEventListener('click', openTerms);
+$('homeTermsBtn').addEventListener('click', openTerms);
+$('loginTermsBtn').addEventListener('click', openTerms);
+$('cpLegalTermsBtn').addEventListener('click', openTerms);
+$('cpTermsLink').addEventListener('click', function(e){ if(e) e.preventDefault(); openTerms(); });
+$('cpTerms').addEventListener('change', function(){ if(this.checked){ var trw = $('cpTermsRow'); if(trw) trw.classList.remove('err'); } });
+$('termsClose').addEventListener('click', closeTerms);
+$('termsOk').addEventListener('click', closeTerms);
+$('termsModal').addEventListener('click', function(e){ if(e.target === $('termsModal')) closeTerms(); });
 $('langBtnCp').addEventListener('click', openLang);
 $('langBtn').addEventListener('click', openLang);
 $('langClose').addEventListener('click', closeLang);
@@ -3427,7 +4030,7 @@ $('expandBtn').addEventListener('click', openModal);
 $('modalClose').addEventListener('click', closeModal);
 $('codeModal').addEventListener('click', function(e){ if(e.target === $('codeModal')) closeModal(); });
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ closeModal(); closeLang(); closeMenu(); }
+  if(e.key === 'Escape'){ closeModal(); closeLang(); closeTerms(); closeMenu(); }
 });
 // 锁定页面缩放（双指 / 双击 / Ctrl+滚轮 / 快捷键）
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
@@ -3515,11 +4118,16 @@ if(inviteTok){
   loadInvite(inviteTok);
 } else if(state.token){
   api('/api/me').then(function(j){
-    state.me = j; state.lastSync = Date.now(); showDash(); renderAll(); schedule(8000);
+    state.me = j; state.lastSync = Date.now();
+    showHome(); renderAll(); syncHomeAuth(); schedule(8000);
   }).catch(function(err){
     if(err && err.code === 'banned'){ showLogin(); setLoginMsg(T('errBanned')); }
     else if(err && err.code === 'must_change_password'){ loadRegisterInfo(); }
-    else { showLogin(); }
+    else {
+      state.token = ''; state.me = null;
+      try{ localStorage.removeItem('mm_vip_token'); localStorage.removeItem('cj_vip_token'); }catch(e){}
+      showHome();
+    }
   });
 } else {
   showHome();
