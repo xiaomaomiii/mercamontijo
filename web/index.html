@@ -511,6 +511,9 @@ body.menu-open{overflow:hidden}
   .hist-title b{font-size:16.5px}
   .hist-panel{padding:15px 13px 10px;border-radius:21px}
 }
+/* v1.45: registration fields */
+#cpProfileFields .field{margin-bottom:10px}
+#cpProfileFields.hidden{display:none}
 </style>
 </head>
 <body>
@@ -544,7 +547,7 @@ body.menu-open{overflow:hidden}
         <div class="rule"><i></i><span data-i18n="club">Club de Clientes</span><i></i></div>
       </div>
       <h1 data-i18n="loginTitle">Tu tarjeta de cliente</h1>
-      <p class="lead" data-i18n="loginLead">Consulta tus puntos y tu saldo, y canjéalos al instante.</p>
+      <p class="lead" data-i18n="loginLead">Consulta tu saldo y tu historial de compras.</p>
       <form id="loginForm" autocomplete="on" novalidate>
         <div class="field">
           <label for="cardInput" data-i18n="cardLabel">Tarjeta, teléfono o correo</label>
@@ -570,11 +573,11 @@ body.menu-open{overflow:hidden}
         <p id="loginMsg" class="msg" role="alert" aria-live="polite"></p>
       </form>
       <div class="perks">
-        <div class="perk"><i>1</i><span data-i18n="perk1">1 € de compra = 1 punto</span></div>
-        <div class="perk"><i>2</i><span data-i18n="perk2">100 puntos = 1 € de saldo</span></div>
-        <div class="perk"><i>3</i><span data-i18n="perk3">Canjea tus puntos tú mismo, al instante</span></div>
+        <div class="perk"><i>1</i><span data-i18n="perk1">1% de cada compra vuelve a tu saldo</span></div>
+        <div class="perk"><i>2</i><span data-i18n="perk2">Sin puntos: el saldo se suma al instante</span></div>
+        <div class="perk"><i>3</i><span data-i18n="perk3">Muestra tu tarjeta digital en caja</span></div>
       </div>
-      <div class="login-foot" data-i18n="loginFoot">Usa tu tarjeta, teléfono o correo y la contraseña que te dieron en tienda. La primera vez te pedirá crear una contraseña nueva.</div>
+      <div class="login-foot" data-i18n="loginFoot">Usa tu teléfono, tarjeta o correo y la contraseña que te dieron en tienda. La primera vez completarás tu registro y crearás tu contraseña.</div>
     </div>
   </div>
 
@@ -610,9 +613,39 @@ body.menu-open{overflow:hidden}
       <div class="cp-lock" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>
       </div>
-      <h1 id="cpTitleEl">Crea tu contraseña nueva</h1>
-      <p id="cpLeadEl" class="lead">Es tu primer acceso con la contraseña inicial. Crea una contraseña nueva que solo tú conozcas.</p>
+      <h1 id="cpTitleEl">Completa tu registro</h1>
+      <p id="cpLeadEl" class="lead">Es tu primer acceso. Rellena tus datos y crea una contraseña nueva.</p>
       <form id="cpForm" autocomplete="off" novalidate>
+        <div id="cpProfileFields">
+          <div class="field">
+            <label for="cpName" data-i18n="regName">Nombre y apellidos</label>
+            <div class="ctl">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg>
+              <input id="cpName" class="input has-ic" type="text" autocomplete="name" maxlength="40" placeholder="Nombre y apellidos" data-i18n-ph="regName" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cpIdcard" data-i18n="regIdcard">DNI / NIE / Pasaporte</label>
+            <div class="ctl">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.7-1.4 1.8-2 3-2s2.3.6 3 2M14 10h4M14 14h3"/></svg>
+              <input id="cpIdcard" class="input has-ic" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="DNI / NIE" data-i18n-ph="regIdcard" dir="ltr" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cpPhone" data-i18n="regPhone">Teléfono</label>
+            <div class="ctl">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>
+              <input id="cpPhone" class="input has-ic" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+34 600 000 000" dir="ltr" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cpEmail" data-i18n="regEmail">Correo electrónico</label>
+            <div class="ctl">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+              <input id="cpEmail" class="input has-ic" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="nombre@correo.com" dir="ltr" required>
+            </div>
+          </div>
+        </div>
         <div class="field">
           <label for="cpNew" data-i18n="cpNewLabel">Contraseña nueva</label>
           <div class="ctl">
@@ -629,7 +662,7 @@ body.menu-open{overflow:hidden}
                    maxlength="20" placeholder="••••••" dir="ltr" required>
           </div>
         </div>
-        <p class="cp-hint" data-i18n="cpHint">Entre 6 y 20 caracteres. No uses la contraseña inicial.</p>
+        <p id="cpHint" class="cp-hint" data-i18n="regHint">Completa tus datos y crea una contraseña de 6 a 20 caracteres.</p>
         <button id="cpBtn" class="btn" type="submit" data-i18n="cpBtn">Guardar y entrar</button>
         <p id="cpMsg" class="msg" role="alert" aria-live="polite"></p>
       </form>
@@ -677,39 +710,14 @@ body.menu-open{overflow:hidden}
       <div id="mcName" class="mc-name">—</div>
       <div id="mcCard" class="mc-cardno" dir="ltr">—</div>
       <div class="mc-bottom">
-        <div class="mc-stat"><span data-i18n="points">Puntos</span><b id="mcPoints">0</b></div>
         <div class="mc-stat"><span data-i18n="balance">Saldo</span><b><span id="mcBalance">0.00</span><small>€</small></b></div>
       </div>
     </div>
 
     <div class="grid3">
-      <div class="stat accent"><span data-i18n="availPoints">Puntos canjeables</span><b id="stAvail">0</b></div>
+      <div class="stat accent"><span data-i18n="balance">Saldo</span><b><span id="stBalance">0.00</span><small>€</small></b></div>
       <div class="stat"><span data-i18n="totalSpent">Total de Compras</span><b><span id="stSpent">0.00</span><small>€</small></b></div>
       <div class="stat"><span data-i18n="memberSince">Cliente desde</span><b id="stSince">—</b></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M8 7h6.5a2.5 2.5 0 010 5H9a2.5 2.5 0 000 5h7"/></svg></div>
-        <div>
-          <h2 data-i18n="redeemTitle">Canjear puntos</h2>
-          <p class="panel-sub" id="redeemSub">100 puntos = 1 € de saldo</p>
-        </div>
-      </div>
-      <div class="redeem-row">
-        <button id="minusBtn" class="step" type="button" aria-label="minus">−</button>
-        <div class="redeem-info">
-          <b id="redeemPts">100 pts → 1.00 €</b>
-          <span id="redeemAvail">—</span>
-        </div>
-        <button id="plusBtn" class="step" type="button" aria-label="plus">+</button>
-      </div>
-      <button id="redeemBtn" class="btn gold btn-redeem" type="button" data-i18n="redeemBtn">Canjear ahora</button>
-      <p id="redeemNote" class="redeem-note"></p>
-      <div id="reqList" class="req-list hidden"></div>
-      <button id="reqMoreBtn" class="more-btn hidden" type="button">
-        <span data-i18n="seeAll">Ver todos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </div>
 
     <div class="panel">
@@ -717,7 +725,7 @@ body.menu-open{overflow:hidden}
         <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/><path d="M2 9h20M2 15h20" opacity=".35"/></svg></div>
         <h2 data-i18n="codeTitle">Mi código de socio</h2>
       </div>
-      <p class="panel-sub" data-i18n="codeSub">Muéstralo en caja para sumar puntos.</p>
+      <p class="panel-sub" data-i18n="codeSub">Muéstralo en caja para identificarte.</p>
       <div class="code-box">
         <div class="barcode-wrap">
           <svg id="barcode"></svg>
@@ -731,10 +739,6 @@ body.menu-open{overflow:hidden}
       <div class="panel-head">
         <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
         <h2 data-i18n="histTitle">Movimientos</h2>
-      </div>
-      <div class="tabs">
-        <button id="tabPoints" class="tab on" type="button" data-i18n="tabPoints">Puntos</button>
-        <button id="tabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
       </div>
       <div id="flowList"></div>
       <button id="flowMoreBtn" class="more-btn hidden" type="button">
@@ -770,11 +774,6 @@ body.menu-open{overflow:hidden}
       </button>
     </div>
     <div class="hist-panel">
-      <div class="tabs tabs3">
-        <button id="htabPoints" class="tab on" type="button" data-i18n="tabPoints">Puntos</button>
-        <button id="htabCzk" class="tab" type="button" data-i18n="tabCzk">Saldo</button>
-        <button id="htabRedeem" class="tab" type="button" data-i18n="tabRedeem">Canjes</button>
-      </div>
       <div id="histList" class="hist-list"></div>
     </div>
   </div>
@@ -802,8 +801,8 @@ body.menu-open{overflow:hidden}
     </div>
   </div>
   <div class="drawer-stats">
-    <div><small data-i18n="points">Puntos</small><b id="daPoints">0</b></div>
     <div><small data-i18n="balance">Saldo</small><b><span id="daBalance">0.00</span> €</b></div>
+    <div><small data-i18n="totalSpent">Total de Compras</small><b><span id="daSpent">0.00</span> €</b></div>
   </div>
   <nav class="drawer-nav" aria-label="Menu">
     <button class="ditem" type="button" data-nav="top">
@@ -811,14 +810,10 @@ body.menu-open{overflow:hidden}
       <span class="dlabel" data-i18n="menuOverview">Resumen</span>
     </button>
     <button class="ditem" type="button" data-nav="0">
-      <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.2 5.2L20 9l-4 3.8L17 19l-5-2.9L7 19l1-6.2L4 9l5.8-.8z"/></svg></span>
-      <span class="dlabel" data-i18n="menuRedeem">Canjear puntos</span>
-    </button>
-    <button class="ditem" type="button" data-nav="1">
       <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/></svg></span>
       <span class="dlabel" data-i18n="menuCode">Mi código de socio</span>
     </button>
-    <button class="ditem" type="button" data-nav="2">
+    <button class="ditem" type="button" data-nav="hist">
       <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
       <span class="dlabel" data-i18n="menuHistory">Movimientos</span>
     </button>
@@ -888,518 +883,1069 @@ var LANGS = [
 ];
 
 var I18N = {
-  es: {
-    title:'MERCAMONTIJO · Club de Clientes', shareDesc:'Consulta tus puntos y saldo, muestra tu tarjeta digital y canjea tus puntos al instante.', club:'Club de Clientes', tagline:'Bazar Center · Venta Directa',
-    loginTitle:'Tu tarjeta de cliente', loginLead:'Consulta tus puntos y tu saldo, y canjéalos al instante.',
-    cardLabel:"Tarjeta, teléfono o correo", pwdLabel:'Contraseña', loginBtn:'Entrar',
-    perk1:'1 € de compra = 1 punto', perk2:'100 puntos = 1 € de saldo', perk3:'Canjea tus puntos tú mismo, al instante',
-    loginFoot:"Usa tu tarjeta, teléfono o correo y la contraseña que te dieron en tienda. La primera vez te pedirá crear una contraseña nueva.",
-    security:'Conexión segura · Tus datos están protegidos', langTitle:'Idioma', logout:'Salir', hideInfo:'Ocultar', showInfo:'Mostrar',
-    points:'Puntos', balance:'Saldo', availPoints:'Puntos canjeables', totalSpent:"Total de Compras", memberSince:'Cliente desde',
-    redeemTitle:'Canjear puntos', redeemBtn:'Canjear ahora',
-    redeemSub:function(r,e){return fmt(r)+' puntos = '+fmt(e)+' € de saldo';},
-    redeemAvail:function(a){return 'Disponibles: '+fmt(a)+' pts';},
-    redeemNone:function(){return 'Te faltan puntos para canjear (mínimo '+fmt(REDEEM.rate)+' pts).';},
-    redeemNote:'El saldo se añade a tu tarjeta en unos segundos. Esta página se actualiza sola.',
-    codeTitle:'Mi código de socio', codeSub:'Muéstralo en caja para sumar puntos.',
-    expand:'Ampliar', histTitle:'Movimientos', tabPoints:'Puntos', tabCzk:'Saldo',
-    empty:'Todavía no hay movimientos.',
-    seeAll:"Ver todos", allRecords:"Todos los registros", allRecordsSub:"Historial completo de tu tarjeta", tabRedeem:"Canjes", back:"Volver", noRedeem:"Aún no hay canjes.",
-    modalTitle:'Código de socio', modalSub:'Acerca esta pantalla al lector de caja', close:'Cerrar',
-    sync:'Actualizado', syncing:'Sincronizando…',
-    errBad:"Datos o contraseña incorrectos. Si es tu primera vez, usa la contraseña inicial que te dieron en tienda.",
-    errLock:'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
-    errNet:'No se puede conectar. Comprueba tu conexión e inténtalo de nuevo.',
-    errInput:"Introduce tu tarjeta, teléfono o correo y tu contraseña.",
-    errRedeem:'No se pudo canjear. Inténtalo de nuevo.', errInsuff:'No tienes puntos suficientes.', errMember:'Esta tarjeta no está activa.',
-    pending:'Procesando canje…', done:'Canjeado', failed:'No se pudo canjear', pts:'pts',
-    flowConsume:'Compra', flowRedeem:'Canje a saldo', flowAdjust:'Ajuste', flowOpen:'Apertura de tarjeta',
-    flowRecharge:'Recarga', flowPay:'Pago con saldo', flowRefill:'Bono por recarga', flowSpendBonus:'Bono por compra',
-    noteInsufficient:'Puntos insuficientes', noteMemberMissing:'Tarjeta no encontrada', noteCardMismatch:'La tarjeta no coincide',
-    noteVoid:'Tarjeta no activa', noteBad:'Solicitud no válida',
-    loginPh: "10000001 · teléfono · correo",
-    cpTitle: "Crea tu contraseña nueva",
-    cpLead: "Es tu primer acceso con la contraseña inicial. Crea una contraseña nueva que solo tú conozcas.",
-    cpNewLabel: "Contraseña nueva",
-    cpConfirmLabel: "Repite la contraseña nueva",
-    cpBtn: "Guardar y entrar",
-    cpHint: "Entre 6 y 20 caracteres. No uses la contraseña inicial.",
-    cpMismatch: "Las contraseñas no coinciden.",
-    cpWeak: "La contraseña debe tener entre 6 y 20 caracteres.",
-    cpSame: "La contraseña nueva debe ser diferente de la inicial.",
-    cpErr: "No se pudo guardar. Inténtalo de nuevo.",
-    cpBack: "Volver",
-    menuTitle: "Mi cuenta",
-    menuOverview: "Resumen",
-    menuRedeem: "Canjear puntos",
-    menuCode: "Mi código de socio",
-    menuHistory: "Movimientos",
-    menuLang: "Idioma",
-    menuPwd: "Cambiar contraseña",
-    menuLogout: "Cerrar sesión",
-    menuClose: "Cerrar menú",
-    menuOpen: "Abrir menú"
+  "es": {
+    "title": "MERCAMONTIJO · Club de Clientes",
+    "shareDesc": "Consulta tu saldo y tus compras, muestra tu tarjeta digital y recibe un 1% de vuelta en cada compra.",
+    "club": "Club de Clientes",
+    "tagline": "Bazar Center · Venta Directa",
+    "loginTitle": "Tu tarjeta de cliente",
+    "loginLead": "Consulta tu saldo y tu historial de compras.",
+    "cardLabel": "Tarjeta, teléfono o correo",
+    "pwdLabel": "Contraseña",
+    "loginBtn": "Entrar",
+    "perk1": "1% de cada compra vuelve a tu saldo",
+    "perk2": "Sin puntos: el saldo se suma al instante",
+    "perk3": "Muestra tu tarjeta digital en caja",
+    "loginFoot": "Usa tu teléfono, tarjeta o correo y la contraseña que te dieron en tienda. La primera vez completarás tu registro y crearás tu contraseña.",
+    "security": "Conexión segura · Tus datos están protegidos",
+    "langTitle": "Idioma",
+    "logout": "Salir",
+    "hideInfo": "Ocultar",
+    "showInfo": "Mostrar",
+    "points": "Puntos",
+    "balance": "Saldo",
+    "availPoints": "Puntos canjeables",
+    "totalSpent": "Total de Compras",
+    "memberSince": "Cliente desde",
+    "redeemTitle": "Canjear puntos",
+    "redeemBtn": "Canjear ahora",
+    "redeemNote": "El saldo se añade a tu tarjeta en unos segundos. Esta página se actualiza sola.",
+    "codeTitle": "Mi código de socio",
+    "codeSub": "Muéstralo en caja para identificarte.",
+    "expand": "Ampliar",
+    "histTitle": "Movimientos",
+    "tabPoints": "Puntos",
+    "tabCzk": "Saldo",
+    "empty": "Todavía no hay movimientos.",
+    "seeAll": "Ver todos",
+    "allRecords": "Todos los registros",
+    "allRecordsSub": "Historial completo de tu tarjeta",
+    "tabRedeem": "Canjes",
+    "back": "Volver",
+    "noRedeem": "Aún no hay canjes.",
+    "modalTitle": "Código de socio",
+    "modalSub": "Acerca esta pantalla al lector de caja",
+    "close": "Cerrar",
+    "sync": "Actualizado",
+    "syncing": "Sincronizando…",
+    "errBad": "Datos o contraseña incorrectos. Si es tu primera vez, usa la contraseña inicial que te dieron en tienda.",
+    "errLock": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+    "errNet": "No se puede conectar. Comprueba tu conexión e inténtalo de nuevo.",
+    "errInput": "Introduce tu tarjeta, teléfono o correo y tu contraseña.",
+    "errRedeem": "No se pudo canjear. Inténtalo de nuevo.",
+    "errInsuff": "No tienes puntos suficientes.",
+    "errMember": "Esta tarjeta no está activa.",
+    "pending": "Procesando canje…",
+    "done": "Canjeado",
+    "failed": "No se pudo canjear",
+    "pts": "pts",
+    "flowConsume": "Compra",
+    "flowRedeem": "Paso a saldo",
+    "flowAdjust": "Ajuste",
+    "flowOpen": "Apertura de tarjeta",
+    "flowRecharge": "Recarga",
+    "flowPay": "Pago con saldo",
+    "flowRefill": "Bono por recarga",
+    "flowSpendBonus": "Devolución por compra",
+    "noteInsufficient": "Puntos insuficientes",
+    "noteMemberMissing": "Tarjeta no encontrada",
+    "noteCardMismatch": "La tarjeta no coincide",
+    "noteVoid": "Tarjeta no activa",
+    "noteBad": "Solicitud no válida",
+    "loginPh": "10000001 · teléfono · correo",
+    "cpTitle": "Crea tu contraseña nueva",
+    "cpLead": "Es tu primer acceso con la contraseña inicial. Crea una contraseña nueva que solo tú conozcas.",
+    "cpNewLabel": "Contraseña nueva",
+    "cpConfirmLabel": "Repite la contraseña nueva",
+    "cpBtn": "Guardar y entrar",
+    "cpHint": "Entre 6 y 20 caracteres. No uses la contraseña inicial.",
+    "cpMismatch": "Las contraseñas no coinciden.",
+    "cpWeak": "La contraseña debe tener entre 6 y 20 caracteres.",
+    "cpSame": "La contraseña nueva debe ser diferente de la inicial.",
+    "cpErr": "No se pudo guardar. Inténtalo de nuevo.",
+    "cpBack": "Volver",
+    "menuTitle": "Mi cuenta",
+    "menuOverview": "Resumen",
+    "menuRedeem": "Canjear puntos",
+    "menuCode": "Mi código de socio",
+    "menuHistory": "Movimientos",
+    "menuLang": "Idioma",
+    "menuPwd": "Cambiar contraseña",
+    "menuLogout": "Cerrar sesión",
+    "menuClose": "Cerrar menú",
+    "menuOpen": "Abrir menú",
+    "regTitle": "Completa tu registro",
+    "regLead": "Es tu primer acceso. Rellena tus datos y crea una contraseña nueva.",
+    "regName": "Nombre y apellidos",
+    "regIdcard": "DNI / NIE / Pasaporte",
+    "regPhone": "Teléfono",
+    "regEmail": "Correo electrónico",
+    "regBtn": "Guardar y entrar",
+    "regHint": "Completa tus datos y crea una contraseña de 6 a 20 caracteres.",
+    "regErrName": "Introduce tu nombre completo.",
+    "regErrId": "DNI / NIE no válido (4–20 letras o números).",
+    "regErrPhone": "Teléfono no válido (6–15 dígitos).",
+    "regErrEmail": "Correo electrónico no válido.",
+    "regErrPhoneTaken": "Ese teléfono ya está registrado en otra cuenta.",
+    "regErrEmailTaken": "Ese correo ya está registrado en otra cuenta."
   },
-  en: {
-    title:'MERCAMONTIJO · Members Club', shareDesc:'Check your points and balance, show your digital card and redeem your points instantly.', club:'Members Club', tagline:'Bazar Center · Direct Sale',
-    loginTitle:'Your membership card', loginLead:'Check your points and balance, and redeem them instantly.',
-    cardLabel:"Card, phone or email", pwdLabel:'Password', loginBtn:'Sign in',
-    perk1:'€1 spent = 1 point', perk2:'100 points = €1 store credit', perk3:'Redeem your points yourself, instantly',
-    loginFoot:"Use your card number, phone or email and the password given to you in store. On your first login you will be asked to create a new password.",
-    security:'Secure connection · Your data is protected', langTitle:'Language', logout:'Sign out', hideInfo:'Hide', showInfo:'Show',
-    points:'Points', balance:'Balance', availPoints:'Redeemable points', totalSpent:'Total spent', memberSince:'Member since',
-    redeemTitle:'Redeem points', redeemBtn:'Redeem now',
-    redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € credit';},
-    redeemAvail:function(a){return 'Available: '+fmt(a)+' pts';},
-    redeemNone:function(){return 'Not enough points to redeem (minimum '+fmt(REDEEM.rate)+' pts).';},
-    redeemNote:'The credit is added to your card within seconds. This page refreshes automatically.',
-    codeTitle:'My member code', codeSub:'Show it at the till to earn points.',
-    expand:'Enlarge', histTitle:'Activity', tabPoints:'Points', tabCzk:'Balance', empty:'No activity yet.',
-    seeAll:"See all", allRecords:"All records", allRecordsSub:"Full history of your card", tabRedeem:"Redemptions", back:"Back", noRedeem:"No redemptions yet.",
-    modalTitle:'Member code', modalSub:'Hold this screen close to the till scanner', close:'Close',
-    sync:'Updated', syncing:'Syncing…',
-    errBad:"Incorrect details or password. If it is your first time, use the initial password given to you in store.",
-    errLock:'Too many attempts. Please wait a few minutes and try again.',
-    errNet:'Cannot connect. Check your internet connection and try again.',
-    errInput:"Enter your card number, phone or email and your password.", errRedeem:'Could not redeem. Please try again.',
-    errInsuff:'You do not have enough points.', errMember:'This card is not active.',
-    pending:'Processing redemption…', done:'Redeemed', failed:'Redemption failed', pts:'pts',
-    flowConsume:'Purchase', flowRedeem:'Redeemed to balance', flowAdjust:'Adjustment', flowOpen:'Card opened',
-    flowRecharge:'Top-up', flowPay:'Paid with balance', flowRefill:'Top-up bonus', flowSpendBonus:'Purchase bonus',
-    noteInsufficient:'Not enough points', noteMemberMissing:'Card not found', noteCardMismatch:'Card does not match',
-    noteVoid:'Card not active', noteBad:'Invalid request',
-    loginPh: "10000001 · phone · email",
-    cpTitle: "Create your new password",
-    cpLead: "This is your first sign-in with the initial password. Create a new password that only you know.",
-    cpNewLabel: "New password",
-    cpConfirmLabel: "Repeat new password",
-    cpBtn: "Save and enter",
-    cpHint: "6 to 20 characters. Do not use the initial password.",
-    cpMismatch: "Passwords do not match.",
-    cpWeak: "Password must be 6 to 20 characters.",
-    cpSame: "Your new password must be different from the initial one.",
-    cpErr: "Could not save. Please try again.",
-    cpBack: "Back",
-    menuTitle: "My account",
-    menuOverview: "Overview",
-    menuRedeem: "Redeem points",
-    menuCode: "My member code",
-    menuHistory: "Activity",
-    menuLang: "Language",
-    menuPwd: "Change password",
-    menuLogout: "Sign out",
-    menuClose: "Close menu",
-    menuOpen: "Open menu"
+  "en": {
+    "title": "MERCAMONTIJO · Members Club",
+    "shareDesc": "Check your balance and purchases, show your digital card and get 1% back on every purchase.",
+    "club": "Members Club",
+    "tagline": "Bazar Center · Direct Sale",
+    "loginTitle": "Your membership card",
+    "loginLead": "Check your balance and purchase history.",
+    "cardLabel": "Card, phone or email",
+    "pwdLabel": "Password",
+    "loginBtn": "Sign in",
+    "perk1": "1% of every purchase goes back to your balance",
+    "perk2": "No points: the credit is added instantly",
+    "perk3": "Show your digital card at the till",
+    "loginFoot": "Use your phone, card or email and the password given to you in store. On your first sign-in you will complete your registration and create your password.",
+    "security": "Secure connection · Your data is protected",
+    "langTitle": "Language",
+    "logout": "Sign out",
+    "hideInfo": "Hide",
+    "showInfo": "Show",
+    "points": "Points",
+    "balance": "Balance",
+    "availPoints": "Redeemable points",
+    "totalSpent": "Total spent",
+    "memberSince": "Member since",
+    "redeemTitle": "Redeem points",
+    "redeemBtn": "Redeem now",
+    "redeemNote": "The credit is added to your card within seconds. This page refreshes automatically.",
+    "codeTitle": "My member code",
+    "codeSub": "Show it at the till to identify yourself.",
+    "expand": "Enlarge",
+    "histTitle": "Activity",
+    "tabPoints": "Points",
+    "tabCzk": "Balance",
+    "empty": "No activity yet.",
+    "seeAll": "See all",
+    "allRecords": "All records",
+    "allRecordsSub": "Full history of your card",
+    "tabRedeem": "Redemptions",
+    "back": "Back",
+    "noRedeem": "No redemptions yet.",
+    "modalTitle": "Member code",
+    "modalSub": "Hold this screen close to the till scanner",
+    "close": "Close",
+    "sync": "Updated",
+    "syncing": "Syncing…",
+    "errBad": "Incorrect details or password. If it is your first time, use the initial password given to you in store.",
+    "errLock": "Too many attempts. Please wait a few minutes and try again.",
+    "errNet": "Cannot connect. Check your internet connection and try again.",
+    "errInput": "Enter your card number, phone or email and your password.",
+    "errRedeem": "Could not redeem. Please try again.",
+    "errInsuff": "You do not have enough points.",
+    "errMember": "This card is not active.",
+    "pending": "Processing redemption…",
+    "done": "Redeemed",
+    "failed": "Redemption failed",
+    "pts": "pts",
+    "flowConsume": "Purchase",
+    "flowRedeem": "Moved to balance",
+    "flowAdjust": "Adjustment",
+    "flowOpen": "Card opened",
+    "flowRecharge": "Top-up",
+    "flowPay": "Paid with balance",
+    "flowRefill": "Top-up bonus",
+    "flowSpendBonus": "Purchase cashback",
+    "noteInsufficient": "Not enough points",
+    "noteMemberMissing": "Card not found",
+    "noteCardMismatch": "Card does not match",
+    "noteVoid": "Card not active",
+    "noteBad": "Invalid request",
+    "loginPh": "10000001 · phone · email",
+    "cpTitle": "Create your new password",
+    "cpLead": "This is your first sign-in with the initial password. Create a new password that only you know.",
+    "cpNewLabel": "New password",
+    "cpConfirmLabel": "Repeat new password",
+    "cpBtn": "Save and enter",
+    "cpHint": "6 to 20 characters. Do not use the initial password.",
+    "cpMismatch": "Passwords do not match.",
+    "cpWeak": "Password must be 6 to 20 characters.",
+    "cpSame": "Your new password must be different from the initial one.",
+    "cpErr": "Could not save. Please try again.",
+    "cpBack": "Back",
+    "menuTitle": "My account",
+    "menuOverview": "Overview",
+    "menuRedeem": "Redeem points",
+    "menuCode": "My member code",
+    "menuHistory": "Activity",
+    "menuLang": "Language",
+    "menuPwd": "Change password",
+    "menuLogout": "Sign out",
+    "menuClose": "Close menu",
+    "menuOpen": "Open menu",
+    "regTitle": "Complete your registration",
+    "regLead": "This is your first sign-in. Fill in your details and create a new password.",
+    "regName": "Full name",
+    "regIdcard": "ID / Passport",
+    "regPhone": "Phone number",
+    "regEmail": "Email address",
+    "regBtn": "Save and enter",
+    "regHint": "Fill in your details and create a password of 6 to 20 characters.",
+    "regErrName": "Enter your full name.",
+    "regErrId": "Invalid ID (4–20 letters or numbers).",
+    "regErrPhone": "Invalid phone number (6–15 digits).",
+    "regErrEmail": "Invalid email address.",
+    "regErrPhoneTaken": "That phone number is already registered to another account.",
+    "regErrEmailTaken": "That email is already registered to another account."
   },
-  zh: {
-    title:'MERCAMONTIJO · 会员俱乐部', shareDesc:'查询积分与储值，出示电子会员卡，积分兑换储值，随时随地。', club:'会员俱乐部', tagline:'百货中心 · 厂家直销',
-    loginTitle:'我的会员卡', loginLead:'随时查看积分与储值余额，一键自助兑换。',
-    cardLabel:"卡号 / 手机号 / 邮箱", pwdLabel:'登录密码', loginBtn:'登录',
-    perk1:'消费 1 € = 1 积分', perk2:'100 积分 = 1 € 储值', perk3:'积分自助兑换，立即到账',
-    loginFoot:"请使用店员提供给您的卡号 / 手机号 / 邮箱和初始密码。首次登录需要设置新密码。",
-    security:'安全连接 · 您的数据已加密保护', langTitle:'选择语言', logout:'退出', hideInfo:'隐藏', showInfo:'显示',
-    points:'积分', balance:'储值余额', availPoints:'可兑换积分', totalSpent:'累计消费', memberSince:'开卡日期',
-    redeemTitle:'积分兑换储值', redeemBtn:'立即兑换',
-    redeemSub:function(r,e){return fmt(r)+' 积分 = '+fmt(e)+' € 储值';},
-    redeemAvail:function(a){return '可用积分：'+fmt(a)+' 分';},
-    redeemNone:function(){return '积分不足，至少需要 '+fmt(REDEEM.rate)+' 分才能兑换。';},
-    redeemNote:'兑换后几秒内自动充入会员卡，本页面会自动刷新。',
-    codeTitle:'电子会员码', codeSub:'到店消费时向收银员出示此条码。',
-    expand:'放大', histTitle:'会员流水', tabPoints:'积分', tabCzk:'储值', empty:'暂无流水记录。',
-    seeAll:"查看全部", allRecords:"全部记录", allRecordsSub:"会员卡完整流水与兑换记录", tabRedeem:"兑换记录", back:"返回", noRedeem:"暂无兑换记录。",
-    modalTitle:'电子会员码', modalSub:'请将屏幕靠近收银扫码器', close:'关闭',
-    sync:'已同步', syncing:'正在同步…',
-    errBad:"账号或密码不正确。首次登录请使用店员给您的初始密码。", errLock:'尝试次数过多，请几分钟后再试。',
-    errNet:'网络连接失败，请检查网络后重试。', errInput:"请输入卡号 / 手机号 / 邮箱和密码。",
-    errRedeem:'兑换失败，请稍后再试。', errInsuff:'积分不足。', errMember:'会员卡不存在或已停用。',
-    pending:'兑换处理中…', done:'兑换成功', failed:'兑换失败', pts:'分',
-    flowConsume:'会员消费', flowRedeem:'积分兑换储值', flowAdjust:'手动调整', flowOpen:'开卡发行',
-    flowRecharge:'会员充值', flowPay:'储值消费', flowRefill:'充值返利', flowSpendBonus:'消费返利',
-    noteInsufficient:'积分不足', noteMemberMissing:'会员卡不存在', noteCardMismatch:'卡号不匹配',
-    noteVoid:'会员卡已停用', noteBad:'兑换请求无效',
-    loginPh: "10000001 · 手机号 · 邮箱",
-    cpTitle: "设置新密码",
-    cpLead: "这是您第一次使用初始密码登录。请设置一个只有您自己知道的新密码。",
-    cpNewLabel: "新密码",
-    cpConfirmLabel: "再次输入新密码",
-    cpBtn: "保存并进入",
-    cpHint: "6–20 位字符，不能与初始密码相同。",
-    cpMismatch: "两次输入的密码不一致。",
-    cpWeak: "密码长度需要 6–20 位。",
-    cpSame: "新密码不能与初始密码相同。",
-    cpErr: "保存失败，请重试。",
-    cpBack: "返回",
-    menuTitle: "我的账户",
-    menuOverview: "会员概览",
-    menuRedeem: "积分兑换",
-    menuCode: "电子会员码",
-    menuHistory: "会员流水",
-    menuLang: "切换语言",
-    menuPwd: "修改密码",
-    menuLogout: "退出登录",
-    menuClose: "关闭菜单",
-    menuOpen: "打开菜单"
+  "zh": {
+    "title": "MERCAMONTIJO · 会员俱乐部",
+    "shareDesc": "查询储值余额和消费记录，出示电子会员卡，每笔消费自动返 1% 储值。",
+    "club": "会员俱乐部",
+    "tagline": "百货中心 · 厂家直销",
+    "loginTitle": "我的会员卡",
+    "loginLead": "查看你的储值余额与消费记录。",
+    "cardLabel": "卡号 / 手机号 / 邮箱",
+    "pwdLabel": "登录密码",
+    "loginBtn": "登录",
+    "perk1": "每笔消费自动返 1% 到储值余额",
+    "perk2": "不再使用积分，返现金额即时到账",
+    "perk3": "结账时出示电子会员卡",
+    "loginFoot": "使用手机号、卡号或邮箱，加上门店给的初始密码登录。首次登录需要完成注册并设置自己的新密码。",
+    "security": "安全连接 · 您的数据已加密保护",
+    "langTitle": "选择语言",
+    "logout": "退出",
+    "hideInfo": "隐藏",
+    "showInfo": "显示",
+    "points": "积分",
+    "balance": "储值余额",
+    "availPoints": "可兑换积分",
+    "totalSpent": "累计消费",
+    "memberSince": "开卡日期",
+    "redeemTitle": "积分兑换储值",
+    "redeemBtn": "立即兑换",
+    "redeemNote": "兑换后几秒内自动充入会员卡，本页面会自动刷新。",
+    "codeTitle": "电子会员码",
+    "codeSub": "结账时出示此码，便于识别会员身份。",
+    "expand": "放大",
+    "histTitle": "会员流水",
+    "tabPoints": "积分",
+    "tabCzk": "储值",
+    "empty": "暂无流水记录。",
+    "seeAll": "查看全部",
+    "allRecords": "全部记录",
+    "allRecordsSub": "会员卡完整流水与兑换记录",
+    "tabRedeem": "兑换记录",
+    "back": "返回",
+    "noRedeem": "暂无兑换记录。",
+    "modalTitle": "电子会员码",
+    "modalSub": "请将屏幕靠近收银扫码器",
+    "close": "关闭",
+    "sync": "已同步",
+    "syncing": "正在同步…",
+    "errBad": "账号或密码不正确。首次登录请使用店员给您的初始密码。",
+    "errLock": "尝试次数过多，请几分钟后再试。",
+    "errNet": "网络连接失败，请检查网络后重试。",
+    "errInput": "请输入卡号 / 手机号 / 邮箱和密码。",
+    "errRedeem": "兑换失败，请稍后再试。",
+    "errInsuff": "积分不足。",
+    "errMember": "会员卡不存在或已停用。",
+    "pending": "兑换处理中…",
+    "done": "兑换成功",
+    "failed": "兑换失败",
+    "pts": "分",
+    "flowConsume": "会员消费",
+    "flowRedeem": "积分转入余额",
+    "flowAdjust": "手动调整",
+    "flowOpen": "开卡发行",
+    "flowRecharge": "会员充值",
+    "flowPay": "储值消费",
+    "flowRefill": "充值返利",
+    "flowSpendBonus": "消费返现",
+    "noteInsufficient": "积分不足",
+    "noteMemberMissing": "会员卡不存在",
+    "noteCardMismatch": "卡号不匹配",
+    "noteVoid": "会员卡已停用",
+    "noteBad": "兑换请求无效",
+    "loginPh": "10000001 · 手机号 · 邮箱",
+    "cpTitle": "设置新密码",
+    "cpLead": "这是您第一次使用初始密码登录。请设置一个只有您自己知道的新密码。",
+    "cpNewLabel": "新密码",
+    "cpConfirmLabel": "再次输入新密码",
+    "cpBtn": "保存并进入",
+    "cpHint": "6–20 位字符，不能与初始密码相同。",
+    "cpMismatch": "两次输入的密码不一致。",
+    "cpWeak": "密码长度需要 6–20 位。",
+    "cpSame": "新密码不能与初始密码相同。",
+    "cpErr": "保存失败，请重试。",
+    "cpBack": "返回",
+    "menuTitle": "我的账户",
+    "menuOverview": "会员概览",
+    "menuRedeem": "积分兑换",
+    "menuCode": "电子会员码",
+    "menuHistory": "会员流水",
+    "menuLang": "切换语言",
+    "menuPwd": "修改密码",
+    "menuLogout": "退出登录",
+    "menuClose": "关闭菜单",
+    "menuOpen": "打开菜单",
+    "regTitle": "完成会员注册",
+    "regLead": "这是你的首次登录，请填写资料并设置新密码。",
+    "regName": "姓名",
+    "regIdcard": "身份证号",
+    "regPhone": "电话号码",
+    "regEmail": "邮箱地址",
+    "regBtn": "保存并进入",
+    "regHint": "请填写以上资料，并设置 6–20 位新密码。",
+    "regErrName": "请填写姓名。",
+    "regErrId": "身份证号格式不正确（4–20 位字母或数字）。",
+    "regErrPhone": "电话号码格式不正确（6–15 位数字）。",
+    "regErrEmail": "邮箱格式不正确。",
+    "regErrPhoneTaken": "该手机号已被其他会员使用。",
+    "regErrEmailTaken": "该邮箱已被其他会员使用。"
   },
-  hi: {
-    title:'MERCAMONTIJO · सदस्य क्लब', shareDesc:'अपने पॉइंट्स और बैलेंस देखें, डिजिटल कार्ड दिखाएँ और पॉइंट्स तुरंत भुनाएँ।', club:'सदस्य क्लब', tagline:'बाज़ार सेंटर · सीधी बिक्री',
-    loginTitle:'आपका सदस्यता कार्ड', loginLead:'अपने पॉइंट्स और बैलेंस देखें और तुरंत रिडीम करें।',
-    cardLabel:"कार्ड, फ़ोन या ईमेल", pwdLabel:'पासवर्ड', loginBtn:'लॉग इन करें',
-    perk1:'1 € खरीद = 1 पॉइंट', perk2:'100 पॉइंट्स = 1 € बैलेंस', perk3:'अपने पॉइंट्स खुद रिडीम करें, तुरंत',
-    loginFoot:"स्टोर पर दिया गया कार्ड नंबर, फ़ोन या ईमेल और पासवर्ड इस्तेमाल करें। पहली बार लॉग इन करने पर नया पासवर्ड बनाना होगा।",
-    security:'सुरक्षित कनेक्शन · आपका डेटा सुरक्षित है', langTitle:'भाषा', logout:'लॉग आउट', hideInfo:'छिपाएँ', showInfo:'दिखाएँ',
-    points:'पॉइंट्स', balance:'बैलेंस', availPoints:'रिडीम करने योग्य पॉइंट्स', totalSpent:'कुल खरीद', memberSince:'सदस्य बने',
-    redeemTitle:'पॉइंट्स रिडीम करें', redeemBtn:'अभी रिडीम करें',
-    redeemSub:function(r,e){return fmt(r)+' पॉइंट्स = '+fmt(e)+' € बैलेंस';},
-    redeemAvail:function(a){return 'उपलब्ध: '+fmt(a)+' पॉइंट्स';},
-    redeemNone:function(){return 'पर्याप्त पॉइंट्स नहीं (कम से कम '+fmt(REDEEM.rate)+' पॉइंट्स)।';},
-    redeemNote:'बैलेंस कुछ ही सेकंड में आपके कार्ड में जुड़ जाएगा। यह पेज अपने आप अपडेट होता है।',
-    codeTitle:'मेरा सदस्य कोड', codeSub:'पॉइंट्स पाने के लिए इसे काउंटर पर दिखाएँ।',
-    expand:'बड़ा करें', histTitle:'लेन-देन', tabPoints:'पॉइंट्स', tabCzk:'बैलेंस', empty:'अभी तक कोई लेन-देन नहीं।',
-    seeAll:"सभी देखें", allRecords:"सभी रिकॉर्ड", allRecordsSub:"आपके कार्ड का पूरा इतिहास", tabRedeem:"रिडीम", back:"वापस", noRedeem:"अभी तक कोई रिडीम नहीं।",
-    modalTitle:'सदस्य कोड', modalSub:'इस स्क्रीन को काउंटर स्कैनर के पास रखें', close:'बंद करें',
-    sync:'अपडेट हुआ', syncing:'सिंक हो रहा है…',
-    errBad:"विवरण या पासवर्ड गलत है। पहली बार है तो स्टोर पर दिया गया प्रारंभिक पासवर्ड उपयोग करें।",
-    errLock:'बहुत ज़्यादा प्रयास। कुछ मिनट बाद फिर कोशिश करें।',
-    errNet:'कनेक्ट नहीं हो पा रहा। इंटरनेट जाँचें और फिर कोशिश करें।',
-    errInput:"कार्ड नंबर, फ़ोन या ईमेल और पासवर्ड डालें।", errRedeem:'रिडीम नहीं हो पाया। फिर कोशिश करें।',
-    errInsuff:'पर्याप्त पॉइंट्स नहीं हैं।', errMember:'यह कार्ड सक्रिय नहीं है।',
-    pending:'रिडीम हो रहा है…', done:'रिडीम हुआ', failed:'रिडीम विफल', pts:'पॉइंट',
-    flowConsume:'खरीद', flowRedeem:'बैलेंस में रिडीम', flowAdjust:'समायोजन', flowOpen:'कार्ड जारी',
-    flowRecharge:'रिचार्ज', flowPay:'बैलेंस से भुगतान', flowRefill:'रिचार्ज बोनस', flowSpendBonus:'खरीद बोनस',
-    noteInsufficient:'पर्याप्त पॉइंट्स नहीं', noteMemberMissing:'कार्ड नहीं मिला', noteCardMismatch:'कार्ड मेल नहीं खाता',
-    noteVoid:'कार्ड सक्रिय नहीं', noteBad:'अमान्य अनुरोध',
-    loginPh: "10000001 · फ़ोन · ईमेल",
-    cpTitle: "अपना नया पासवर्ड बनाएँ",
-    cpLead: "यह प्रारंभिक पासवर्ड से आपका पहला लॉगिन है। ऐसा नया पासवर्ड बनाएँ जो सिर्फ़ आप जानते हों।",
-    cpNewLabel: "नया पासवर्ड",
-    cpConfirmLabel: "नया पासवर्ड दोहराएँ",
-    cpBtn: "सहेजें और आगे बढ़ें",
-    cpHint: "6–20 अक्षर। प्रारंभिक पासवर्ड न इस्तेमाल करें।",
-    cpMismatch: "दोनों पासवर्ड मेल नहीं खाते।",
-    cpWeak: "पासवर्ड 6–20 अक्षरों का होना चाहिए।",
-    cpSame: "नया पासवर्ड प्रारंभिक पासवर्ड से अलग होना चाहिए।",
-    cpErr: "सहेजा नहीं जा सका। फिर कोशिश करें।",
-    cpBack: "वापस",
-    menuTitle: "मेरा खाता",
-    menuOverview: "सारांश",
-    menuRedeem: "पॉइंट्स रिडीम करें",
-    menuCode: "मेरा सदस्य कोड",
-    menuHistory: "लेन-देन",
-    menuLang: "भाषा",
-    menuPwd: "पासवर्ड बदलें",
-    menuLogout: "लॉग आउट",
-    menuClose: "मेन्यू बंद करें",
-    menuOpen: "मेन्यू खोलें"
+  "hi": {
+    "title": "MERCAMONTIJO · सदस्य क्लब",
+    "shareDesc": "अपना बैलेंस और खरीदारी देखें, डिजिटल कार्ड दिखाएं और हर खरीद पर 1% वापस पाएं।",
+    "club": "सदस्य क्लब",
+    "tagline": "बाज़ार सेंटर · सीधी बिक्री",
+    "loginTitle": "आपका सदस्यता कार्ड",
+    "loginLead": "अपना बैलेंस और खरीदारी का इतिहास देखें।",
+    "cardLabel": "कार्ड, फ़ोन या ईमेल",
+    "pwdLabel": "पासवर्ड",
+    "loginBtn": "लॉग इन करें",
+    "perk1": "हर खरीद का 1% आपके बैलेंस में वापस",
+    "perk2": "कोई पॉइंट नहीं: राशि तुरंत जुड़ती है",
+    "perk3": "काउंटर पर अपना डिजिटल कार्ड दिखाएं",
+    "loginFoot": "स्टोर पर दिया गया फ़ोन, कार्ड या ईमेल और पासवर्ड इस्तेमाल करें। पहली बार लॉगिन पर आपको पंजीकरण पूरा करके नया पासवर्ड बनाना होगा।",
+    "security": "सुरक्षित कनेक्शन · आपका डेटा सुरक्षित है",
+    "langTitle": "भाषा",
+    "logout": "लॉग आउट",
+    "hideInfo": "छिपाएँ",
+    "showInfo": "दिखाएँ",
+    "points": "पॉइंट्स",
+    "balance": "बैलेंस",
+    "availPoints": "रिडीम करने योग्य पॉइंट्स",
+    "totalSpent": "कुल खरीद",
+    "memberSince": "सदस्य बने",
+    "redeemTitle": "पॉइंट्स रिडीम करें",
+    "redeemBtn": "अभी रिडीम करें",
+    "redeemNote": "बैलेंस कुछ ही सेकंड में आपके कार्ड में जुड़ जाएगा। यह पेज अपने आप अपडेट होता है।",
+    "codeTitle": "मेरा सदस्य कोड",
+    "codeSub": "खुद को पहचानने के लिए इसे काउंटर पर दिखाएं।",
+    "expand": "बड़ा करें",
+    "histTitle": "लेन-देन",
+    "tabPoints": "पॉइंट्स",
+    "tabCzk": "बैलेंस",
+    "empty": "अभी तक कोई लेन-देन नहीं।",
+    "seeAll": "सभी देखें",
+    "allRecords": "सभी रिकॉर्ड",
+    "allRecordsSub": "आपके कार्ड का पूरा इतिहास",
+    "tabRedeem": "रिडीम",
+    "back": "वापस",
+    "noRedeem": "अभी तक कोई रिडीम नहीं।",
+    "modalTitle": "सदस्य कोड",
+    "modalSub": "इस स्क्रीन को काउंटर स्कैनर के पास रखें",
+    "close": "बंद करें",
+    "sync": "अपडेट हुआ",
+    "syncing": "सिंक हो रहा है…",
+    "errBad": "विवरण या पासवर्ड गलत है। पहली बार है तो स्टोर पर दिया गया प्रारंभिक पासवर्ड उपयोग करें।",
+    "errLock": "बहुत ज़्यादा प्रयास। कुछ मिनट बाद फिर कोशिश करें।",
+    "errNet": "कनेक्ट नहीं हो पा रहा। इंटरनेट जाँचें और फिर कोशिश करें।",
+    "errInput": "कार्ड नंबर, फ़ोन या ईमेल और पासवर्ड डालें।",
+    "errRedeem": "रिडीम नहीं हो पाया। फिर कोशिश करें।",
+    "errInsuff": "पर्याप्त पॉइंट्स नहीं हैं।",
+    "errMember": "यह कार्ड सक्रिय नहीं है।",
+    "pending": "रिडीम हो रहा है…",
+    "done": "रिडीम हुआ",
+    "failed": "रिडीम विफल",
+    "pts": "पॉइंट",
+    "flowConsume": "खरीद",
+    "flowRedeem": "बैलेंस में जोड़ा गया",
+    "flowAdjust": "समायोजन",
+    "flowOpen": "कार्ड जारी",
+    "flowRecharge": "रिचार्ज",
+    "flowPay": "बैलेंस से भुगतान",
+    "flowRefill": "रिचार्ज बोनस",
+    "flowSpendBonus": "खरीद पर कैशबैक",
+    "noteInsufficient": "पर्याप्त पॉइंट्स नहीं",
+    "noteMemberMissing": "कार्ड नहीं मिला",
+    "noteCardMismatch": "कार्ड मेल नहीं खाता",
+    "noteVoid": "कार्ड सक्रिय नहीं",
+    "noteBad": "अमान्य अनुरोध",
+    "loginPh": "10000001 · फ़ोन · ईमेल",
+    "cpTitle": "अपना नया पासवर्ड बनाएँ",
+    "cpLead": "यह प्रारंभिक पासवर्ड से आपका पहला लॉगिन है। ऐसा नया पासवर्ड बनाएँ जो सिर्फ़ आप जानते हों।",
+    "cpNewLabel": "नया पासवर्ड",
+    "cpConfirmLabel": "नया पासवर्ड दोहराएँ",
+    "cpBtn": "सहेजें और आगे बढ़ें",
+    "cpHint": "6–20 अक्षर। प्रारंभिक पासवर्ड न इस्तेमाल करें।",
+    "cpMismatch": "दोनों पासवर्ड मेल नहीं खाते।",
+    "cpWeak": "पासवर्ड 6–20 अक्षरों का होना चाहिए।",
+    "cpSame": "नया पासवर्ड प्रारंभिक पासवर्ड से अलग होना चाहिए।",
+    "cpErr": "सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "cpBack": "वापस",
+    "menuTitle": "मेरा खाता",
+    "menuOverview": "सारांश",
+    "menuRedeem": "पॉइंट्स रिडीम करें",
+    "menuCode": "मेरा सदस्य कोड",
+    "menuHistory": "लेन-देन",
+    "menuLang": "भाषा",
+    "menuPwd": "पासवर्ड बदलें",
+    "menuLogout": "लॉग आउट",
+    "menuClose": "मेन्यू बंद करें",
+    "menuOpen": "मेन्यू खोलें",
+    "regTitle": "अपना पंजीकरण पूरा करें",
+    "regLead": "यह आपका पहला लॉगिन है। अपनी जानकारी भरें और नया पासवर्ड बनाएं।",
+    "regName": "पूरा नाम",
+    "regIdcard": "आईडी / पासपोर्ट नंबर",
+    "regPhone": "फ़ोन नंबर",
+    "regEmail": "ईमेल पता",
+    "regBtn": "सहेजें और आगे बढ़ें",
+    "regHint": "अपनी जानकारी भरें और 6–20 अक्षरों का नया पासवर्ड बनाएं।",
+    "regErrName": "कृपया अपना पूरा नाम भरें।",
+    "regErrId": "अमान्य आईडी नंबर (4–20 अक्षर या अंक)।",
+    "regErrPhone": "अमान्य फ़ोन नंबर (6–15 अंक)।",
+    "regErrEmail": "अमान्य ईमेल पता।",
+    "regErrPhoneTaken": "यह फ़ोन नंबर पहले से किसी अन्य खाते में दर्ज है।",
+    "regErrEmailTaken": "यह ईमेल पहले से किसी अन्य खाते में दर्ज है।"
   },
-  ur: {
-    title:'MERCAMONTIJO · ممبرز کلب', shareDesc:'اپنے پوائنٹس اور بیلنس دیکھیں، ڈیجیٹل کارڈ دکھائیں اور پوائنٹس فوری استعمال کریں۔', club:'ممبرز کلب', tagline:'بازار سینٹر · براہ راست فروخت',
-    loginTitle:'آپ کا ممبرشپ کارڈ', loginLead:'اپنے پوائنٹس اور بیلنس دیکھیں اور فوراً ریڈیم کریں۔',
-    cardLabel:"کارڈ، فون یا ای میل", pwdLabel:'پاس ورڈ', loginBtn:'لاگ ان',
-    perk1:'1 € کی خریداری = 1 پوائنٹ', perk2:'100 پوائنٹس = 1 € بیلنس', perk3:'اپنے پوائنٹس خود فوراً ریڈیم کریں',
-    loginFoot:"اسٹور پر دیا گیا کارڈ نمبر، فون یا ای میل اور پاس ورڈ استعمال کریں۔ پہلی بار لاگ ان پر نیا پاس ورڈ بنانا ہوگا۔",
-    security:'محفوظ کنکشن · آپ کا ڈیٹا محفوظ ہے', langTitle:'زبان', logout:'لاگ آؤٹ', hideInfo:'چھپائیں', showInfo:'دکھائیں',
-    points:'پوائنٹس', balance:'بیلنس', availPoints:'قابلِ ریڈیم پوائنٹس', totalSpent:'کل خریداری', memberSince:'ممبر از',
-    redeemTitle:'پوائنٹس ریڈیم کریں', redeemBtn:'ابھی ریڈیم کریں',
-    redeemSub:function(r,e){return fmt(r)+' پوائنٹس = '+fmt(e)+' € بیلنس';},
-    redeemAvail:function(a){return 'دستیاب: '+fmt(a)+' پوائنٹس';},
-    redeemNone:function(){return 'کافی پوائنٹس نہیں (کم از کم '+fmt(REDEEM.rate)+' پوائنٹس)۔';},
-    redeemNote:'بیلنس چند سیکنڈ میں کارڈ میں شامل ہو جائے گا۔ یہ صفحہ خود بخود اپڈیٹ ہوتا ہے۔',
-    codeTitle:'میرا ممبر کوڈ', codeSub:'پوائنٹس حاصل کرنے کے لیے اسے کاؤنٹر پر دکھائیں۔',
-    expand:'بڑا کریں', histTitle:'لین دین', tabPoints:'پوائنٹس', tabCzk:'بیلنس', empty:'ابھی کوئی لین دین نہیں۔',
-    seeAll:"سب دیکھیں", allRecords:"تمام ریکارڈز", allRecordsSub:"آپ کے کارڈ کی مکمل تاریخ", tabRedeem:"ریڈیم", back:"واپس", noRedeem:"ابھی کوئی ریڈیم نہیں۔",
-    modalTitle:'ممبر کوڈ', modalSub:'اس اسکرین کو کاؤنٹر اسکینر کے قریب رکھیں', close:'بند کریں',
-    sync:'اپڈیٹ ہوا', syncing:'سنک ہو رہا ہے…',
-    errBad:"تفصیلات یا پاس ورڈ غلط ہے۔ پہلی بار ہو تو اسٹور پر دیا گیا ابتدائی پاس ورڈ استعمال کریں۔",
-    errLock:'بہت زیادہ کوششیں۔ چند منٹ بعد دوبارہ کوشش کریں۔',
-    errNet:'کنیکٹ نہیں ہو سکا۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔',
-    errInput:"کارڈ نمبر، فون یا ای میل اور پاس ورڈ درج کریں۔", errRedeem:'ریڈیم نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
-    errInsuff:'کافی پوائنٹس نہیں ہیں۔', errMember:'یہ کارڈ فعال نہیں ہے۔',
-    pending:'ریڈیم ہو رہا ہے…', done:'ریڈیم ہو گیا', failed:'ریڈیم ناکام', pts:'پوائنٹس',
-    flowConsume:'خریداری', flowRedeem:'بیلنس میں ریڈیم', flowAdjust:'ایڈجسٹمنٹ', flowOpen:'کارڈ جاری',
-    flowRecharge:'ری چارج', flowPay:'بیلنس سے ادائیگی', flowRefill:'ری چارج بونس', flowSpendBonus:'خریداری بونس',
-    noteInsufficient:'کافی پوائنٹس نہیں', noteMemberMissing:'کارڈ نہیں ملا', noteCardMismatch:'کارڈ مماثل نہیں',
-    noteVoid:'کارڈ فعال نہیں', noteBad:'غلط درخواست',
-    loginPh: "10000001 · فون · ای میل",
-    cpTitle: "اپنا نیا پاس ورڈ بنائیں",
-    cpLead: "یہ ابتدائی پاس ورڈ سے آپ کا پہلا لاگ ان ہے۔ ایسا نیا پاس ورڈ بنائیں جو صرف آپ جانتے ہوں۔",
-    cpNewLabel: "نیا پاس ورڈ",
-    cpConfirmLabel: "نیا پاس ورڈ دہرائیں",
-    cpBtn: "محفوظ کریں اور آگے بڑھیں",
-    cpHint: "6–20 حروف۔ ابتدائی پاس ورڈ استعمال نہ کریں۔",
-    cpMismatch: "دونوں پاس ورڈ مماثل نہیں۔",
-    cpWeak: "پاس ورڈ 6–20 حروف کا ہونا چاہیے۔",
-    cpSame: "نیا پاس ورڈ ابتدائی پاس ورڈ سے مختلف ہونا چاہیے۔",
-    cpErr: "محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
-    cpBack: "واپس",
-    menuTitle: "میرا اکاؤنٹ",
-    menuOverview: "خلاصہ",
-    menuRedeem: "پوائنٹس ریڈیم کریں",
-    menuCode: "میرا ممبر کوڈ",
-    menuHistory: "لین دین",
-    menuLang: "زبان",
-    menuPwd: "پاس ورڈ تبدیل کریں",
-    menuLogout: "لاگ آؤٹ",
-    menuClose: "مینو بند کریں",
-    menuOpen: "مینو کھولیں"
+  "ur": {
+    "title": "MERCAMONTIJO · ممبرز کلب",
+    "shareDesc": "اپنا بیلنس اور خریداری دیکھیں، ڈیجیٹل کارڈ دکھائیں اور ہر خریداری پر 1% واپس پائیں۔",
+    "club": "ممبرز کلب",
+    "tagline": "بازار سینٹر · براہ راست فروخت",
+    "loginTitle": "آپ کا ممبرشپ کارڈ",
+    "loginLead": "اپنا بیلنس اور خریداری کی تاریخ دیکھیں۔",
+    "cardLabel": "کارڈ، فون یا ای میل",
+    "pwdLabel": "پاس ورڈ",
+    "loginBtn": "لاگ ان",
+    "perk1": "ہر خریداری کا 1% آپ کے بیلنس میں واپس",
+    "perk2": "کوئی پوائنٹ نہیں: رقم فوراً شامل ہوتی ہے",
+    "perk3": "کاؤنٹر پر اپنا ڈیجیٹل کارڈ دکھائیں",
+    "loginFoot": "اسٹور سے دیا گیا فون، کارڈ یا ای میل اور پاس ورڈ استعمال کریں۔ پہلی بار لاگ ان پر آپ کو رجسٹریشن مکمل کرکے نیا پاس ورڈ بنانا ہوگا۔",
+    "security": "محفوظ کنکشن · آپ کا ڈیٹا محفوظ ہے",
+    "langTitle": "زبان",
+    "logout": "لاگ آؤٹ",
+    "hideInfo": "چھپائیں",
+    "showInfo": "دکھائیں",
+    "points": "پوائنٹس",
+    "balance": "بیلنس",
+    "availPoints": "قابلِ ریڈیم پوائنٹس",
+    "totalSpent": "کل خریداری",
+    "memberSince": "ممبر از",
+    "redeemTitle": "پوائنٹس ریڈیم کریں",
+    "redeemBtn": "ابھی ریڈیم کریں",
+    "redeemNote": "بیلنس چند سیکنڈ میں کارڈ میں شامل ہو جائے گا۔ یہ صفحہ خود بخود اپڈیٹ ہوتا ہے۔",
+    "codeTitle": "میرا ممبر کوڈ",
+    "codeSub": "اپنی شناخت کے لیے اسے کاؤنٹر پر دکھائیں۔",
+    "expand": "بڑا کریں",
+    "histTitle": "لین دین",
+    "tabPoints": "پوائنٹس",
+    "tabCzk": "بیلنس",
+    "empty": "ابھی کوئی لین دین نہیں۔",
+    "seeAll": "سب دیکھیں",
+    "allRecords": "تمام ریکارڈز",
+    "allRecordsSub": "آپ کے کارڈ کی مکمل تاریخ",
+    "tabRedeem": "ریڈیم",
+    "back": "واپس",
+    "noRedeem": "ابھی کوئی ریڈیم نہیں۔",
+    "modalTitle": "ممبر کوڈ",
+    "modalSub": "اس اسکرین کو کاؤنٹر اسکینر کے قریب رکھیں",
+    "close": "بند کریں",
+    "sync": "اپڈیٹ ہوا",
+    "syncing": "سنک ہو رہا ہے…",
+    "errBad": "تفصیلات یا پاس ورڈ غلط ہے۔ پہلی بار ہو تو اسٹور پر دیا گیا ابتدائی پاس ورڈ استعمال کریں۔",
+    "errLock": "بہت زیادہ کوششیں۔ چند منٹ بعد دوبارہ کوشش کریں۔",
+    "errNet": "کنیکٹ نہیں ہو سکا۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
+    "errInput": "کارڈ نمبر، فون یا ای میل اور پاس ورڈ درج کریں۔",
+    "errRedeem": "ریڈیم نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "errInsuff": "کافی پوائنٹس نہیں ہیں۔",
+    "errMember": "یہ کارڈ فعال نہیں ہے۔",
+    "pending": "ریڈیم ہو رہا ہے…",
+    "done": "ریڈیم ہو گیا",
+    "failed": "ریڈیم ناکام",
+    "pts": "پوائنٹس",
+    "flowConsume": "خریداری",
+    "flowRedeem": "بیلنس میں منتقل",
+    "flowAdjust": "ایڈجسٹمنٹ",
+    "flowOpen": "کارڈ جاری",
+    "flowRecharge": "ری چارج",
+    "flowPay": "بیلنس سے ادائیگی",
+    "flowRefill": "ری چارج بونس",
+    "flowSpendBonus": "خریداری پر کیش بیک",
+    "noteInsufficient": "کافی پوائنٹس نہیں",
+    "noteMemberMissing": "کارڈ نہیں ملا",
+    "noteCardMismatch": "کارڈ مماثل نہیں",
+    "noteVoid": "کارڈ فعال نہیں",
+    "noteBad": "غلط درخواست",
+    "loginPh": "10000001 · فون · ای میل",
+    "cpTitle": "اپنا نیا پاس ورڈ بنائیں",
+    "cpLead": "یہ ابتدائی پاس ورڈ سے آپ کا پہلا لاگ ان ہے۔ ایسا نیا پاس ورڈ بنائیں جو صرف آپ جانتے ہوں۔",
+    "cpNewLabel": "نیا پاس ورڈ",
+    "cpConfirmLabel": "نیا پاس ورڈ دہرائیں",
+    "cpBtn": "محفوظ کریں اور آگے بڑھیں",
+    "cpHint": "6–20 حروف۔ ابتدائی پاس ورڈ استعمال نہ کریں۔",
+    "cpMismatch": "دونوں پاس ورڈ مماثل نہیں۔",
+    "cpWeak": "پاس ورڈ 6–20 حروف کا ہونا چاہیے۔",
+    "cpSame": "نیا پاس ورڈ ابتدائی پاس ورڈ سے مختلف ہونا چاہیے۔",
+    "cpErr": "محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "cpBack": "واپس",
+    "menuTitle": "میرا اکاؤنٹ",
+    "menuOverview": "خلاصہ",
+    "menuRedeem": "پوائنٹس ریڈیم کریں",
+    "menuCode": "میرا ممبر کوڈ",
+    "menuHistory": "لین دین",
+    "menuLang": "زبان",
+    "menuPwd": "پاس ورڈ تبدیل کریں",
+    "menuLogout": "لاگ آؤٹ",
+    "menuClose": "مینو بند کریں",
+    "menuOpen": "مینو کھولیں",
+    "regTitle": "اپنی رجسٹریشن مکمل کریں",
+    "regLead": "یہ آپ کا پہلا لاگ ان ہے۔ اپنی معلومات بھریں اور نیا پاس ورڈ بنائیں۔",
+    "regName": "پورا نام",
+    "regIdcard": "شناختی کارڈ / پاسپورٹ نمبر",
+    "regPhone": "فون نمبر",
+    "regEmail": "ای میل پتہ",
+    "regBtn": "محفوظ کریں اور آگے بڑھیں",
+    "regHint": "اپنی معلومات بھریں اور 6–20 حروف کا نیا پاس ورڈ بنائیں۔",
+    "regErrName": "براہ کرم اپنا پورا نام درج کریں۔",
+    "regErrId": "غلط شناختی نمبر (4–20 حروف یا ہندسے)۔",
+    "regErrPhone": "غلط فون نمبر (6–15 ہندسے)۔",
+    "regErrEmail": "غلط ای میل پتہ۔",
+    "regErrPhoneTaken": "یہ فون نمبر پہلے سے کسی اور اکاؤنٹ میں درج ہے۔",
+    "regErrEmailTaken": "یہ ای میل پہلے سے کسی اور اکاؤنٹ میں درج ہے۔"
   },
-  ar: {
-    title:'MERCAMONTIJO · نادي العملاء', shareDesc:'اطّلع على نقاطك ورصيدك، اعرض بطاقتك الرقمية واستبدل نقاطك فورًا.', club:'نادي العملاء', tagline:'بازار سنتر · بيع مباشر',
-    loginTitle:'بطاقة العضوية', loginLead:'اطّلع على نقاطك ورصيدك واستبدلهما فورًا.',
-    cardLabel:"البطاقة أو الهاتف أو البريد", pwdLabel:'كلمة المرور', loginBtn:'دخول',
-    perk1:'كل 1 € مشتريات = نقطة واحدة', perk2:'100 نقطة = 1 € رصيد في بطاقتك', perk3:'استبدل نقاطك بنفسك فورًا',
-    loginFoot:"استخدم رقم البطاقة أو الهاتف أو البريد وكلمة المرور التي حصلت عليها في المتجر. عند أول تسجيل دخول سيُطلب منك إنشاء كلمة مرور جديدة.",
-    security:'اتصال آمن · بياناتك محمية', langTitle:'اللغة', logout:'خروج', hideInfo:'إخفاء', showInfo:'إظهار',
-    points:'النقاط', balance:'الرصيد', availPoints:'نقاط قابلة للاستبدال', totalSpent:'إجمالي المشتريات', memberSince:'عضو منذ',
-    redeemTitle:'استبدال النقاط', redeemBtn:'استبدل الآن',
-    redeemSub:function(r,e){return fmt(r)+' نقطة = '+fmt(e)+' € رصيد';},
-    redeemAvail:function(a){return 'المتاح: '+fmt(a)+' نقطة';},
-    redeemNone:function(){return 'نقاطك غير كافية للاستبدال (الحد الأدنى '+fmt(REDEEM.rate)+' نقطة).';},
-    redeemNote:'يُضاف الرصيد إلى بطاقتك خلال ثوانٍ. تُحدَّث هذه الصفحة تلقائيًا.',
-    codeTitle:'رمز العضوية', codeSub:'اعرضه عند الصندوق لجمع النقاط.',
-    expand:'تكبير', histTitle:'الحركات', tabPoints:'النقاط', tabCzk:'الرصيد', empty:'لا توجد حركات بعد.',
-    seeAll:"عرض الكل", allRecords:"كل السجلات", allRecordsSub:"السجل الكامل لبطاقتك", tabRedeem:"الاستبدالات", back:"رجوع", noRedeem:"لا توجد استبدالات بعد.",
-    modalTitle:'رمز العضوية', modalSub:'قرّب هذه الشاشة من ماسح الصندوق', close:'إغلاق',
-    sync:'تم التحديث', syncing:'جارٍ المزامنة…',
-    errBad:"البيانات أو كلمة المرور غير صحيحة. إذا كانت هذه أول مرة فاستخدم كلمة المرور الأولية التي حصلت عليها في المتجر.",
-    errLock:'محاولات كثيرة جدًا. انتظر بضع دقائق ثم أعد المحاولة.',
-    errNet:'تعذّر الاتصال. تحقق من اتصالك بالإنترنت وأعد المحاولة.',
-    errInput:"أدخل رقم البطاقة أو الهاتف أو البريد وكلمة المرور.", errRedeem:'تعذّر الاستبدال. حاول مرة أخرى.',
-    errInsuff:'ليس لديك نقاط كافية.', errMember:'هذه البطاقة غير مفعّلة.',
-    pending:'جارٍ معالجة الاستبدال…', done:'تم الاستبدال', failed:'فشل الاستبدال', pts:'نقطة',
-    flowConsume:'شراء', flowRedeem:'استبدال إلى الرصيد', flowAdjust:'تعديل', flowOpen:'إصدار البطاقة',
-    flowRecharge:'شحن', flowPay:'دفع من الرصيد', flowRefill:'مكافأة شحن', flowSpendBonus:'مكافأة شراء',
-    noteInsufficient:'نقاط غير كافية', noteMemberMissing:'البطاقة غير موجودة', noteCardMismatch:'البطاقة غير متطابقة',
-    noteVoid:'البطاقة غير مفعّلة', noteBad:'طلب غير صالح',
-    loginPh: "10000001 · الهاتف · البريد",
-    cpTitle: "أنشئ كلمة المرور الجديدة",
-    cpLead: "هذا أول تسجيل دخول لك بكلمة المرور الأولية. أنشئ كلمة مرور جديدة تعرفها أنت فقط.",
-    cpNewLabel: "كلمة المرور الجديدة",
-    cpConfirmLabel: "أعد كتابة كلمة المرور",
-    cpBtn: "حفظ ودخول",
-    cpHint: "من 6 إلى 20 حرفًا. لا تستخدم كلمة المرور الأولية.",
-    cpMismatch: "كلمتا المرور غير متطابقتين.",
-    cpWeak: "يجب أن تتكون كلمة المرور من 6 إلى 20 حرفًا.",
-    cpSame: "يجب أن تختلف كلمة المرور الجديدة عن الأولية.",
-    cpErr: "تعذّر الحفظ. حاول مرة أخرى.",
-    cpBack: "رجوع",
-    menuTitle: "حسابي",
-    menuOverview: "نظرة عامة",
-    menuRedeem: "استبدال النقاط",
-    menuCode: "رمز العضوية",
-    menuHistory: "الحركات",
-    menuLang: "اللغة",
-    menuPwd: "تغيير كلمة المرور",
-    menuLogout: "تسجيل الخروج",
-    menuClose: "إغلاق القائمة",
-    menuOpen: "فتح القائمة"
+  "ar": {
+    "title": "MERCAMONTIJO · نادي العملاء",
+    "shareDesc": "اطّلع على رصيدك ومشترياتك، اعرض بطاقتك الرقمية واحصل على 1% استردادًا مع كل عملية شراء.",
+    "club": "نادي العملاء",
+    "tagline": "بازار سنتر · بيع مباشر",
+    "loginTitle": "بطاقة العضوية",
+    "loginLead": "اطّلع على رصيدك وسجل مشترياتك.",
+    "cardLabel": "البطاقة أو الهاتف أو البريد",
+    "pwdLabel": "كلمة المرور",
+    "loginBtn": "دخول",
+    "perk1": "1% من كل عملية شراء يعود إلى رصيدك",
+    "perk2": "بدون نقاط: يُضاف الرصيد فورًا",
+    "perk3": "اعرض بطاقتك الرقمية عند الدفع",
+    "loginFoot": "استخدم هاتفك أو بطاقتك أو بريدك الإلكتروني وكلمة المرور التي أعطيت لك في المتجر. عند أول تسجيل دخول ستكمل تسجيلك وتنشئ كلمة مرور جديدة.",
+    "security": "اتصال آمن · بياناتك محمية",
+    "langTitle": "اللغة",
+    "logout": "خروج",
+    "hideInfo": "إخفاء",
+    "showInfo": "إظهار",
+    "points": "النقاط",
+    "balance": "الرصيد",
+    "availPoints": "نقاط قابلة للاستبدال",
+    "totalSpent": "إجمالي المشتريات",
+    "memberSince": "عضو منذ",
+    "redeemTitle": "استبدال النقاط",
+    "redeemBtn": "استبدل الآن",
+    "redeemNote": "يُضاف الرصيد إلى بطاقتك خلال ثوانٍ. تُحدَّث هذه الصفحة تلقائيًا.",
+    "codeTitle": "رمز العضوية",
+    "codeSub": "اعرضه عند الدفع للتعرّف عليك.",
+    "expand": "تكبير",
+    "histTitle": "الحركات",
+    "tabPoints": "النقاط",
+    "tabCzk": "الرصيد",
+    "empty": "لا توجد حركات بعد.",
+    "seeAll": "عرض الكل",
+    "allRecords": "كل السجلات",
+    "allRecordsSub": "السجل الكامل لبطاقتك",
+    "tabRedeem": "الاستبدالات",
+    "back": "رجوع",
+    "noRedeem": "لا توجد استبدالات بعد.",
+    "modalTitle": "رمز العضوية",
+    "modalSub": "قرّب هذه الشاشة من ماسح الصندوق",
+    "close": "إغلاق",
+    "sync": "تم التحديث",
+    "syncing": "جارٍ المزامنة…",
+    "errBad": "البيانات أو كلمة المرور غير صحيحة. إذا كانت هذه أول مرة فاستخدم كلمة المرور الأولية التي حصلت عليها في المتجر.",
+    "errLock": "محاولات كثيرة جدًا. انتظر بضع دقائق ثم أعد المحاولة.",
+    "errNet": "تعذّر الاتصال. تحقق من اتصالك بالإنترنت وأعد المحاولة.",
+    "errInput": "أدخل رقم البطاقة أو الهاتف أو البريد وكلمة المرور.",
+    "errRedeem": "تعذّر الاستبدال. حاول مرة أخرى.",
+    "errInsuff": "ليس لديك نقاط كافية.",
+    "errMember": "هذه البطاقة غير مفعّلة.",
+    "pending": "جارٍ معالجة الاستبدال…",
+    "done": "تم الاستبدال",
+    "failed": "فشل الاستبدال",
+    "pts": "نقطة",
+    "flowConsume": "شراء",
+    "flowRedeem": "تحويل إلى الرصيد",
+    "flowAdjust": "تعديل",
+    "flowOpen": "إصدار البطاقة",
+    "flowRecharge": "شحن",
+    "flowPay": "دفع من الرصيد",
+    "flowRefill": "مكافأة شحن",
+    "flowSpendBonus": "استرداد على الشراء",
+    "noteInsufficient": "نقاط غير كافية",
+    "noteMemberMissing": "البطاقة غير موجودة",
+    "noteCardMismatch": "البطاقة غير متطابقة",
+    "noteVoid": "البطاقة غير مفعّلة",
+    "noteBad": "طلب غير صالح",
+    "loginPh": "10000001 · الهاتف · البريد",
+    "cpTitle": "أنشئ كلمة المرور الجديدة",
+    "cpLead": "هذا أول تسجيل دخول لك بكلمة المرور الأولية. أنشئ كلمة مرور جديدة تعرفها أنت فقط.",
+    "cpNewLabel": "كلمة المرور الجديدة",
+    "cpConfirmLabel": "أعد كتابة كلمة المرور",
+    "cpBtn": "حفظ ودخول",
+    "cpHint": "من 6 إلى 20 حرفًا. لا تستخدم كلمة المرور الأولية.",
+    "cpMismatch": "كلمتا المرور غير متطابقتين.",
+    "cpWeak": "يجب أن تتكون كلمة المرور من 6 إلى 20 حرفًا.",
+    "cpSame": "يجب أن تختلف كلمة المرور الجديدة عن الأولية.",
+    "cpErr": "تعذّر الحفظ. حاول مرة أخرى.",
+    "cpBack": "رجوع",
+    "menuTitle": "حسابي",
+    "menuOverview": "نظرة عامة",
+    "menuRedeem": "استبدال النقاط",
+    "menuCode": "رمز العضوية",
+    "menuHistory": "الحركات",
+    "menuLang": "اللغة",
+    "menuPwd": "تغيير كلمة المرور",
+    "menuLogout": "تسجيل الخروج",
+    "menuClose": "إغلاق القائمة",
+    "menuOpen": "فتح القائمة",
+    "regTitle": "أكمل تسجيلك",
+    "regLead": "هذا أول تسجيل دخول لك. أكمل بياناتك وأنشئ كلمة مرور جديدة.",
+    "regName": "الاسم الكامل",
+    "regIdcard": "رقم الهوية / جواز السفر",
+    "regPhone": "رقم الهاتف",
+    "regEmail": "البريد الإلكتروني",
+    "regBtn": "حفظ والدخول",
+    "regHint": "أكمل بياناتك وأنشئ كلمة مرور من 6 إلى 20 حرفًا.",
+    "regErrName": "يرجى إدخال الاسم الكامل.",
+    "regErrId": "رقم هوية غير صالح (4–20 حرفًا أو رقمًا).",
+    "regErrPhone": "رقم هاتف غير صالح (6–15 رقمًا).",
+    "regErrEmail": "بريد إلكتروني غير صالح.",
+    "regErrPhoneTaken": "رقم الهاتف هذا مسجل بالفعل في حساب آخر.",
+    "regErrEmailTaken": "البريد الإلكتروني هذا مسجل بالفعل في حساب آخر."
   },
-  fr: {
-    title:'MERCAMONTIJO · Club de clients', shareDesc:'Consultez vos points et votre solde, affichez votre carte digitale et échangez vos points instantanément.', club:'Club de clients', tagline:'Bazar Center · Vente directe',
-    loginTitle:'Votre carte de fidélité', loginLead:'Consultez vos points et votre solde, et convertissez-les instantanément.',
-    cardLabel:"Carte, téléphone ou e-mail", pwdLabel:'Mot de passe', loginBtn:'Se connecter',
-    perk1:'1 € d\'achat = 1 point', perk2:'100 points = 1 € de solde', perk3:'Convertissez vos points vous-même, instantanément',
-    loginFoot:"Utilisez votre numéro de carte, téléphone ou e-mail et le mot de passe fourni en magasin. À la première connexion, vous devrez créer un nouveau mot de passe.",
-    security:'Connexion sécurisée · Vos données sont protégées', langTitle:'Langue', logout:'Déconnexion', hideInfo:'Masquer', showInfo:'Afficher',
-    points:'Points', balance:'Solde', availPoints:'Points convertibles', totalSpent:'Total dépensé', memberSince:'Membre depuis',
-    redeemTitle:'Convertir mes points', redeemBtn:'Convertir maintenant',
-    redeemSub:function(r,e){return fmt(r)+' points = '+fmt(e)+' € de solde';},
-    redeemAvail:function(a){return 'Disponibles : '+fmt(a)+' pts';},
-    redeemNone:function(){return 'Pas assez de points (minimum '+fmt(REDEEM.rate)+' pts).';},
-    redeemNote:'Le solde est ajouté à votre carte en quelques secondes. Cette page se met à jour automatiquement.',
-    codeTitle:'Mon code membre', codeSub:'Présentez-le en caisse pour cumuler des points.',
-    expand:'Agrandir', histTitle:'Historique', tabPoints:'Points', tabCzk:'Solde', empty:'Aucune opération pour le moment.',
-    seeAll:"Tout voir", allRecords:"Tous les enregistrements", allRecordsSub:"Historique complet de votre carte", tabRedeem:"Échanges", back:"Retour", noRedeem:"Aucun échange pour le moment.",
-    modalTitle:'Code membre', modalSub:'Approchez cet écran du lecteur de caisse', close:'Fermer',
-    sync:'Mis à jour', syncing:'Synchronisation…',
-    errBad:"Identifiants ou mot de passe incorrects. S'il s'agit de votre première connexion, utilisez le mot de passe initial fourni en magasin.",
-    errLock:'Trop de tentatives. Réessayez dans quelques minutes.',
-    errNet:'Connexion impossible. Vérifiez votre réseau et réessayez.',
-    errInput:"Saisissez votre numéro de carte, téléphone ou e-mail et votre mot de passe.", errRedeem:'La conversion a échoué. Veuillez réessayer.',
-    errInsuff:'Vous n\'avez pas assez de points.', errMember:'Cette carte n\'est pas active.',
-    pending:'Conversion en cours…', done:'Converti', failed:'Échec de la conversion', pts:'pts',
-    flowConsume:'Achat', flowRedeem:'Conversion en solde', flowAdjust:'Ajustement', flowOpen:'Ouverture de carte',
-    flowRecharge:'Rechargement', flowPay:'Paiement par solde', flowRefill:'Bonus de rechargement', flowSpendBonus:'Bonus d\'achat',
-    noteInsufficient:'Points insuffisants', noteMemberMissing:'Carte introuvable', noteCardMismatch:'La carte ne correspond pas',
-    noteVoid:'Carte inactive', noteBad:'Demande invalide',
-    loginPh: "10000001 · téléphone · e-mail",
-    cpTitle: "Créez votre nouveau mot de passe",
-    cpLead: "C'est votre première connexion avec le mot de passe initial. Créez un nouveau mot de passe que vous seul connaissez.",
-    cpNewLabel: "Nouveau mot de passe",
-    cpConfirmLabel: "Répétez le nouveau mot de passe",
-    cpBtn: "Enregistrer et entrer",
-    cpHint: "6 à 20 caractères. N'utilisez pas le mot de passe initial.",
-    cpMismatch: "Les mots de passe ne correspondent pas.",
-    cpWeak: "Le mot de passe doit contenir 6 à 20 caractères.",
-    cpSame: "Le nouveau mot de passe doit être différent de l'initial.",
-    cpErr: "Enregistrement impossible. Réessayez.",
-    cpBack: "Retour",
-    menuTitle: "Mon compte",
-    menuOverview: "Aperçu",
-    menuRedeem: "Convertir mes points",
-    menuCode: "Mon code membre",
-    menuHistory: "Historique",
-    menuLang: "Langue",
-    menuPwd: "Changer le mot de passe",
-    menuLogout: "Déconnexion",
-    menuClose: "Fermer le menu",
-    menuOpen: "Ouvrir le menu"
+  "fr": {
+    "title": "MERCAMONTIJO · Club de clients",
+    "shareDesc": "Consultez votre solde et vos achats, montrez votre carte digitale et recevez 1 % de retour sur chaque achat.",
+    "club": "Club de clients",
+    "tagline": "Bazar Center · Vente directe",
+    "loginTitle": "Votre carte de fidélité",
+    "loginLead": "Consultez votre solde et votre historique d'achats.",
+    "cardLabel": "Carte, téléphone ou e-mail",
+    "pwdLabel": "Mot de passe",
+    "loginBtn": "Se connecter",
+    "perk1": "1 % de chaque achat revient sur votre solde",
+    "perk2": "Pas de points : le montant est ajouté instantanément",
+    "perk3": "Montrez votre carte digitale en caisse",
+    "loginFoot": "Utilisez votre téléphone, votre carte ou votre e-mail et le mot de passe remis en magasin. À la première connexion, vous compléterez votre inscription et créerez votre mot de passe.",
+    "security": "Connexion sécurisée · Vos données sont protégées",
+    "langTitle": "Langue",
+    "logout": "Déconnexion",
+    "hideInfo": "Masquer",
+    "showInfo": "Afficher",
+    "points": "Points",
+    "balance": "Solde",
+    "availPoints": "Points convertibles",
+    "totalSpent": "Total dépensé",
+    "memberSince": "Membre depuis",
+    "redeemTitle": "Convertir mes points",
+    "redeemBtn": "Convertir maintenant",
+    "redeemNote": "Le solde est ajouté à votre carte en quelques secondes. Cette page se met à jour automatiquement.",
+    "codeTitle": "Mon code membre",
+    "codeSub": "Présentez-le en caisse pour vous identifier.",
+    "expand": "Agrandir",
+    "histTitle": "Historique",
+    "tabPoints": "Points",
+    "tabCzk": "Solde",
+    "empty": "Aucune opération pour le moment.",
+    "seeAll": "Tout voir",
+    "allRecords": "Tous les enregistrements",
+    "allRecordsSub": "Historique complet de votre carte",
+    "tabRedeem": "Échanges",
+    "back": "Retour",
+    "noRedeem": "Aucun échange pour le moment.",
+    "modalTitle": "Code membre",
+    "modalSub": "Approchez cet écran du lecteur de caisse",
+    "close": "Fermer",
+    "sync": "Mis à jour",
+    "syncing": "Synchronisation…",
+    "errBad": "Identifiants ou mot de passe incorrects. S'il s'agit de votre première connexion, utilisez le mot de passe initial fourni en magasin.",
+    "errLock": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "errNet": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+    "errInput": "Saisissez votre numéro de carte, téléphone ou e-mail et votre mot de passe.",
+    "errRedeem": "La conversion a échoué. Veuillez réessayer.",
+    "errInsuff": "Vous n'avez pas assez de points.",
+    "errMember": "Cette carte n'est pas active.",
+    "pending": "Conversion en cours…",
+    "done": "Converti",
+    "failed": "Échec de la conversion",
+    "pts": "pts",
+    "flowConsume": "Achat",
+    "flowRedeem": "Versé au solde",
+    "flowAdjust": "Ajustement",
+    "flowOpen": "Ouverture de carte",
+    "flowRecharge": "Rechargement",
+    "flowPay": "Paiement par solde",
+    "flowRefill": "Bonus de rechargement",
+    "flowSpendBonus": "Cashback sur achat",
+    "noteInsufficient": "Points insuffisants",
+    "noteMemberMissing": "Carte introuvable",
+    "noteCardMismatch": "La carte ne correspond pas",
+    "noteVoid": "Carte inactive",
+    "noteBad": "Demande invalide",
+    "loginPh": "10000001 · téléphone · e-mail",
+    "cpTitle": "Créez votre nouveau mot de passe",
+    "cpLead": "C'est votre première connexion avec le mot de passe initial. Créez un nouveau mot de passe que vous seul connaissez.",
+    "cpNewLabel": "Nouveau mot de passe",
+    "cpConfirmLabel": "Répétez le nouveau mot de passe",
+    "cpBtn": "Enregistrer et entrer",
+    "cpHint": "6 à 20 caractères. N'utilisez pas le mot de passe initial.",
+    "cpMismatch": "Les mots de passe ne correspondent pas.",
+    "cpWeak": "Le mot de passe doit contenir 6 à 20 caractères.",
+    "cpSame": "Le nouveau mot de passe doit être différent de l'initial.",
+    "cpErr": "Enregistrement impossible. Réessayez.",
+    "cpBack": "Retour",
+    "menuTitle": "Mon compte",
+    "menuOverview": "Aperçu",
+    "menuRedeem": "Convertir mes points",
+    "menuCode": "Mon code membre",
+    "menuHistory": "Historique",
+    "menuLang": "Langue",
+    "menuPwd": "Changer le mot de passe",
+    "menuLogout": "Déconnexion",
+    "menuClose": "Fermer le menu",
+    "menuOpen": "Ouvrir le menu",
+    "regTitle": "Finalisez votre inscription",
+    "regLead": "C'est votre première connexion. Complétez vos informations et créez un nouveau mot de passe.",
+    "regName": "Nom complet",
+    "regIdcard": "Pièce d'identité / Passeport",
+    "regPhone": "Téléphone",
+    "regEmail": "Adresse e-mail",
+    "regBtn": "Enregistrer et entrer",
+    "regHint": "Complétez vos informations et créez un mot de passe de 6 à 20 caractères.",
+    "regErrName": "Veuillez saisir votre nom complet.",
+    "regErrId": "Pièce d'identité invalide (4–20 lettres ou chiffres).",
+    "regErrPhone": "Numéro de téléphone invalide (6 à 15 chiffres).",
+    "regErrEmail": "Adresse e-mail invalide.",
+    "regErrPhoneTaken": "Ce numéro est déjà utilisé par un autre compte.",
+    "regErrEmailTaken": "Cet e-mail est déjà utilisé par un autre compte."
   },
-  pt: {
-    title:'MERCAMONTIJO · Clube de Clientes', shareDesc:'Confira seus pontos e saldo, mostre seu cartão digital e troque seus pontos na hora.', club:'Clube de Clientes', tagline:'Bazar Center · Venda direta',
-    loginTitle:'O seu cartão de cliente', loginLead:'Consulte os seus pontos e saldo e troque-os na hora.',
-    cardLabel:"Cartão, telemóvel ou e-mail", pwdLabel:'Palavra-passe', loginBtn:'Entrar',
-    perk1:'1 € em compras = 1 ponto', perk2:'100 pontos = 1 € de saldo', perk3:'Troque os seus pontos na hora',
-    loginFoot:"Use o número do cartão, telemóvel ou e-mail e a palavra-passe recebida na loja. No primeiro início de sessão terá de criar uma nova palavra-passe.",
-    security:'Ligação segura · Os seus dados estão protegidos', langTitle:'Idioma', logout:'Sair', hideInfo:'Ocultar', showInfo:'Mostrar',
-    points:'Pontos', balance:'Saldo', availPoints:'Pontos para troca', totalSpent:'Total gasto', memberSince:'Cliente desde',
-    redeemTitle:'Trocar pontos', redeemBtn:'Trocar agora',
-    redeemSub:function(r,e){return fmt(r)+' pontos = '+fmt(e)+' € de saldo';},
-    redeemAvail:function(a){return 'Disponíveis: '+fmt(a)+' pts';},
-    redeemNone:function(){return 'Pontos insuficientes (mínimo '+fmt(REDEEM.rate)+' pts).';},
-    redeemNote:'O saldo é adicionado ao cartão em segundos. Esta página atualiza-se automaticamente.',
-    codeTitle:'O meu código de cliente', codeSub:'Mostre-o na caixa para acumular pontos.',
-    expand:'Ampliar', histTitle:'Movimentos', tabPoints:'Pontos', tabCzk:'Saldo', empty:'Ainda não há movimentos.',
-    seeAll:"Ver tudo", allRecords:"Todos os registos", allRecordsSub:"Histórico completo do seu cartão", tabRedeem:"Resgates", back:"Voltar", noRedeem:"Ainda não há resgates.",
-    modalTitle:'Código de cliente', modalSub:'Aproxime este ecrã ao leitor da caixa', close:'Fechar',
-    sync:'Atualizado', syncing:'A sincronizar…',
-    errBad:"Dados ou palavra-passe incorretos. Se é a primeira vez, use a palavra-passe inicial recebida na loja.",
-    errLock:'Demasiadas tentativas. Aguarde alguns minutos e tente novamente.',
-    errNet:'Não é possível ligar. Verifique a ligação à internet e tente novamente.',
-    errInput:"Introduza o número do cartão, telemóvel ou e-mail e a palavra-passe.", errRedeem:'Não foi possível trocar. Tente novamente.',
-    errInsuff:'Não tem pontos suficientes.', errMember:'Este cartão não está ativo.',
-    pending:'A processar troca…', done:'Trocado', failed:'Falha na troca', pts:'pts',
-    flowConsume:'Compra', flowRedeem:'Troca para saldo', flowAdjust:'Ajuste', flowOpen:'Abertura de cartão',
-    flowRecharge:'Carregamento', flowPay:'Pagamento com saldo', flowRefill:'Bónus de carregamento', flowSpendBonus:'Bónus de compra',
-    noteInsufficient:'Pontos insuficientes', noteMemberMissing:'Cartão não encontrado', noteCardMismatch:'O cartão não coincide',
-    noteVoid:'Cartão inativo', noteBad:'Pedido inválido',
-    loginPh: "10000001 · telemóvel · e-mail",
-    cpTitle: "Crie a sua nova palavra-passe",
-    cpLead: "É o seu primeiro acesso com a palavra-passe inicial. Crie uma nova palavra-passe que só você conhece.",
-    cpNewLabel: "Nova palavra-passe",
-    cpConfirmLabel: "Repita a nova palavra-passe",
-    cpBtn: "Guardar e entrar",
-    cpHint: "Entre 6 e 20 caracteres. Não use a palavra-passe inicial.",
-    cpMismatch: "As palavras-passe não coincidem.",
-    cpWeak: "A palavra-passe deve ter entre 6 e 20 caracteres.",
-    cpSame: "A nova palavra-passe deve ser diferente da inicial.",
-    cpErr: "Não foi possível guardar. Tente novamente.",
-    cpBack: "Voltar",
-    menuTitle: "A minha conta",
-    menuOverview: "Resumo",
-    menuRedeem: "Trocar pontos",
-    menuCode: "O meu código de cliente",
-    menuHistory: "Movimentos",
-    menuLang: "Idioma",
-    menuPwd: "Alterar palavra-passe",
-    menuLogout: "Terminar sessão",
-    menuClose: "Fechar menu",
-    menuOpen: "Abrir menu"
+  "pt": {
+    "title": "MERCAMONTIJO · Clube de Clientes",
+    "shareDesc": "Consulte o seu saldo e as suas compras, mostre o seu cartão digital e receba 1% de volta em cada compra.",
+    "club": "Clube de Clientes",
+    "tagline": "Bazar Center · Venda direta",
+    "loginTitle": "O seu cartão de cliente",
+    "loginLead": "Consulte o seu saldo e o histórico de compras.",
+    "cardLabel": "Cartão, telemóvel ou e-mail",
+    "pwdLabel": "Palavra-passe",
+    "loginBtn": "Entrar",
+    "perk1": "1% de cada compra volta para o seu saldo",
+    "perk2": "Sem pontos: o valor é adicionado na hora",
+    "perk3": "Mostre o seu cartão digital na caixa",
+    "loginFoot": "Use o telefone, cartão ou e-mail e a palavra-passe que lhe deram na loja. No primeiro acesso irá concluir o registo e criar a sua palavra-passe.",
+    "security": "Ligação segura · Os seus dados estão protegidos",
+    "langTitle": "Idioma",
+    "logout": "Sair",
+    "hideInfo": "Ocultar",
+    "showInfo": "Mostrar",
+    "points": "Pontos",
+    "balance": "Saldo",
+    "availPoints": "Pontos para troca",
+    "totalSpent": "Total gasto",
+    "memberSince": "Cliente desde",
+    "redeemTitle": "Trocar pontos",
+    "redeemBtn": "Trocar agora",
+    "redeemNote": "O saldo é adicionado ao cartão em segundos. Esta página atualiza-se automaticamente.",
+    "codeTitle": "O meu código de cliente",
+    "codeSub": "Mostre-o na caixa para se identificar.",
+    "expand": "Ampliar",
+    "histTitle": "Movimentos",
+    "tabPoints": "Pontos",
+    "tabCzk": "Saldo",
+    "empty": "Ainda não há movimentos.",
+    "seeAll": "Ver tudo",
+    "allRecords": "Todos os registos",
+    "allRecordsSub": "Histórico completo do seu cartão",
+    "tabRedeem": "Resgates",
+    "back": "Voltar",
+    "noRedeem": "Ainda não há resgates.",
+    "modalTitle": "Código de cliente",
+    "modalSub": "Aproxime este ecrã ao leitor da caixa",
+    "close": "Fechar",
+    "sync": "Atualizado",
+    "syncing": "A sincronizar…",
+    "errBad": "Dados ou palavra-passe incorretos. Se é a primeira vez, use a palavra-passe inicial recebida na loja.",
+    "errLock": "Demasiadas tentativas. Aguarde alguns minutos e tente novamente.",
+    "errNet": "Não é possível ligar. Verifique a ligação à internet e tente novamente.",
+    "errInput": "Introduza o número do cartão, telemóvel ou e-mail e a palavra-passe.",
+    "errRedeem": "Não foi possível trocar. Tente novamente.",
+    "errInsuff": "Não tem pontos suficientes.",
+    "errMember": "Este cartão não está ativo.",
+    "pending": "A processar troca…",
+    "done": "Trocado",
+    "failed": "Falha na troca",
+    "pts": "pts",
+    "flowConsume": "Compra",
+    "flowRedeem": "Passado para o saldo",
+    "flowAdjust": "Ajuste",
+    "flowOpen": "Abertura de cartão",
+    "flowRecharge": "Carregamento",
+    "flowPay": "Pagamento com saldo",
+    "flowRefill": "Bónus de carregamento",
+    "flowSpendBonus": "Cashback nas compras",
+    "noteInsufficient": "Pontos insuficientes",
+    "noteMemberMissing": "Cartão não encontrado",
+    "noteCardMismatch": "O cartão não coincide",
+    "noteVoid": "Cartão inativo",
+    "noteBad": "Pedido inválido",
+    "loginPh": "10000001 · telemóvel · e-mail",
+    "cpTitle": "Crie a sua nova palavra-passe",
+    "cpLead": "É o seu primeiro acesso com a palavra-passe inicial. Crie uma nova palavra-passe que só você conhece.",
+    "cpNewLabel": "Nova palavra-passe",
+    "cpConfirmLabel": "Repita a nova palavra-passe",
+    "cpBtn": "Guardar e entrar",
+    "cpHint": "Entre 6 e 20 caracteres. Não use a palavra-passe inicial.",
+    "cpMismatch": "As palavras-passe não coincidem.",
+    "cpWeak": "A palavra-passe deve ter entre 6 e 20 caracteres.",
+    "cpSame": "A nova palavra-passe deve ser diferente da inicial.",
+    "cpErr": "Não foi possível guardar. Tente novamente.",
+    "cpBack": "Voltar",
+    "menuTitle": "A minha conta",
+    "menuOverview": "Resumo",
+    "menuRedeem": "Trocar pontos",
+    "menuCode": "O meu código de cliente",
+    "menuHistory": "Movimentos",
+    "menuLang": "Idioma",
+    "menuPwd": "Alterar palavra-passe",
+    "menuLogout": "Terminar sessão",
+    "menuClose": "Fechar menu",
+    "menuOpen": "Abrir menu",
+    "regTitle": "Conclua o seu registo",
+    "regLead": "É o seu primeiro acesso. Preencha os seus dados e crie uma nova palavra-passe.",
+    "regName": "Nome completo",
+    "regIdcard": "Documento de identidade / Passaporte",
+    "regPhone": "Telefone",
+    "regEmail": "Endereço de e-mail",
+    "regBtn": "Guardar e entrar",
+    "regHint": "Preencha os seus dados e crie uma palavra-passe de 6 a 20 caracteres.",
+    "regErrName": "Introduza o seu nome completo.",
+    "regErrId": "Documento inválido (4–20 letras ou números).",
+    "regErrPhone": "Telefone inválido (6–15 dígitos).",
+    "regErrEmail": "Endereço de e-mail inválido.",
+    "regErrPhoneTaken": "Este telefone já está registado noutra conta.",
+    "regErrEmailTaken": "Este e-mail já está registado noutra conta."
   },
-  ro: {
-    title:'MERCAMONTIJO · Clubul clienților', shareDesc:'Vezi punctele și soldul, afișează cardul digital și răscumpără punctele instant.', club:'Clubul clienților', tagline:'Bazar Center · Vânzare directă',
-    loginTitle:'Cardul tău de client', loginLead:'Vezi punctele și soldul și transformă-le instant.',
-    cardLabel:"Card, telefon sau e-mail", pwdLabel:'Parolă', loginBtn:'Intră',
-    perk1:'1 € cumpărături = 1 punct', perk2:'100 puncte = 1 € sold', perk3:'Transformă punctele singur, instant',
-    loginFoot:"Folosește numărul cardului, telefonul sau e-mailul și parola primită în magazin. La prima autentificare va trebui să creezi o parolă nouă.",
-    security:'Conexiune securizată · Datele tale sunt protejate', langTitle:'Limbă', logout:'Ieși', hideInfo:'Ascunde', showInfo:'Afișează',
-    points:'Puncte', balance:'Sold', availPoints:'Puncte de transformat', totalSpent:'Total cheltuit', memberSince:'Client din',
-    redeemTitle:'Transformă puncte', redeemBtn:'Transformă acum',
-    redeemSub:function(r,e){return fmt(r)+' puncte = '+fmt(e)+' € sold';},
-    redeemAvail:function(a){return 'Disponibile: '+fmt(a)+' pct';},
-    redeemNone:function(){return 'Puncte insuficiente (minim '+fmt(REDEEM.rate)+' pct).';},
-    redeemNote:'Soldul se adaugă pe card în câteva secunde. Pagina se actualizează automat.',
-    codeTitle:'Codul meu de client', codeSub:'Arată-l la casă pentru a acumula puncte.',
-    expand:'Mărește', histTitle:'Mișcări', tabPoints:'Puncte', tabCzk:'Sold', empty:'Încă nu există mișcări.',
-    seeAll:"Vezi tot", allRecords:"Toate înregistrările", allRecordsSub:"Istoricul complet al cardului tău", tabRedeem:"Răscumpărări", back:"Înapoi", noRedeem:"Încă nu există răscumpărări.",
-    modalTitle:'Cod client', modalSub:'Apropie ecranul de scannerul de la casă', close:'Închide',
-    sync:'Actualizat', syncing:'Se sincronizează…',
-    errBad:"Date sau parolă incorecte. Dacă este prima dată, folosește parola inițială primită în magazin.",
-    errLock:'Prea multe încercări. Așteaptă câteva minute și încearcă din nou.',
-    errNet:'Nu se poate conecta. Verifică internetul și încearcă din nou.',
-    errInput:"Introdu numărul cardului, telefonul sau e-mailul și parola.", errRedeem:'Nu s-a putut transforma. Încearcă din nou.',
-    errInsuff:'Nu ai suficiente puncte.', errMember:'Acest card nu este activ.',
-    pending:'Se procesează…', done:'Transformate', failed:'Transformare eșuată', pts:'pct',
-    flowConsume:'Cumpărare', flowRedeem:'Transformare în sold', flowAdjust:'Ajustare', flowOpen:'Deschidere card',
-    flowRecharge:'Reîncărcare', flowPay:'Plată din sold', flowRefill:'Bonus reîncărcare', flowSpendBonus:'Bonus cumpărare',
-    noteInsufficient:'Puncte insuficiente', noteMemberMissing:'Card negăsit', noteCardMismatch:'Cardul nu corespunde',
-    noteVoid:'Card inactiv', noteBad:'Cerere nevalidă',
-    loginPh: "10000001 · telefon · e-mail",
-    cpTitle: "Creează-ți parola nouă",
-    cpLead: "Acesta este primul tău acces cu parola inițială. Creează o parolă nouă pe care o știi doar tu.",
-    cpNewLabel: "Parola nouă",
-    cpConfirmLabel: "Repetă parola nouă",
-    cpBtn: "Salvează și intră",
-    cpHint: "Între 6 și 20 de caractere. Nu folosi parola inițială.",
-    cpMismatch: "Parolele nu coincid.",
-    cpWeak: "Parola trebuie să aibă între 6 și 20 de caractere.",
-    cpSame: "Parola nouă trebuie să fie diferită de cea inițială.",
-    cpErr: "Nu s-a putut salva. Încearcă din nou.",
-    cpBack: "Înapoi",
-    menuTitle: "Contul meu",
-    menuOverview: "Sumar",
-    menuRedeem: "Transformă puncte",
-    menuCode: "Codul meu de client",
-    menuHistory: "Mișcări",
-    menuLang: "Limbă",
-    menuPwd: "Schimbă parola",
-    menuLogout: "Deconectare",
-    menuClose: "Închide meniul",
-    menuOpen: "Deschide meniul"
+  "ro": {
+    "title": "MERCAMONTIJO · Clubul clienților",
+    "shareDesc": "Consultă soldul și cumpărăturile, arată cardul digital și primești 1% înapoi la fiecare achiziție.",
+    "club": "Clubul clienților",
+    "tagline": "Bazar Center · Vânzare directă",
+    "loginTitle": "Cardul tău de client",
+    "loginLead": "Consultă soldul și istoricul cumpărăturilor.",
+    "cardLabel": "Card, telefon sau e-mail",
+    "pwdLabel": "Parolă",
+    "loginBtn": "Intră",
+    "perk1": "1% din fiecare cumpărătură revine în soldul tău",
+    "perk2": "Fără puncte: suma se adaugă instantaneu",
+    "perk3": "Arată cardul digital la casă",
+    "loginFoot": "Folosește telefonul, cardul sau e-mailul și parola primită în magazin. La prima autentificare vei finaliza înregistrarea și îți vei crea parola.",
+    "security": "Conexiune securizată · Datele tale sunt protejate",
+    "langTitle": "Limbă",
+    "logout": "Ieși",
+    "hideInfo": "Ascunde",
+    "showInfo": "Afișează",
+    "points": "Puncte",
+    "balance": "Sold",
+    "availPoints": "Puncte de transformat",
+    "totalSpent": "Total cheltuit",
+    "memberSince": "Client din",
+    "redeemTitle": "Transformă puncte",
+    "redeemBtn": "Transformă acum",
+    "redeemNote": "Soldul se adaugă pe card în câteva secunde. Pagina se actualizează automat.",
+    "codeTitle": "Codul meu de client",
+    "codeSub": "Arată-l la casă pentru a te identifica.",
+    "expand": "Mărește",
+    "histTitle": "Mișcări",
+    "tabPoints": "Puncte",
+    "tabCzk": "Sold",
+    "empty": "Încă nu există mișcări.",
+    "seeAll": "Vezi tot",
+    "allRecords": "Toate înregistrările",
+    "allRecordsSub": "Istoricul complet al cardului tău",
+    "tabRedeem": "Răscumpărări",
+    "back": "Înapoi",
+    "noRedeem": "Încă nu există răscumpărări.",
+    "modalTitle": "Cod client",
+    "modalSub": "Apropie ecranul de scannerul de la casă",
+    "close": "Închide",
+    "sync": "Actualizat",
+    "syncing": "Se sincronizează…",
+    "errBad": "Date sau parolă incorecte. Dacă este prima dată, folosește parola inițială primită în magazin.",
+    "errLock": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+    "errNet": "Nu se poate conecta. Verifică internetul și încearcă din nou.",
+    "errInput": "Introdu numărul cardului, telefonul sau e-mailul și parola.",
+    "errRedeem": "Nu s-a putut transforma. Încearcă din nou.",
+    "errInsuff": "Nu ai suficiente puncte.",
+    "errMember": "Acest card nu este activ.",
+    "pending": "Se procesează…",
+    "done": "Transformate",
+    "failed": "Transformare eșuată",
+    "pts": "pct",
+    "flowConsume": "Cumpărare",
+    "flowRedeem": "Transferat în sold",
+    "flowAdjust": "Ajustare",
+    "flowOpen": "Deschidere card",
+    "flowRecharge": "Reîncărcare",
+    "flowPay": "Plată din sold",
+    "flowRefill": "Bonus reîncărcare",
+    "flowSpendBonus": "Cashback la cumpărături",
+    "noteInsufficient": "Puncte insuficiente",
+    "noteMemberMissing": "Card negăsit",
+    "noteCardMismatch": "Cardul nu corespunde",
+    "noteVoid": "Card inactiv",
+    "noteBad": "Cerere nevalidă",
+    "loginPh": "10000001 · telefon · e-mail",
+    "cpTitle": "Creează-ți parola nouă",
+    "cpLead": "Acesta este primul tău acces cu parola inițială. Creează o parolă nouă pe care o știi doar tu.",
+    "cpNewLabel": "Parola nouă",
+    "cpConfirmLabel": "Repetă parola nouă",
+    "cpBtn": "Salvează și intră",
+    "cpHint": "Între 6 și 20 de caractere. Nu folosi parola inițială.",
+    "cpMismatch": "Parolele nu coincid.",
+    "cpWeak": "Parola trebuie să aibă între 6 și 20 de caractere.",
+    "cpSame": "Parola nouă trebuie să fie diferită de cea inițială.",
+    "cpErr": "Nu s-a putut salva. Încearcă din nou.",
+    "cpBack": "Înapoi",
+    "menuTitle": "Contul meu",
+    "menuOverview": "Sumar",
+    "menuRedeem": "Transformă puncte",
+    "menuCode": "Codul meu de client",
+    "menuHistory": "Mișcări",
+    "menuLang": "Limbă",
+    "menuPwd": "Schimbă parola",
+    "menuLogout": "Deconectare",
+    "menuClose": "Închide meniul",
+    "menuOpen": "Deschide meniul",
+    "regTitle": "Finalizează înregistrarea",
+    "regLead": "Este prima ta autentificare. Completează-ți datele și creează o parolă nouă.",
+    "regName": "Nume complet",
+    "regIdcard": "Act de identitate / Pașaport",
+    "regPhone": "Telefon",
+    "regEmail": "Adresă de e-mail",
+    "regBtn": "Salvează și intră",
+    "regHint": "Completează datele și creează o parolă de 6–20 caractere.",
+    "regErrName": "Introdu numele complet.",
+    "regErrId": "Act de identitate invalid (4–20 litere sau cifre).",
+    "regErrPhone": "Număr de telefon invalid (6–15 cifre).",
+    "regErrEmail": "Adresă de e-mail invalidă.",
+    "regErrPhoneTaken": "Acest număr de telefon este deja înregistrat pe alt cont.",
+    "regErrEmailTaken": "Acest e-mail este deja înregistrat pe alt cont."
   },
-  ru: {
-    title:'MERCAMONTIJO · Клуб клиентов', shareDesc:'Проверяйте баллы и баланс, показывайте цифровую карту и обменивайте баллы мгновенно.', club:'Клуб клиентов', tagline:'Базар-центр · Прямые продажи',
-    loginTitle:'Ваша карта клиента', loginLead:'Смотрите баллы и баланс и обменивайте их мгновенно.',
-    cardLabel:"Карта, телефон или e-mail", pwdLabel:'Пароль', loginBtn:'Войти',
-    perk1:'1 € покупок = 1 балл', perk2:'100 баллов = 1 € на балансе', perk3:'Обменивайте баллы сами, мгновенно',
-    loginFoot:"Используйте номер карты, телефон или e-mail и пароль, выданный в магазине. При первом входе нужно будет создать новый пароль.",
-    security:'Защищённое соединение · Ваши данные под защитой', langTitle:'Язык', logout:'Выйти', hideInfo:'Скрыть', showInfo:'Показать',
-    points:'Баллы', balance:'Баланс', availPoints:'Доступно баллов', totalSpent:'Всего покупок', memberSince:'Клиент с',
-    redeemTitle:'Обменять баллы', redeemBtn:'Обменять',
-    redeemSub:function(r,e){return fmt(r)+' баллов = '+fmt(e)+' € на баланс';},
-    redeemAvail:function(a){return 'Доступно: '+fmt(a)+' б.';},
-    redeemNone:function(){return 'Недостаточно баллов (минимум '+fmt(REDEEM.rate)+').';},
-    redeemNote:'Баланс зачислится на карту за несколько секунд. Страница обновляется автоматически.',
-    codeTitle:'Мой код клиента', codeSub:'Покажите его на кассе, чтобы получить баллы.',
-    expand:'Увеличить', histTitle:'История', tabPoints:'Баллы', tabCzk:'Баланс', empty:'Пока нет операций.',
-    seeAll:"Показать все", allRecords:"Все записи", allRecordsSub:"Полная история вашей карты", tabRedeem:"Списания", back:"Назад", noRedeem:"Пока нет списаний.",
-    modalTitle:'Код клиента', modalSub:'Поднесите экран к сканеру на кассе', close:'Закрыть',
-    sync:'Обновлено', syncing:'Синхронизация…',
-    errBad:"Неверные данные или пароль. Если вы входите впервые, используйте начальный пароль, выданный в магазине.",
-    errLock:'Слишком много попыток. Подождите несколько минут и попробуйте снова.',
-    errNet:'Нет соединения. Проверьте интернет и попробуйте снова.',
-    errInput:"Введите номер карты, телефон или e-mail и пароль.", errRedeem:'Не удалось обменять. Попробуйте снова.',
-    errInsuff:'Недостаточно баллов.', errMember:'Эта карта неактивна.',
-    pending:'Обработка обмена…', done:'Обменено', failed:'Обмен не выполнен', pts:'б.',
-    flowConsume:'Покупка', flowRedeem:'Обмен на баланс', flowAdjust:'Корректировка', flowOpen:'Открытие карты',
-    flowRecharge:'Пополнение', flowPay:'Оплата с баланса', flowRefill:'Бонус за пополнение', flowSpendBonus:'Бонус за покупку',
-    noteInsufficient:'Недостаточно баллов', noteMemberMissing:'Карта не найдена', noteCardMismatch:'Карта не совпадает',
-    noteVoid:'Карта неактивна', noteBad:'Неверный запрос',
-    loginPh: "10000001 · телефон · e-mail",
-    cpTitle: "Создайте новый пароль",
-    cpLead: "Это первый вход с начальным паролем. Создайте новый пароль, который знаете только вы.",
-    cpNewLabel: "Новый пароль",
-    cpConfirmLabel: "Повторите новый пароль",
-    cpBtn: "Сохранить и войти",
-    cpHint: "От 6 до 20 символов. Не используйте начальный пароль.",
-    cpMismatch: "Пароли не совпадают.",
-    cpWeak: "Пароль должен быть от 6 до 20 символов.",
-    cpSame: "Новый пароль должен отличаться от начального.",
-    cpErr: "Не удалось сохранить. Попробуйте снова.",
-    cpBack: "Назад",
-    menuTitle: "Мой аккаунт",
-    menuOverview: "Обзор",
-    menuRedeem: "Обменять баллы",
-    menuCode: "Мой код клиента",
-    menuHistory: "История",
-    menuLang: "Язык",
-    menuPwd: "Сменить пароль",
-    menuLogout: "Выйти",
-    menuClose: "Закрыть меню",
-    menuOpen: "Открыть меню"
+  "ru": {
+    "title": "MERCAMONTIJO · Клуб клиентов",
+    "shareDesc": "Проверяйте баланс и покупки, показывайте цифровую карту и получайте 1% возврата с каждой покупки.",
+    "club": "Клуб клиентов",
+    "tagline": "Базар-центр · Прямые продажи",
+    "loginTitle": "Ваша карта клиента",
+    "loginLead": "Проверяйте баланс и историю покупок.",
+    "cardLabel": "Карта, телефон или e-mail",
+    "pwdLabel": "Пароль",
+    "loginBtn": "Войти",
+    "perk1": "1% с каждой покупки возвращается на баланс",
+    "perk2": "Без баллов: сумма зачисляется сразу",
+    "perk3": "Покажите цифровую карту на кассе",
+    "loginFoot": "Используйте телефон, карту или почту и пароль, выданный в магазине. При первом входе нужно завершить регистрацию и создать свой пароль.",
+    "security": "Защищённое соединение · Ваши данные под защитой",
+    "langTitle": "Язык",
+    "logout": "Выйти",
+    "hideInfo": "Скрыть",
+    "showInfo": "Показать",
+    "points": "Баллы",
+    "balance": "Баланс",
+    "availPoints": "Доступно баллов",
+    "totalSpent": "Всего покупок",
+    "memberSince": "Клиент с",
+    "redeemTitle": "Обменять баллы",
+    "redeemBtn": "Обменять",
+    "redeemNote": "Баланс зачислится на карту за несколько секунд. Страница обновляется автоматически.",
+    "codeTitle": "Мой код клиента",
+    "codeSub": "Покажите его на кассе, чтобы подтвердить личность.",
+    "expand": "Увеличить",
+    "histTitle": "История",
+    "tabPoints": "Баллы",
+    "tabCzk": "Баланс",
+    "empty": "Пока нет операций.",
+    "seeAll": "Показать все",
+    "allRecords": "Все записи",
+    "allRecordsSub": "Полная история вашей карты",
+    "tabRedeem": "Списания",
+    "back": "Назад",
+    "noRedeem": "Пока нет списаний.",
+    "modalTitle": "Код клиента",
+    "modalSub": "Поднесите экран к сканеру на кассе",
+    "close": "Закрыть",
+    "sync": "Обновлено",
+    "syncing": "Синхронизация…",
+    "errBad": "Неверные данные или пароль. Если вы входите впервые, используйте начальный пароль, выданный в магазине.",
+    "errLock": "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
+    "errNet": "Нет соединения. Проверьте интернет и попробуйте снова.",
+    "errInput": "Введите номер карты, телефон или e-mail и пароль.",
+    "errRedeem": "Не удалось обменять. Попробуйте снова.",
+    "errInsuff": "Недостаточно баллов.",
+    "errMember": "Эта карта неактивна.",
+    "pending": "Обработка обмена…",
+    "done": "Обменено",
+    "failed": "Обмен не выполнен",
+    "pts": "б.",
+    "flowConsume": "Покупка",
+    "flowRedeem": "Переведено на баланс",
+    "flowAdjust": "Корректировка",
+    "flowOpen": "Открытие карты",
+    "flowRecharge": "Пополнение",
+    "flowPay": "Оплата с баланса",
+    "flowRefill": "Бонус за пополнение",
+    "flowSpendBonus": "Кэшбэк за покупку",
+    "noteInsufficient": "Недостаточно баллов",
+    "noteMemberMissing": "Карта не найдена",
+    "noteCardMismatch": "Карта не совпадает",
+    "noteVoid": "Карта неактивна",
+    "noteBad": "Неверный запрос",
+    "loginPh": "10000001 · телефон · e-mail",
+    "cpTitle": "Создайте новый пароль",
+    "cpLead": "Это первый вход с начальным паролем. Создайте новый пароль, который знаете только вы.",
+    "cpNewLabel": "Новый пароль",
+    "cpConfirmLabel": "Повторите новый пароль",
+    "cpBtn": "Сохранить и войти",
+    "cpHint": "От 6 до 20 символов. Не используйте начальный пароль.",
+    "cpMismatch": "Пароли не совпадают.",
+    "cpWeak": "Пароль должен быть от 6 до 20 символов.",
+    "cpSame": "Новый пароль должен отличаться от начального.",
+    "cpErr": "Не удалось сохранить. Попробуйте снова.",
+    "cpBack": "Назад",
+    "menuTitle": "Мой аккаунт",
+    "menuOverview": "Обзор",
+    "menuRedeem": "Обменять баллы",
+    "menuCode": "Мой код клиента",
+    "menuHistory": "История",
+    "menuLang": "Язык",
+    "menuPwd": "Сменить пароль",
+    "menuLogout": "Выйти",
+    "menuClose": "Закрыть меню",
+    "menuOpen": "Открыть меню",
+    "regTitle": "Завершите регистрацию",
+    "regLead": "Это ваш первый вход. Заполните данные и придумайте новый пароль.",
+    "regName": "Имя и фамилия",
+    "regIdcard": "Удостоверение личности / Паспорт",
+    "regPhone": "Телефон",
+    "regEmail": "Электронная почта",
+    "regBtn": "Сохранить и войти",
+    "regHint": "Заполните данные и создайте пароль из 6–20 символов.",
+    "regErrName": "Укажите имя и фамилию.",
+    "regErrId": "Неверный документ (4–20 букв или цифр).",
+    "regErrPhone": "Неверный номер телефона (6–15 цифр).",
+    "regErrEmail": "Неверный адрес электронной почты.",
+    "regErrPhoneTaken": "Этот номер уже зарегистрирован на другом аккаунте.",
+    "regErrEmailTaken": "Эта почта уже зарегистрирована на другом аккаунте."
   }
 };
 
-var state = {lang:'es', token:'', me:null, blocks:1, tab:'points', histTab:'points', busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false};
+var state = {lang:'es', token:'', me:null, busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false, cpMode:'change'};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
 
@@ -1456,9 +2002,7 @@ function applyI18n(){
   var mb = $('menuBtn'); if(mb) mb.setAttribute('aria-label', T('menuOpen'));
   var hbk = $('histBack'); if(hbk) hbk.setAttribute('aria-label', T('back'));
   var dx = $('drawerClose'); if(dx) dx.setAttribute('aria-label', T('menuClose'));
-  $('redeemSub').textContent = T('redeemSub')(REDEEM.rate, REDEEM.eur);
   if(!state.loginBusy) $('loginBtn').textContent = T('loginBtn');
-  if(!state.cpBusy) $('cpBtn').textContent = T('cpBtn');
   applyCpTexts();
   if(state.me) renderAll();
 }
@@ -1490,7 +2034,7 @@ function setLang(code){
   closeLang();
   applyI18n();
   $('loginMsg').textContent = '';
-  if(state.me){ renderFlows(); renderRedeem(); renderReqs(); }
+  if(state.me){ renderAll(); }
 }
 function api(path, opts){
   opts = opts || {};
@@ -1530,25 +2074,61 @@ function showDash(){
   window.scrollTo(0,0);
 }
 function applyCpTexts(){
-  var must = !!state.mustChange;
-  $('cpTitleEl').textContent = must ? T('cpTitle') : T('menuPwd');
-  $('cpLeadEl').classList.toggle('hidden', !must);
+  var reg = state.cpMode === 'register';
+  $('cpTitleEl').textContent = reg ? T('regTitle') : T('menuPwd');
+  $('cpLeadEl').textContent = reg ? T('regLead') : T('cpLead');
+  $('cpLeadEl').classList.toggle('hidden', !reg);
+  var pf = $('cpProfileFields');
+  if(pf){
+    pf.classList.toggle('hidden', !reg);
+    var ins = pf.querySelectorAll('input');
+    for(var ii=0; ii<ins.length; ii++) ins[ii].disabled = !reg;
+  }
+  var h = $('cpHint');
+  if(h){ var hk = reg ? 'regHint' : 'cpHint'; h.textContent = T(hk); h.setAttribute('data-i18n', hk); }
+  var btn = $('cpBtn');
+  if(btn && !state.cpBusy) btn.textContent = reg ? T('regBtn') : T('cpBtn');
   var ex = $('cpExit');
-  if(ex){ var sp = ex.querySelector('span'); if(sp) sp.textContent = must ? T('menuLogout') : T('cpBack'); }
+  if(ex){ var sp = ex.querySelector('span'); if(sp) sp.textContent = T('menuLogout'); }
 }
 function showChangePwd(must){
-  state.mustChange = !!must;
+  state.cpMode = 'change'; state.mustChange = !!must;
   $('loginView').classList.add('hidden');
   $('dashView').classList.add('hidden');
   $('histView').classList.add('hidden');
   $('cpView').classList.remove('hidden');
-  closeMenu();
-  stopTimer();
+  closeMenu(); stopTimer();
   try{ $('cpNew').value=''; $('cpConfirm').value=''; }catch(e){}
   var msg = $('cpMsg'); if(msg){ msg.textContent=''; msg.className='msg'; }
   applyCpTexts();
   window.scrollTo(0,0);
   try{ $('cpNew').focus(); }catch(e){}
+}
+function showRegister(profile){
+  profile = profile || {};
+  state.cpMode = 'register'; state.mustChange = true;
+  $('loginView').classList.add('hidden');
+  $('dashView').classList.add('hidden');
+  $('histView').classList.add('hidden');
+  $('cpView').classList.remove('hidden');
+  closeMenu(); stopTimer();
+  function setv(id, v){ var el = $(id); if(el) el.value = v || ''; }
+  setv('cpName', profile.name); setv('cpIdcard', profile.idcard);
+  setv('cpPhone', profile.phone); setv('cpEmail', profile.email);
+  try{ $('cpNew').value=''; $('cpConfirm').value=''; }catch(e){}
+  var msg = $('cpMsg'); if(msg){ msg.textContent=''; msg.className='msg'; }
+  applyCpTexts();
+  window.scrollTo(0,0);
+  try{ (profile.name ? $('cpNew') : $('cpName')).focus(); }catch(e){}
+}
+function loadRegisterInfo(){
+  api('/api/register_info').then(function(j){
+    state.mustChange = true;
+    showRegister(j.profile || {});
+  }).catch(function(err){
+    if(err && err.status === 401){ showLogin(); setLoginMsg(T('errBad')); }
+    else { setLoginMsg(T('errNet')); }
+  });
 }
 function openMenu(){
   var d = $('drawer'); if(!d) return;
@@ -1567,14 +2147,14 @@ function closeMenu(){
 function goPanel(idx){
   closeMenu();
   if(idx === 'top'){ window.scrollTo({top:0, behavior:'smooth'}); return; }
-  if(String(idx) === '2'){ showHist('points'); return; }
+  if(String(idx) === 'hist'){ showHist(); return; }
   var n = parseInt(idx, 10);
   var ps = document.querySelectorAll('#dashView .panel');
   var el = ps[n];
   if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.scrollIntoView(); } }
 }
 function doLogout(){
-  state.token = ''; state.me = null; state.mustChange = false;
+  state.token = ''; state.me = null; state.mustChange = false; state.cpMode = 'change';
   stopTimer(); closeMenu();
   try{ localStorage.removeItem('mm_vip_token'); }catch(e){}
   api('/api/logout', {method:'POST', body:{}}).catch(function(){});
@@ -1583,17 +2163,32 @@ function doLogout(){
 function changePwd(e){
   if(e) e.preventDefault();
   if(state.cpBusy) return;
+  var reg = state.cpMode === 'register';
+  var msg = $('cpMsg');
   var np = ($('cpNew').value || '').trim();
   var cf = ($('cpConfirm').value || '').trim();
-  var msg = $('cpMsg');
+  var body = {};
+  if(reg){
+    var name = ($('cpName').value || '').trim();
+    var idcard = ($('cpIdcard').value || '').trim().toUpperCase();
+    var phone = ($('cpPhone').value || '').trim();
+    var email = ($('cpEmail').value || '').trim().toLowerCase();
+    if(!name){ msg.className = 'msg'; msg.textContent = T('regErrName'); return; }
+    if(!/^[0-9A-Za-z-]{4,20}$/.test(idcard)){ msg.className = 'msg'; msg.textContent = T('regErrId'); return; }
+    var digits = phone.replace(/\D/g, '');
+    if(digits.length < 6 || digits.length > 15){ msg.className = 'msg'; msg.textContent = T('regErrPhone'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className = 'msg'; msg.textContent = T('regErrEmail'); return; }
+    body = {name:name, idcard:idcard, phone:phone, email:email};
+  }
   if(np.length < 6 || np.length > 20){ msg.className = 'msg'; msg.textContent = T('cpWeak'); return; }
   if(np !== cf){ msg.className = 'msg'; msg.textContent = T('cpMismatch'); return; }
+  body.new_password = np;
   var btn = $('cpBtn'); state.cpBusy = true; btn.disabled = true; btn.textContent = T('syncing');
   msg.textContent = '';
-  api('/api/change_password', {method:'POST', body:{new_password: np}})
+  api(reg ? '/api/register' : '/api/change_password', {method:'POST', body: body})
     .then(function(j){
-      state.mustChange = false;
-      state.me = j.me || null; state.blocks = 1; state.lastSync = Date.now();
+      state.mustChange = false; state.cpMode = 'change';
+      state.me = j.me || null; state.lastSync = Date.now();
       if(state.me){ showDash(); renderAll(); schedule(8000); }
       else {
         api('/api/me').then(function(j2){ state.me = j2; showDash(); renderAll(); schedule(8000); })
@@ -1603,10 +2198,16 @@ function changePwd(e){
     .catch(function(err){
       if(err.code === 'weak_password') msg.textContent = T('cpWeak');
       else if(err.code === 'same_password') msg.textContent = T('cpSame');
+      else if(err.code === 'bad_name') msg.textContent = T('regErrName');
+      else if(err.code === 'bad_idcard') msg.textContent = T('regErrId');
+      else if(err.code === 'bad_phone') msg.textContent = T('regErrPhone');
+      else if(err.code === 'bad_email') msg.textContent = T('regErrEmail');
+      else if(err.code === 'phone_taken') msg.textContent = T('regErrPhoneTaken');
+      else if(err.code === 'email_taken') msg.textContent = T('regErrEmailTaken');
       else if(err.status === 401){ showLogin(); setLoginMsg(T('errBad')); return; }
       else msg.textContent = T('cpErr');
     })
-    .then(function(){ state.cpBusy = false; btn.disabled = false; btn.textContent = T('cpBtn'); });
+    .then(function(){ state.cpBusy = false; btn.disabled = false; applyCpTexts(); });
 }
 function stopTimer(){ if(state.timer){ clearTimeout(state.timer); state.timer = null; } }
 function schedule(ms){
@@ -1626,7 +2227,7 @@ function login(e){
       state.token = j.token;
       try{ localStorage.setItem('mm_vip_token', j.token); localStorage.removeItem('cj_vip_token'); }catch(e){}
       state.me = j.me || null; state.blocks = 1;
-      if(j.must_change){ showChangePwd(true); return; }
+      if(j.must_change){ loadRegisterInfo(); return; }
       showDash(); state.lastSync = Date.now(); renderAll();
       schedule(8000);
     })
@@ -1646,23 +2247,20 @@ function refreshMe(silent){
   api('/api/me').then(function(j){
     state.me = j; state.lastSync = Date.now();
     renderAll();
-    var hasPending = (j.redeems || []).some(function(r){return r.status === 'pending';});
-    schedule(hasPending ? 2500 : 8000);
+    schedule(8000);
   }).catch(function(err){
     if(err.status === 401){ showLogin(); setLoginMsg(T('errBad')); }
-    else if(err.code === 'must_change_password'){ showChangePwd(true); }
+    else if(err.code === 'must_change_password'){ loadRegisterInfo(); }
     else { $('syncPillTxt').textContent = T('errNet'); schedule(8000); }
   }).then(function(){ state.busy = false; });
 }
 function renderAll(){
   if(!state.me) return;
   var m = state.me.member || {};
-  REDEEM = state.me.redeem || REDEEM;
   var hid = !!state.hidden;
   var card = m.card || '';
   $('mcName').textContent = hid ? '••••' : (m.name || '—');
   $('mcCard').textContent = hid ? '•••• ••••' : card.replace(/(\d{4})(?=\d)/g, '$1 ');
-  $('mcPoints').textContent = hid ? '••' : fmt(m.points);
   $('mcBalance').textContent = hid ? '••••' : money(m.balance);
   var cardEl = document.querySelector('.member-card'); if(cardEl) cardEl.classList.toggle('masked', hid);
   var hb = $('mcHideBtn');
@@ -1672,22 +2270,20 @@ function renderAll(){
     hb.setAttribute('aria-label', hid ? T('showInfo') : T('hideInfo'));
     var hl = hb.querySelector('span'); if(hl) hl.textContent = hid ? T('showInfo') : T('hideInfo');
   }
-  $('stAvail').textContent = fmt(state.me.available_points);
+  $('stBalance').textContent = money(m.balance);
   $('stSpent').textContent = money(m.spent);
   $('stSince').textContent = (m.created || '').slice(0,10) || '—';
   $('codeNum').textContent = hid ? '•••• ••••' : card;
   $('modalNum').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
   $('modalName').textContent = m.name || '';
-  var dn = $('daName'), dc = $('daCard'), dp = $('daPoints'), db = $('daBalance'), av = $('daAvatar');
+  var dn = $('daName'), dc = $('daCard'), db = $('daBalance'), ds = $('daSpent'), av = $('daAvatar');
   if(dn) dn.textContent = hid ? '••••' : (m.name || '—');
   if(dc) dc.textContent = hid ? '•••• ••••' : card.replace(/(\d{4})(?=\d)/g, '$1 ');
-  if(dp) dp.textContent = hid ? '••' : fmt(m.points);
   if(db) db.textContent = hid ? '••••' : money(m.balance);
+  if(ds) ds.textContent = hid ? '••••' : money(m.spent);
   if(av) av.textContent = String((m.name || 'M').trim().charAt(0) || 'M').toUpperCase();
   drawBarcode(card);
-  renderRedeem();
   renderFlows();
-  renderReqs();
   renderHist();
   var d = new Date(state.lastSync || Date.now());
   $('syncTxt').textContent = T('sync') + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
@@ -1713,95 +2309,17 @@ function drawBarcode(card){
     background:'#ffffff', lineColor:'#14230b'});
 }
 
-function maxBlocks(){
-  if(!state.me) return 0;
-  return Math.floor(Number(state.me.available_points || 0) / REDEEM.rate + 1e-9);
-}
-function renderRedeem(){
-  if(!state.me) return;
-  var maxB = maxBlocks();
-  if(state.blocks > maxB) state.blocks = Math.max(1, maxB);
-  if(state.blocks < 1) state.blocks = 1;
-  var can = maxB >= 1;
-  var pts = state.blocks * REDEEM.rate;
-  var eur = state.blocks * REDEEM.eur;
-  $('redeemPts').textContent = fmt(pts) + ' ' + T('pts') + ' → ' + money(eur) + ' €';
-  $('redeemAvail').textContent = T('redeemAvail')(state.me.available_points);
-  $('minusBtn').disabled = !can || state.blocks <= 1;
-  $('plusBtn').disabled = !can || state.blocks >= maxB;
-  $('redeemBtn').disabled = !can;
-  $('redeemBtn').textContent = can ? (T('redeemBtn') + ' · ' + fmt(pts) + ' ' + T('pts') + ' → ' + money(eur) + ' €') : T('redeemBtn');
-  $('redeemNote').textContent = can ? T('redeemNote') : T('redeemNone')();
-}
-function doRedeem(){
-  if(!state.me || maxBlocks() < 1) return;
-  var btn = $('redeemBtn'); btn.disabled = true; btn.textContent = T('syncing');
-  api('/api/redeem', {method:'POST', body:{blocks: state.blocks}})
-    .then(function(j){
-      state.me = j.me || state.me; state.blocks = 1;
-      renderAll(); schedule(1500);
-    })
-    .catch(function(err){
-      if(err.code === 'insufficient') alert(T('errInsuff'));
-      else if(err.code === 'member_missing') alert(T('errMember'));
-      else alert(T('errRedeem'));
-      refreshMe(true);
-    })
-    .then(function(){ renderRedeem(); });
-}
-function noteText(n){
-  var m = {insufficient:'noteInsufficient', member_missing:'noteMemberMissing',
-           card_mismatch:'noteCardMismatch', member_void:'noteVoid', bad_request:'noteBad'};
-  return m[n] ? T(m[n]) : String(n || '');
-}
-function reqItemHTML(r){
-  var cls = r.status === 'pending' ? 'pending' : (r.status === 'done' ? 'done' : 'failed');
-  var title = r.status === 'pending' ? T('pending') : (r.status === 'done' ? T('done') : T('failed'));
-  var sub = fmt(r.points) + ' ' + T('pts') + ' → ' + money(r.amount) + ' €';
-  var when = r.processed_at || r.created || '';
-  if(r.note && r.note !== 'failed') sub += ' · ' + noteText(r.note);
-  return '<div class="req ' + cls + '"><span class="dot"></span><div class="txt"><b>' +
-    esc(title) + '</b><small>' + esc(sub + (when ? ' · ' + when : '')) + '</small></div></div>';
-}
-function renderReqs(){
-  var box = $('reqList');
-  var more = $('reqMoreBtn');
-  if(!state.me || !state.me.redeems || !state.me.redeems.length){
-    box.classList.add('hidden'); box.innerHTML = '';
-    if(more) more.classList.add('hidden');
-    return;
-  }
-  var all = state.me.redeems;
-  var list = all.slice(0, 5);
-  box.innerHTML = list.map(reqItemHTML).join('');
-  box.classList.remove('hidden');
-  if(more) more.classList.toggle('hidden', all.length <= 5);
-  if(list.some(function(r){return r.status==='pending';})){
-    if(vis !== 'hidden') schedule(1500);
-  }
-}
-function flowMemo(kind, obj){
+function flowMemo(obj){
   var memo = String(obj.memo || '').trim();
-  if(kind === 'points'){
-    if(!memo){
-      var tp = Number(obj.type);
-      return tp === 0 ? T('flowConsume') : (tp === 3 ? T('flowRedeem') : T('flowAdjust'));
-    }
-    if(memo === '会员消费') return T('flowConsume');
-    if(memo === '积分转储值' || memo === '积分兑换储值') return T('flowRedeem');
-    if(memo === '手动调整') return T('flowAdjust');
-    return memo;
-  }
-  if(!memo){
-    var fs = Number(obj.fs);
-    var mp = {1:T('flowOpen'),2:T('flowRecharge'),3:T('flowPay'),7:T('flowRefill'),8:T('flowSpendBonus')};
-    return mp[fs] || T('flowRecharge');
-  }
+  var fs = Number(obj.fs);
   if(memo === '开卡发行') return T('flowOpen');
   if(memo === '会员充值') return T('flowRecharge');
   if(memo === '储卡消费' || memo === '储值消费') return T('flowPay');
   if(memo === '积分兑换储值' || memo === '积分转储值') return T('flowRedeem');
-  return memo;
+  if(memo) return memo;
+  if(fs === 1) return T('flowSpendBonus');
+  var mp = {2:T('flowRecharge'), 3:T('flowPay'), 7:T('flowRefill'), 8:T('flowSpendBonus')};
+  return mp[fs] || T('flowRecharge');
 }
 function fmtDate(s){
   if(!s) return '';
@@ -1816,41 +2334,30 @@ function fmtDate(s){
     return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 }
-function flowItemHTML(f, tab){
-  var delta, unit, label;
-  if(tab === 'points'){
-    delta = Number(f.p1 || 0) + Number(f.p2 || 0);
-    unit = ' ' + T('pts');
-    label = flowMemo('points', f);
-  }else{
-    var fs = Number(f.fs);
-    var je = Number(f.je || 0), pr = Number(f.present || 0);
-    delta = fs === 3 ? -je : (fs === 6 ? -je : je + pr);
-    unit = ' €';
-    label = flowMemo('czk', f);
-  }
+function flowItemHTML(f){
+  var fs = Number(f.fs);
+  var je = Number(f.je || 0), pr = Number(f.present || 0);
+  var delta = (fs === 3 || fs === 6) ? -je : je + pr;
   var plus = delta >= 0;
   var sign = plus ? '+' : '−';
-  var amt = tab === 'points' ? fmt(Math.abs(delta)) : money(Math.abs(delta));
+  var amt = money(Math.abs(delta));
+  var label = flowMemo(f);
   return '<div class="flow"><div class="flow-ic ' + (plus?'plus':'minus') + '">' + (plus?'↑':'↓') + '</div>' +
     '<div class="flow-main"><b>' + esc(label) + '</b><small>' + esc(fmtDate(f.d)) + '</small></div>' +
-    '<div class="flow-amt ' + (plus?'plus':'minus') + '">' + sign + amt + unit + '</div></div>';
+    '<div class="flow-amt ' + (plus?'plus':'minus') + '">' + sign + amt + ' €</div></div>';
 }
 function renderFlows(){
   if(!state.me){ return; }
   var box = $('flowList');
-  var arr = (state.me.flows && state.me.flows[state.tab === 'points' ? 'points' : 'czk']) || [];
-  $('tabPoints').className = 'tab' + (state.tab === 'points' ? ' on' : '');
-  $('tabCzk').className = 'tab' + (state.tab === 'czk' ? ' on' : '');
+  var arr = (state.me.flows && state.me.flows.czk) || [];
   var more = $('flowMoreBtn');
   if(more){ more.classList.toggle('hidden', arr.length <= 5); }
   if(!arr.length){ box.innerHTML = '<div class="empty">' + esc(T('empty')) + '</div>'; return; }
-  box.innerHTML = arr.slice(0, 5).map(function(f){ return flowItemHTML(f, state.tab); }).join('');
+  box.innerHTML = arr.slice(0, 5).map(function(f){ return flowItemHTML(f); }).join('');
 }
-function showHist(tab){
+function showHist(){
   if(!state.me) return;
   closeMenu();
-  state.histTab = (tab === 'czk' || tab === 'redeem') ? tab : 'points';
   $('dashView').classList.add('hidden');
   $('histView').classList.remove('hidden');
   renderHist();
@@ -1859,25 +2366,14 @@ function showHist(tab){
 function closeHist(){
   $('histView').classList.add('hidden');
   $('dashView').classList.remove('hidden');
-  var idx = state.histTab === 'redeem' ? 0 : 2;
   var ps = document.querySelectorAll('#dashView .panel');
-  if(ps[idx]){ try{ ps[idx].scrollIntoView({block:'start'}); }catch(e){} }
+  if(ps[1]){ try{ ps[1].scrollIntoView({block:'start'}); }catch(e){} }
 }
 function renderHist(){
   if(!state.me) return;
-  var t = state.histTab || 'points';
-  $('htabPoints').className = 'tab' + (t === 'points' ? ' on' : '');
-  $('htabCzk').className = 'tab' + (t === 'czk' ? ' on' : '');
-  $('htabRedeem').className = 'tab' + (t === 'redeem' ? ' on' : '');
   var box = $('histList');
-  if(t === 'redeem'){
-    var rs = state.me.redeems || [];
-    box.innerHTML = rs.length ? '<div class="req-list">' + rs.map(reqItemHTML).join('') + '</div>'
-      : '<div class="empty">' + esc(T('noRedeem')) + '</div>';
-    return;
-  }
-  var arr = (state.me.flows && state.me.flows[t]) || [];
-  box.innerHTML = arr.length ? arr.map(function(f){ return flowItemHTML(f, t); }).join('')
+  var arr = (state.me.flows && state.me.flows.czk) || [];
+  box.innerHTML = arr.length ? arr.map(function(f){ return flowItemHTML(f); }).join('')
     : '<div class="empty">' + esc(T('empty')) + '</div>';
 }
 function openModal(){
@@ -1914,22 +2410,9 @@ $('pwdToggle').addEventListener('click', function(){
   var el = $('pwdInput');
   el.type = el.type === 'password' ? 'text' : 'password';
 });
-$('minusBtn').addEventListener('click', function(){
-  if(state.blocks > 1){ state.blocks--; renderRedeem(); }
-});
-$('plusBtn').addEventListener('click', function(){
-  if(state.blocks < maxBlocks()){ state.blocks++; renderRedeem(); }
-});
-$('redeemBtn').addEventListener('click', doRedeem);
 $('mcHideBtn').addEventListener('click', function(){ state.hidden = !state.hidden; renderAll(); });
-$('tabPoints').addEventListener('click', function(){ state.tab='points'; renderFlows(); });
-$('tabCzk').addEventListener('click', function(){ state.tab='czk'; renderFlows(); });
-$('flowMoreBtn').addEventListener('click', function(){ showHist(state.tab); });
-$('reqMoreBtn').addEventListener('click', function(){ showHist('redeem'); });
+$('flowMoreBtn').addEventListener('click', function(){ showHist(); });
 $('histBack').addEventListener('click', closeHist);
-$('htabPoints').addEventListener('click', function(){ state.histTab='points'; renderHist(); });
-$('htabCzk').addEventListener('click', function(){ state.histTab='czk'; renderHist(); });
-$('htabRedeem').addEventListener('click', function(){ state.histTab='redeem'; renderHist(); });
 $('langBtnHist').addEventListener('click', openLang);
 $('expandBtn').addEventListener('click', openModal);
 $('modalClose').addEventListener('click', closeModal);
@@ -1970,7 +2453,7 @@ function updateShareMeta(){
 function wxShareData(){
   return {
     title: T('title') || 'MERCAMONTIJO · Club de Clientes',
-    desc: T('shareDesc') || 'Consulta tus puntos y saldo, muestra tu tarjeta digital y canjea tus puntos al instante.',
+    desc: T('shareDesc') || 'Consulta tu saldo y tus compras, muestra tu tarjeta digital y recibe un 1% en cada compra.',
     link: 'https://mercamontijo.onrender.com/',
     imgUrl: 'https://mercamontijo.onrender.com/assets/share.png'
   };
@@ -2002,13 +2485,11 @@ function initWxShare(){
   document.head.appendChild(sc);
 }
 fetch('/api/config', {cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(j && j.redeem){ REDEEM = j.redeem; }
   if(j && j.wx){ window.__WX_ON = true; }
   if(j && j.store && j.store.name){
     var nm = String(j.store.name || '').trim();
     if(nm && nm.toUpperCase() !== 'CJ' && nm.toUpperCase() !== 'JD'){ BRAND = nm; setBrand(); }
   }
-  if(state.me) renderRedeem();
   initWxShare();
 }).catch(function(){});
 try{
@@ -2016,9 +2497,9 @@ try{
 }catch(e){ state.token = ''; }
 if(state.token){
   api('/api/me').then(function(j){
-    state.me = j; state.blocks = 1; state.lastSync = Date.now(); showDash(); renderAll(); schedule(8000);
+    state.me = j; state.lastSync = Date.now(); showDash(); renderAll(); schedule(8000);
   }).catch(function(err){
-    if(err && err.code === 'must_change_password'){ showChangePwd(true); }
+    if(err && err.code === 'must_change_password'){ loadRegisterInfo(); }
     else { showLogin(); }
   });
 }
