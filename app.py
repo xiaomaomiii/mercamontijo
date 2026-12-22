@@ -75,6 +75,18 @@ FILES = {
 }
 
 CARD_RE = re.compile(r'^[0-9A-Za-z_-]{4,30}$')
+_ID_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE'
+
+
+def valid_idcard(value):
+    """v1.55: 西班牙 DNI（8 位数字+字母）或 NIE（X/Y/Z+7 位数字+字母），允许空格/点/连字符并校验控制字母。"""
+    s = re.sub(r'[\s.\-]', '', str(value or '')).upper()
+    if re.match(r'^\d{8}[A-Z]$', s):
+        return s if _ID_LETTERS[int(s[:8]) % 23] == s[8] else ''
+    if re.match(r'^[XYZ]\d{7}[A-Z]$', s):
+        n = str('XYZ'.index(s[0])) + s[1:8]
+        return s if _ID_LETTERS[int(n) % 23] == s[8] else ''
+    return ''
 
 
 def _now():
@@ -1377,13 +1389,13 @@ class Handler(BaseHTTPRequestHandler):
         if not card:
             return self._err(401, 'unauthorized')
         name = ' '.join(str(body.get('name') or '').split())
-        idcard = str(body.get('idcard') or '').strip().upper()
+        idcard = valid_idcard(body.get('idcard'))
         phone = str(body.get('phone') or '').strip()
         email = str(body.get('email') or '').strip().lower()
         newp = str(body.get('new_password') or body.get('password') or '').strip()
         if not name or len(name) > 40:
             return self._err(400, 'bad_name')
-        if not re.match(r'^[0-9A-Za-z-]{4,20}$', idcard):
+        if not idcard:
             return self._err(400, 'bad_idcard')
         digits = re.sub(r'\D', '', phone)
         if not phone or len(phone) > 30 or len(digits) < 6 or len(digits) > 15:
