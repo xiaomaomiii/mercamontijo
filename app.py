@@ -47,6 +47,20 @@ GH_TIMEOUT = 25
 WX_APPID = (os.environ.get('WX_APPID') or '').strip()
 WX_APPSECRET = (os.environ.get('WX_APPSECRET') or '').strip()
 WX_VERIFY_TEXT = (os.environ.get('WX_VERIFY_TEXT') or '').strip()
+# v1.47: 会员注册链接（WhatsApp 发送；官方 Cloud API 未配置时门店面板用 wa.me 手动转发）
+PUBLIC_URL = (os.environ.get('PUBLIC_URL') or 'https://mercamontijo.onrender.com').strip().rstrip('/')
+try:
+    INVITE_TTL = int(os.environ.get('VIP_INVITE_TTL', str(7 * 24 * 3600)) or (7 * 24 * 3600))
+except Exception:
+    INVITE_TTL = 7 * 24 * 3600
+if INVITE_TTL < 300:
+    INVITE_TTL = 300
+WA_TOKEN = (os.environ.get('WA_TOKEN') or '').strip()
+WA_PHONE_ID = (os.environ.get('WA_PHONE_NUMBER_ID') or '').strip()
+WA_TEMPLATE = (os.environ.get('WA_TEMPLATE_NAME') or 'registro_cliente').strip()
+WA_TEMPLATE_LANG = (os.environ.get('WA_TEMPLATE_LANG') or 'es').strip()
+WA_GRAPH_VERSION = (os.environ.get('WA_GRAPH_VERSION') or 'v21.0').strip()
+WA_DEFAULT_CC = re.sub(r'\D', '', os.environ.get('WA_DEFAULT_CC') or '34') or '34'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(HERE, 'web')
@@ -57,6 +71,7 @@ FILES = {
     'auth': ('data/auth.json', {'schema': 1, 'updated': 0, 'auth': {}}),
     'flows': ('data/flows.json', {'schema': 1, 'updated': 0, 'flows': {}}),
     'redeems': ('data/redeems.json', {'schema': 1, 'updated': 0, 'seq': 0, 'requests': []}),
+    'invites': ('data/invites.json', {'schema': 1, 'updated': 0, 'invites': {}}),
 }
 
 CARD_RE = re.compile(r'^[0-9A-Za-z_-]{4,30}$')
@@ -369,6 +384,18 @@ class Store(object):
                 changed.append('auth')
             if self._save_data('flows', new_flows, 'vip: sync flows'):
                 changed.append('flows')
+            # v1.47: 删除会员 / 过期后同步清理其注册邀请链接
+            old_inv_data = self._get('invites') or {}
+            old_inv = old_inv_data.get('invites') if isinstance(old_inv_data.get('invites'), dict) else {}
+            if old_inv:
+                pruned_inv = self.clean_invites(old_inv, cleaned_members)
+                if pruned_inv != old_inv:
+                    new_inv = dict(old_inv_data)
+                    new_inv['schema'] = 1
+                    new_inv['updated'] = t
+                    new_inv['invites'] = pruned_inv
+                    if self._save_data('invites', new_inv, 'vip: prune invites'):
+                        changed.append('invites')
             return {'changed': changed, 'members': len(cleaned_members),
                     'auth': len(cleaned_auth), 'ts': t}
 
@@ -609,6 +636,119 @@ class Store(object):
             self._save_data('auth', new, 'vip: password changed')
             return dict(rec)
 
+    # ---- v1.47: 一次性注册邀请链接 ----
+    @staticmethod
+    def clean_invites(inv, members, now=None):
+        now = _now() if now is None else now
+        out = {}
+        for tk, rec in (inv or {}).items():
+            tk = str(tk or '').strip()
+            if not tk or len(tk) > 80 or not isinstance(rec, dict):
+                continue
+            card = str(rec.get('card') or '').strip()
+            if not CARD_RE.match(card) or (members is not None and card not in members):
+                continue
+            used = 1 if int(rec.get('used') or 0) else 0
+            exp = int(rec.get('expires') or 0)
+            used_ts = int(rec.get('used_ts') or 0)
+            if used:
+                if used_ts and now - used_ts > 86400:
+                    continue      # 已使用的保留 24 小时，便于提示「链接已使用」
+            elif exp and exp + 86400 < now:
+                continue          # 过期超过 24 小时的清掉
+            out[tk] = {'card': card, 'created': str(rec.get('created') or '')[:19],
+                       'created_ts': int(rec.get('created_ts') or 0), 'expires': exp,
+                       'used': used, 'used_at': str(rec.get('used_at') or '')[:19],
+                       'used_ts': used_ts}
+        return out
+
+    def create_invite(self, card):
+        """为待注册会员生成（或重发）一次性注册链接；同会员旧的未用链接自动作废。"""
+        card = str(card or '').strip()
+        with self.lock:
+            self.ensure_loaded()
+            m = self.member(card)
+            if not m:
+                raise ValueError('member_missing')
+            if int(m.get('void') or 0) != 0:
+                raise ValueError('member_void')
+            if _profile_done(m):
+                raise ValueError('already_registered')
+            old = self._get('invites') or {}
+            members = self._get('members').get('members') or {}
+            inv = self.clean_invites(old.get('invites') or {}, members)
+            inv = {t: r for t, r in inv.items() if r.get('card') != card}
+            now = _now()
+            token = secrets.token_urlsafe(24)
+            rec = {'card': card, 'created': _ts(), 'created_ts': now,
+                   'expires': now + INVITE_TTL, 'used': 0, 'used_at': '', 'used_ts': 0}
+            inv[token] = rec
+            new = dict(old)
+            new['schema'] = 1
+            new['updated'] = now
+            new['invites'] = inv
+            self._save_data('invites', new, 'vip: invite created')
+            return dict(rec, token=token)
+
+    def invite_info(self, token):
+        token = str(token or '').strip()
+        if not token or len(token) > 80:
+            return {'ok': False, 'error': 'invite_invalid'}
+        with self.lock:
+            self.ensure_loaded()
+            inv = self._get('invites').get('invites') or {}
+            rec = inv.get(token)
+            if not isinstance(rec, dict):
+                return {'ok': False, 'error': 'invite_invalid'}
+            if int(rec.get('used') or 0):
+                return {'ok': False, 'error': 'invite_used'}
+            if int(rec.get('expires') or 0) < _now():
+                return {'ok': False, 'error': 'invite_expired'}
+            card = str(rec.get('card') or '')
+            m = (self._get('members').get('members') or {}).get(card)
+            if not m:
+                return {'ok': False, 'error': 'invite_invalid'}
+            if int(m.get('void') or 0) != 0:
+                return {'ok': False, 'error': 'banned'}
+            if _profile_done(m):
+                return {'ok': False, 'error': 'invite_used'}
+            return {'ok': True, 'card': card,
+                    'profile': {'name': m.get('name') or '', 'idcard': m.get('idcard') or '',
+                                'phone': m.get('phone') or '', 'email': m.get('email') or ''},
+                    'expires': int(rec.get('expires') or 0)}
+
+    def invite_card(self, token):
+        info = self.invite_info(token)
+        if not info.get('ok'):
+            raise ValueError(info.get('error') or 'invite_invalid')
+        return info['card']
+
+    def use_invite(self, token):
+        token = str(token or '').strip()
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('invites') or {}
+            inv = dict(old.get('invites') or {})
+            rec = inv.get(token)
+            if not isinstance(rec, dict):
+                raise ValueError('invite_invalid')
+            if int(rec.get('used') or 0):
+                raise ValueError('invite_used')
+            if int(rec.get('expires') or 0) < _now():
+                raise ValueError('invite_expired')
+            now = _now()
+            rec = dict(rec)
+            rec['used'] = 1
+            rec['used_at'] = _ts()
+            rec['used_ts'] = now
+            inv[token] = rec
+            new = dict(old)
+            new['schema'] = 1
+            new['updated'] = now
+            new['invites'] = inv
+            self._save_data('invites', new, 'vip: invite used')
+            return True
+
     def member_flows(self, card):
         f = self._get('flows').get('flows') or {}
         x = f.get(card) or {}
@@ -665,6 +805,70 @@ class Store(object):
 
 
 STORE = Store()
+
+
+# ---------------- v1.47: WhatsApp Cloud API 发注册链接 ----------------
+def _wa_configured():
+    return bool(WA_TOKEN and WA_PHONE_ID and WA_TEMPLATE)
+
+
+def wa_phone_e164(phone):
+    raw = str(phone or '').strip()
+    d = re.sub(r'\D', '', raw)
+    if not d:
+        return ''
+    if not raw.startswith('+') and len(d) == 9 and WA_DEFAULT_CC:
+        d = WA_DEFAULT_CC + d
+    return d[:15]
+
+
+def _wa_http_post(url, payload, token, timeout=15):
+    req = urllib.request.Request(
+        url, data=json.dumps(payload, ensure_ascii=False).encode('utf-8'), method='POST',
+        headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, r.read().decode('utf-8', 'replace')
+
+
+def wa_send_invite(phone, link):
+    """发实用型模板消息（Meta 模板正文只含 1 个变量：注册链接）。"""
+    if not _wa_configured():
+        return {'sent': False, 'configured': False, 'error': 'wa_not_configured'}
+    to = wa_phone_e164(phone)
+    if not to:
+        return {'sent': False, 'configured': True, 'error': 'bad_phone'}
+    url = 'https://graph.facebook.com/%s/%s/messages' % (WA_GRAPH_VERSION, WA_PHONE_ID)
+    payload = {
+        'messaging_product': 'whatsapp', 'to': to, 'type': 'template',
+        'template': {
+            'name': WA_TEMPLATE, 'language': {'code': WA_TEMPLATE_LANG},
+            'components': [{'type': 'body',
+                            'parameters': [{'type': 'text', 'text': link}]}],
+        },
+    }
+    try:
+        _st, raw = _wa_http_post(url, payload, WA_TOKEN)
+        mid = ''
+        try:
+            j = json.loads(raw or '{}')
+            mid = str(((j.get('messages') or [{}])[0]).get('id') or '')
+        except Exception:
+            mid = ''
+        _log('WA invite sent to ***' + to[-4:], 'id', mid[:40])
+        return {'sent': True, 'configured': True, 'id': mid[:80]}
+    except urllib.error.HTTPError as e:
+        code = getattr(e, 'code', 0)
+        detail = ''
+        try:
+            j = json.loads(e.read().decode('utf-8', 'replace') or '{}')
+            detail = str(((j.get('error') or {}).get('message') or ''))[:160]
+        except Exception:
+            pass
+        _log('WA invite HTTP error', code, detail[:120])
+        return {'sent': False, 'configured': True, 'error': 'wa_http_%s' % code, 'detail': detail}
+    except Exception as e:
+        _log('WA invite error:', str(e)[:160])
+        return {'sent': False, 'configured': True, 'error': 'wa_network'}
 
 
 def current_store_name():
@@ -983,6 +1187,8 @@ class Handler(BaseHTTPRequestHandler):
                                    'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR}})
             if path == '/api/register_info':
                 return self._register_info()
+            if path == '/api/invite_info':
+                return self._invite_info()
             if path == '/api/me':
                 card = self._auth_card()
                 if not card:
@@ -1047,6 +1253,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._register()
             if path == '/api/change_password':
                 return self._change_password()
+            if path == '/api/sync/invite':
+                return self._sync_invite()
             if path == '/api/sync/push':
                 return self._sync_push()
             if path == '/api/sync/ack':
@@ -1112,6 +1320,21 @@ class Handler(BaseHTTPRequestHandler):
             data = None
         return self._json({'ok': True, 'token': tok, 'must_change': False, 'me': data})
 
+    def _invite_info(self):
+        qs = parse_qs(self.path.split('?', 1)[1] if '?' in self.path else '')
+        token = (qs.get('token') or [''])[0].strip()
+        try:
+            STORE.ensure_loaded()
+        except Exception as e:
+            _log('invite_info store error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        info = STORE.invite_info(token)
+        if not info.get('ok'):
+            code = info.get('error') or 'invite_invalid'
+            st = 410 if code in ('invite_used', 'invite_expired') else (403 if code == 'banned' else 404)
+            return self._err(st, code)
+        return self._json(info)
+
     def _register_info(self):
         card = self._auth_card()
         if not card:
@@ -1135,10 +1358,24 @@ class Handler(BaseHTTPRequestHandler):
                                        'email': m.get('email') or ''}})
 
     def _register(self):
+        body = self._body(16384)
+        invite_tok = str(body.get('invite') or '').strip()
         card = self._auth_card()
+        invited = False
+        if not card and invite_tok:
+            try:
+                STORE.ensure_loaded()
+                card = STORE.invite_card(invite_tok)
+            except ValueError as e:
+                code = str(e)
+                st = 410 if code in ('invite_used', 'invite_expired') else (403 if code == 'banned' else 404)
+                return self._err(st, code)
+            except Exception as e:
+                _log('invite check error:', str(e)[:200])
+                return self._err(503, 'service_unavailable')
+            invited = True
         if not card:
             return self._err(401, 'unauthorized')
-        body = self._body(16384)
         name = ' '.join(str(body.get('name') or '').split())
         idcard = str(body.get('idcard') or '').strip().upper()
         phone = str(body.get('phone') or '').strip()
@@ -1162,7 +1399,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(503, 'service_unavailable')
         m = STORE.member(card)
         if not m:
-            return self._err(401, 'unauthorized')
+            return self._err(401 if not invited else 404, 'unauthorized' if not invited else 'invite_invalid')
         if int(m.get('void') or 0) != 0:
             return self._err(403, 'banned')
         cur = STORE.auth_of(card)
@@ -1174,12 +1411,20 @@ class Handler(BaseHTTPRequestHandler):
         if conflict:
             return self._err(409, conflict)
         try:
-            STORE.set_profile(card, name, idcard, phone, email)
-            STORE.set_password(card, newp)
+            if invited:
+                with STORE.lock:
+                    STORE.use_invite(invite_tok)
+                    STORE.set_profile(card, name, idcard, phone, email)
+                    STORE.set_password(card, newp)
+            else:
+                STORE.set_profile(card, name, idcard, phone, email)
+                STORE.set_password(card, newp)
         except ValueError as e:
             code = str(e)
             if code == 'member_missing':
                 return self._err(401, 'unauthorized')
+            if code in ('invite_used', 'invite_expired', 'invite_invalid'):
+                return self._err(410 if code != 'invite_invalid' else 404, code)
             return self._err(400, code)
         except Exception as e:
             _log('register save error:', str(e)[:200])
@@ -1189,7 +1434,7 @@ class Handler(BaseHTTPRequestHandler):
             data = self._me_payload(card)
         except Exception:
             data = None
-        return self._json({'ok': True, 'me': data})
+        return self._json({'ok': True, 'me': data, 'token': make_token(card)})
 
     def _change_password(self):
         card = self._auth_card()
@@ -1251,6 +1496,43 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             data = None
         return self._json({'ok': True, 'request': req, 'me': data})
+
+    def _sync_invite(self):
+        if not self._sync_ok():
+            return self._err(403, 'forbidden')
+        body = self._body(4096)
+        card = _norm_card(str(body.get('card') or ''))
+        if not card or not CARD_RE.match(card):
+            return self._err(400, 'bad_card')
+        want_send = body.get('send', True) not in (False, 0, '0', 'false', 'False')
+        try:
+            STORE.ensure_loaded()
+            rec = STORE.create_invite(card)
+        except ValueError as e:
+            code = str(e)
+            if code == 'member_missing':
+                return self._err(404, 'member_missing')
+            if code == 'member_void':
+                return self._err(409, 'banned')
+            if code == 'already_registered':
+                return self._err(409, 'already_registered')
+            return self._err(400, code)
+        except Exception as e:
+            _log('invite create error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        token = rec['token']
+        link = '%s/?invite=%s' % (PUBLIC_URL, token)
+        m = STORE.member(card) or {}
+        phone = str(m.get('phone') or '')
+        wa = {'sent': False, 'configured': _wa_configured()}
+        if want_send and _wa_configured():
+            try:
+                wa = wa_send_invite(phone, link)
+            except Exception as e:
+                _log('WA send unexpected:', str(e)[:160])
+                wa = {'sent': False, 'configured': True, 'error': 'wa_network'}
+        return self._json({'ok': True, 'card': card, 'phone': phone, 'link': link,
+                           'expires': rec['expires'], 'ttl': INVITE_TTL, 'wa': wa})
 
     def _sync_push(self):
         if not self._sync_ok():
