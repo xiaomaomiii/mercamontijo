@@ -15,6 +15,7 @@ MERCAMONTIJO 的会员储值云端页面。Render 免费 Web Service 跑服务�
 - 新会员注册：门店控制面板开号只需【手机号 + 卡类型 + 初始登录密码】；顾客首次用初始密码登录后进入注册页，填写姓名、身份证、电话（默认预填开号手机号）、邮箱并设置 6-20 位新密码，提交后同时修改密码并生成注册资料，经云端 `pending_profile` 同步由门店 `pda_server.exe` 回写凌扬 `t_vip_info`（`hr` / `z#` / `ten` / `Email`），完成后回执 `ack profile`。老会员（`must_change=0`）直接登录即可。
 - 消费返储值：购买后按消费 1% 即时返到储值余额（凌扬侧规则），不再产生积分、不再需要积分兑换；`/api/redeem` 已停用（返回 410 `redeem_disabled`），页面不再显示积分与兑换。历史积分按 100:1 一次性转储值并清零。
 - WhatsApp 注册链接（v1.47）：控制面板「会员卡」选中待注册会员点「📲 发送注册链接」（或开卡成功后确认），云端调用 `POST /api/sync/invite`（`X-Sync-Key`）生成一次性注册令牌（默认 7 天有效、用后失效，重发会作废旧链接），并返回 `https://mercamontijo.onrender.com/?invite=<令牌>`。未配置官方 WhatsApp API 时面板自动打开 `https://wa.me/<手机号>?text=<预填文案+链接>`（门店 WhatsApp 点发送）；配置 `WA_TOKEN` / `WA_PHONE_NUMBER_ID` / `WA_TEMPLATE_NAME` 后改由云端直接调用 Meta WhatsApp Cloud API 发模板消息（模板正文只有 1 个变量 `{{1}}` = 注册链接，语言 `WA_TEMPLATE_LANG`，默认 `es`）。顾客点开链接后页面读取 `GET /api/invite_info?token=...` 直接进入注册页（手机号预填，无需初始密码），提交 `POST /api/register`（带 `invite` 令牌）即完成注册并自动登录；链接已使用 / 过期 / 无效 / 封号分别返回 410 / 410 / 404 / 403 并显示 10 种语言提示。删除会员后云端 `push` 自动清理其邀请链接。
+- 门店前台（v1.51）：未登录访客（且非 `?invite=` 注册链接）先看到门店展示页 `#homeView`：门头大图、营业时间（周一至周六 09:15–21:30，周日休息；按 `Europe/Madrid` 时区动态显示「营业中 / 已打烊」并高亮今天）、地址与怎么到（`Av. del Progreso, S/N, junto al supermercado DIA, 06480 Montijo, Badajoz`）、Google 评分（4.1 分 / 41 条评价，含星级、查看评价、写评价按钮）以及会员俱乐部入口。页面只用可点击的外链打开 Google Maps / Google 评价，不嵌入地图脚本；10 种语言（含 RTL）。登录页顶部新增「返回店铺」；登录/注册/会员首页自动隐藏前台，退出登录回到前台；专属注册链接 `?invite=` 仍直接进注册页。
 - 封号 / 删除会员（v1.46）：门店控制面板可封号（`t_vip_info.date_void=1`，同步为会员 `void` 字段）或删除会员。封号后会员用正确密码登录返回 403 `banned`，`/api/me`、`/api/register_info`、`/api/register`、`/api/change_password` 也返回 403 `banned`，页面提示账号已停用；解封后原密码恢复登录。删除会员后门店快照不再包含该卡号，云端 `push` 自动清除其会员资料、密码哈希、流水与 `pending_auth` / `pending_profile`；页面/接口按未授权处理（401）。
 - 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求、顾客改密（`pending_auth`）与注册资料（`pending_profile`），在凌扬数据库里更新密码与资料后回执。
 - 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`（含 `pending_profile`）、`data/auth.json`、`data/flows.json`、`data/redeems.json`、`data/invites.json`（注册邀请令牌；每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
@@ -71,3 +72,9 @@ python app.py        # 默认 0.0.0.0:8080，可用 PORT 覆盖
    然后在 Render 服务 `srv-dckkbtd6e07s738bvjj0` 设置 `WA_TOKEN`、`WA_PHONE_NUMBER_ID`、`WA_TEMPLATE_NAME`（及可选语言）并重启；面板发送时会自动发模板，无需打开 wa.me。发送失败时仍会返回链接并回退打开 wa.me（面板提示失败原因）。
 3. **沿用现有 WhatsApp Business 号码**：Meta 的「共存」（Coexistence）只能在授权技术提供商/解决方案商处通过嵌入式注册开启（App ≥ 2.24.17，手机 App 可继续使用，但部分功能受限）；不经过服务商、直接使用 Cloud API 必须把该号码从 App 删除后迁移（App 停用、聊天记录需先备份）。若想完全自动发送且保留现号，建议先用一个新号码接入 Cloud API 发注册链接，或通过支持共存的服务商（如 360dialog / Gupshup / Twilio 等）接入后把其 API 凭证/令牌配置到本服务。
 4. **合规**：仅对本人到店开卡并同意接收的顾客发送一次注册链接（模板消息需 opt-in）；链接 7 天有效且仅可用一次。
+
+## 门店前台（v1.51）
+
+- 门店资料（2026-12-22 从 Google 商家资料核对）：**Bazar MercaMontijo**，`Av. del Progreso, S/N — junto al supermercado DIA, 06480 Montijo, Badajoz`，坐标 `38.9082741, -6.6057682`，Google 评分 **4.1**、**41** 条评价，周一至周六 **09:15–21:30**、周日休息。Google 商家分享链接：`https://share.google/DXOWw5V9g7mGPUquN`。
+- 前台数值集中在 `web/index.html` 的 `STORE` 常量（`rating`、`reviews`、`placeId`、`shareUrl`、`openMin`/`closeMin`）；如评分、评价数或营业时间变化，改此处即可。地点 ID 为 `ChIJB96AcvqRFg0R9aOkBEXsl-w`，方向、查看评价、写评价链接均由它生成。
+- 前台是纯静态前端，不新增后端接口、不依赖地图 iframe/API Key；未登录默认显示前台，点「会员入口 / Acceso socios」进登录页，登录后进会员首页，退出登录回前台。
