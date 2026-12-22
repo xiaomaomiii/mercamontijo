@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """MERCAMONTIJO 会员中心（Render 云端服务）
 
-- 顾客端：卡号 / 手机号 / 邮箱 + 密码登录；首次用店员给的初始密码登录必须设置新密码；查看积分 / 储值 / 流水（首页最近 5 条 + 全部记录页）/ 电子会员码，自助积分兑换储值。
-- 门店端：pda_server 定时把凌扬会员快照推上来；本服务再拉取待处理的兑换请求。
+- 顾客端：手机号 / 卡号 / 邮箱 + 密码登录；店员开号后首次登录完成注册（姓名 / 身份证 / 电话 / 邮箱）并设置新密码；查看储值余额 / 累计消费 / 储值流水（首页最近 5 条 + 全部记录页）/ 电子会员码。
+- 门店端：pda_server 定时把凌扬会员快照推上来；本服务下发顾客注册资料（pending_profile）等待门店写回 t_vip_info。
 - 存储：GitHub 私有仓库（Contents API）当硬盘，data/*.json 为唯一持久化数据。
 - 只用 Python 标准库，Render 免费 Web Service 直接 `python app.py` 即可。
 """
@@ -68,6 +68,13 @@ def _now():
 
 def _ts():
     return time.strftime('%Y-%m-%d %H:%M:%S')
+
+
+def _profile_done(m):
+    if not isinstance(m, dict):
+        return False
+    return bool(str(m.get('name') or '').strip() and str(m.get('idcard') or '').strip()
+                and str(m.get('phone') or '').strip() and str(m.get('email') or '').strip())
 
 
 def _log(*a):
@@ -315,6 +322,19 @@ class Store(object):
             old_members = old.get('members') if isinstance(old.get('members'), dict) else {}
             if not cleaned_members and old_members:
                 raise ValueError('refuse_empty_members')
+            pending_profile = {}
+            for _c, _pp in (old.get('pending_profile') or {}).items():
+                _c = str(_c or '').strip()
+                if CARD_RE.match(_c) and isinstance(_pp, dict):
+                    _pp = {'name': str(_pp.get('name') or '').strip()[:120],
+                           'idcard': str(_pp.get('idcard') or '').strip().upper()[:30],
+                           'phone': str(_pp.get('phone') or '').strip()[:100],
+                           'email': str(_pp.get('email') or '').strip().lower()[:120],
+                           'updated': str(_pp.get('updated') or '')[:19]}
+                    pending_profile[_c] = _pp
+                    if _c in cleaned_members:
+                        for _k in ('name', 'idcard', 'phone', 'email'):
+                            cleaned_members[_c][_k] = _pp[_k]
             old_auth_data = self._get('auth') or {}
             old_auth = old_auth_data.get('auth') or {}
             if not cleaned_auth and old_auth:
@@ -333,6 +353,7 @@ class Store(object):
                 'schema': 1, 'updated': t,
                 'store': {'name': STORE_NAME},
                 'members': cleaned_members,
+                'pending_profile': pending_profile,
             }
             new_auth = {'schema': 1, 'updated': t, 'auth': cleaned_auth,
                         'pending_auth': pending_auth}
@@ -471,6 +492,93 @@ class Store(object):
             new['updated'] = _now()
             self._save_data('auth', new, 'vip: ack auth ' + str(len(removed)))
             return removed
+
+    def pending_profile_list(self):
+        with self.lock:
+            self.ensure_loaded()
+            pp = self._get('members').get('pending_profile') or {}
+            out = []
+            for card, rec in pp.items():
+                card = str(card or '').strip()
+                if not CARD_RE.match(card) or not isinstance(rec, dict):
+                    continue
+                out.append({'card': card,
+                            'name': str(rec.get('name') or '').strip()[:120],
+                            'idcard': str(rec.get('idcard') or '').strip().upper()[:30],
+                            'phone': str(rec.get('phone') or '').strip()[:100],
+                            'email': str(rec.get('email') or '').strip().lower()[:120],
+                            'updated': str(rec.get('updated') or '')[:19]})
+            return out
+
+    def ack_profile(self, cards):
+        if not isinstance(cards, list):
+            raise ValueError('bad_request')
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('members') or {}
+            pp = dict(old.get('pending_profile') or {})
+            removed = []
+            for c in cards:
+                c = str(c or '').strip()
+                if c in pp:
+                    pp.pop(c, None)
+                    removed.append(c)
+            if not removed:
+                return []
+            new = dict(old)
+            new['pending_profile'] = pp
+            new['updated'] = _now()
+            self._save_data('members', new, 'vip: ack profile ' + str(len(removed)))
+            return removed
+
+    def profile_conflict(self, card, phone, email):
+        card = str(card or '').strip()
+        digits = re.sub(r'\D', '', str(phone or ''))
+        em = str(email or '').strip().lower()
+        with self.lock:
+            self.ensure_loaded()
+            members = self._get('members').get('members') or {}
+            for c, m in members.items():
+                c = str(c or '').strip()
+                if c == card or not isinstance(m, dict) or int(m.get('void') or 0) != 0:
+                    continue
+                od = re.sub(r'\D', '', str(m.get('phone') or ''))
+                if digits and od:
+                    if digits == od:
+                        return 'phone_taken'
+                    if len(digits) >= 9 and len(od) >= 9 and digits[-9:] == od[-9:]:
+                        return 'phone_taken'
+                if em and str(m.get('email') or '').strip().lower() == em:
+                    return 'email_taken'
+        return ''
+
+    def set_profile(self, card, name, idcard, phone, email):
+        card = str(card or '').strip()
+        if not CARD_RE.match(card):
+            raise ValueError('member_missing')
+        rec = {'name': str(name or '').strip()[:120],
+               'idcard': str(idcard or '').strip().upper()[:30],
+               'phone': str(phone or '').strip()[:100],
+               'email': str(email or '').strip().lower()[:120],
+               'updated': _ts()}
+        with self.lock:
+            self.ensure_loaded()
+            old = self._get('members') or {}
+            members = dict(old.get('members') or {})
+            if card not in members:
+                raise ValueError('member_missing')
+            m = dict(members[card] or {})
+            m.update({'name': rec['name'], 'idcard': rec['idcard'],
+                      'phone': rec['phone'], 'email': rec['email']})
+            members[card] = m
+            pp = dict(old.get('pending_profile') or {})
+            pp[card] = dict(rec)
+            new = dict(old)
+            new['members'] = members
+            new['pending_profile'] = pp
+            new['updated'] = _now()
+            self._save_data('members', new, 'vip: profile updated')
+            return m
 
     def set_password(self, card, new_pwd):
         """顾客在会员网站改密：写新哈希、清 must_change，并排队让门店同步到 t_pda_vip_auth。"""
@@ -869,6 +977,8 @@ class Handler(BaseHTTPRequestHandler):
                                    'brand': STORE_NAME,
                                    'wx': bool(WX_APPID and WX_APPSECRET),
                                    'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR}})
+            if path == '/api/register_info':
+                return self._register_info()
             if path == '/api/me':
                 card = self._auth_card()
                 if not card:
@@ -889,11 +999,13 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     pending = STORE.pending_redeems()
                     pending_auth = STORE.pending_auth_list()
+                    pending_profile = STORE.pending_profile_list()
                 except Exception as e:
                     _log('pull error:', str(e)[:200])
                     return self._err(503, 'service_unavailable', str(e)[:160])
                 return self._json({'ok': True, 'pending': pending,
-                                   'pending_auth': pending_auth, 't': _now()})
+                                   'pending_auth': pending_auth,
+                                   'pending_profile': pending_profile, 't': _now()})
             return self._err(404, 'not_found')
         except Exception as e:
             _log('GET error:', repr(e)[:200])
@@ -917,7 +1029,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/api/login':
                 return self._login()
             if path == '/api/redeem':
-                return self._redeem()
+                return self._err(410, 'redeem_disabled')
+            if path == '/api/register':
+                return self._register()
             if path == '/api/change_password':
                 return self._change_password()
             if path == '/api/sync/push':
@@ -978,6 +1092,78 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             data = None
         return self._json({'ok': True, 'token': tok, 'must_change': False, 'me': data})
+
+    def _register_info(self):
+        card = self._auth_card()
+        if not card:
+            return self._err(401, 'unauthorized')
+        try:
+            STORE.ensure_loaded()
+        except Exception as e:
+            _log('register_info store error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        m = STORE.member(card)
+        if not m or int(m.get('void') or 0) != 0:
+            return self._err(401, 'unauthorized')
+        return self._json({'ok': True, 'card': card,
+                           'must_change': self._must_change(card),
+                           'need_profile': not _profile_done(m),
+                           'profile': {'name': m.get('name') or '',
+                                       'idcard': m.get('idcard') or '',
+                                       'phone': m.get('phone') or '',
+                                       'email': m.get('email') or ''}})
+
+    def _register(self):
+        card = self._auth_card()
+        if not card:
+            return self._err(401, 'unauthorized')
+        body = self._body(16384)
+        name = ' '.join(str(body.get('name') or '').split())
+        idcard = str(body.get('idcard') or '').strip().upper()
+        phone = str(body.get('phone') or '').strip()
+        email = str(body.get('email') or '').strip().lower()
+        newp = str(body.get('new_password') or body.get('password') or '').strip()
+        if not name or len(name) > 40:
+            return self._err(400, 'bad_name')
+        if not re.match(r'^[0-9A-Za-z-]{4,20}$', idcard):
+            return self._err(400, 'bad_idcard')
+        digits = re.sub(r'\D', '', phone)
+        if not phone or len(phone) > 30 or len(digits) < 6 or len(digits) > 15:
+            return self._err(400, 'bad_phone')
+        if len(email) > 100 or not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+            return self._err(400, 'bad_email')
+        if len(newp) < 6 or len(newp) > 20:
+            return self._err(400, 'weak_password')
+        try:
+            STORE.ensure_loaded()
+        except Exception as e:
+            _log('register store error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        cur = STORE.auth_of(card)
+        if not cur:
+            return self._err(401, 'unauthorized')
+        if verify_pwd(newp, cur):
+            return self._err(400, 'same_password')
+        conflict = STORE.profile_conflict(card, phone, email)
+        if conflict:
+            return self._err(409, conflict)
+        try:
+            STORE.set_profile(card, name, idcard, phone, email)
+            STORE.set_password(card, newp)
+        except ValueError as e:
+            code = str(e)
+            if code == 'member_missing':
+                return self._err(401, 'unauthorized')
+            return self._err(400, code)
+        except Exception as e:
+            _log('register save error:', str(e)[:200])
+            return self._err(503, 'service_unavailable')
+        data = None
+        try:
+            data = self._me_payload(card)
+        except Exception:
+            data = None
+        return self._json({'ok': True, 'me': data})
 
     def _change_password(self):
         card = self._auth_card()
@@ -1060,6 +1246,9 @@ class Handler(BaseHTTPRequestHandler):
                 handled = True
             if isinstance(body.get('auth'), list):
                 STORE.ack_auth(body.get('auth'))
+                handled = True
+            if isinstance(body.get('profile'), list):
+                STORE.ack_profile(body.get('profile'))
                 handled = True
             if not handled:
                 return self._err(400, 'bad_request')
