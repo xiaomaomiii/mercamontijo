@@ -1,6 +1,6 @@
 # MERCAMONTIJO 会员中心（GitHub + Render）
 
-MERCAMONTIJO 的会员积分 / 储值云端页面。Render 免费 Web Service 跑服务，GitHub 私有仓库当磁盘，
+MERCAMONTIJO 的会员储值云端页面。Render 免费 Web Service 跑服务，GitHub 私有仓库当磁盘，
 门店的 `pda_server.exe` 主动外连做双向同步（门店不需要公网 IP）。
 
 - 品牌：**MERCAMONTIJO**（Bazar Center · Venta Directa），页面不显示 CJ/JD。
@@ -9,11 +9,13 @@ MERCAMONTIJO 的会员积分 / 储值云端页面。Render 免费 Web Service �
 - 线上地址：`https://mercamontijo.onrender.com`（Render 旧服务改名不会改 onrender.com 子域名，因此另建同名新服务 `srv-dckkbtd6e07s738bvjj0`，旧服务已删除）。
 - 页面语言（10 种，自动识别浏览器语言并记忆）：Español、English、中文、हिन्दी、اردو、العربية、Français、Português、Română、Русский（阿拉伯语/乌尔都语自动 RTL）。
 
-## 功能
+## 功能（v1.45 直接返储值）
 
-- 顾客页面：卡号 / 手机号 / 邮箱 + 密码登录；店员给的初始密码首次登录必须设置新密码（改密经同步写回门店 t_pda_vip_auth）；查看积分、储值余额、累计消费、积分/储值流水；电子会员码（Code128 条码）；自助积分兑换储值（100 积分 = 1 €）。页面禁止缩放，西班牙语「Total de Compras」，会员页带汉堡菜单。首页的积分流水、储值流水、兑换记录都只显示最近 5 条，点「查看全部」进入「全部记录」页（积分 / 储值 / 兑换记录）看完整记录；云端保留最近 150 条流水与 200 条兑换记录。
-- 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求与顾客改密（`pending_auth`），在凌扬数据库里完成扣积分、加储值、更新密码后回执。
-- 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
+- 顾客页面：卡号 / 手机号 / 邮箱 + 密码登录；储值余额、累计消费、储值流水；电子会员码（Code128 条码）。页面禁止缩放，西班牙语「Total de Compras」，会员页带汉堡菜单。首页流水只显示最近 5 条，点「查看全部」进入「全部记录」页看完整记录；云端保留最近 150 条流水。
+- 新会员注册：门店控制面板开号只需【手机号 + 卡类型 + 初始登录密码】；顾客首次用初始密码登录后进入注册页，填写姓名、身份证、电话（默认预填开号手机号）、邮箱并设置 6-20 位新密码，提交后同时修改密码并生成注册资料，经云端 `pending_profile` 同步由门店 `pda_server.exe` 回写凌扬 `t_vip_info`（`hr` / `z#` / `ten` / `Email`），完成后回执 `ack profile`。老会员（`must_change=0`）直接登录即可。
+- 消费返储值：购买后按消费 1% 即时返到储值余额（凌扬侧规则），不再产生积分、不再需要积分兑换；`/api/redeem` 已停用（返回 410 `redeem_disabled`），页面不再显示积分与兑换。历史积分按 100:1 一次性转储值并清零。
+- 门店同步：`pda_server.exe` 每 10 秒推送凌扬 `t_vip_info` 会员快照（含手机、身份证 `z#`、邮箱 `Email`）/ 密码哈希（含 `must_change`）/ 流水（每位会员每种最近 120 条），并拉取待处理的兑换请求、顾客改密（`pending_auth`）与注册资料（`pending_profile`），在凌扬数据库里更新密码与资料后回执。
+- 数据持久化：私有库 `xiaomaomiii/mercamontijo-data` 的 `data/members.json`（含 `pending_profile`）、`data/auth.json`、`data/flows.json`、`data/redeems.json`（每次写入都是 GitHub commit，可在仓库历史里追溯/回滚）。
 - 所有接口只读写本服务内存缓存 + GitHub，重启后自动从 GitHub 恢复。
 
 ## 环境变量（Render）
@@ -26,13 +28,13 @@ MERCAMONTIJO 的会员积分 / 储值云端页面。Render 免费 Web Service �
 | `GITHUB_REPO` | 数据仓库，默认 `xiaomaomiii/mercamontijo-data` |
 | `VIP_STORE_NAME` | 显示品牌，固定 `MERCAMONTIJO`（即使被改成 CJ/JD 也会强制回 MERCAMONTIJO） |
 | `VIP_CANONICAL_HOST` | 可选；旧域名访问时 302 跳到该主机 |
-| `VIP_REDEEM_RATE` / `VIP_REDEEM_EUR` | 兑换比例，默认 100 分 → 1.00 € |
+| `VIP_REDEEM_RATE` / `VIP_REDEEM_EUR` | 旧积分兑换比例（v1.45 起仅保留兼容字段，兑换接口已停用） |
 
 ## 门店 `server_cfg.json` 需要配置
 
 ```json
 {
-  "vip_cloud_url": "https://<服务地址>",
+  "vip_cloud_url": "https://mercamontijo.onrender.com",
   "vip_sync_key": "<与 Render 的 SYNC_KEY 相同>",
   "vip_sync_interval": 10
 }
