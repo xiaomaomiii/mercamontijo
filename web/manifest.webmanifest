@@ -1,0 +1,26 @@
+{
+  "name": "MERCAMONTIJO · Club de Clientes",
+  "short_name": "MERCAMONTIJO",
+  "description": "Club de Clientes: consulta tu saldo, muestra tu tarjeta digital y accede a tu cuenta.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7ec",
+  "theme_color": "#12280a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
