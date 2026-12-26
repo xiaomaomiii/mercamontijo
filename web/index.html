@@ -189,6 +189,15 @@ img.emblem{display:block;object-fit:contain;background:transparent;border:none;b
 .mc-stat b{display:inline-block;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.3px;line-height:1;white-space:nowrap}
 .mc-stat b span{font-size:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0;text-transform:none;display:inline}
 .mc-stat b small{font-family:var(--sans);font-size:12px;font-weight:600;opacity:.7;margin-inline-start:3px}
+.mc-wallet-row{position:relative;z-index:1;display:flex;gap:8px;margin-top:16px}
+.wallet-btn{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:38px;padding:0 10px;border-radius:11px;font-family:var(--sans);font-size:11.5px;font-weight:700;
+  letter-spacing:.2px;cursor:pointer;border:1px solid transparent;transition:transform .12s,filter .15s}
+.wallet-btn:hover{filter:brightness(1.08)}
+.wallet-btn:active{transform:scale(.97)}
+.wallet-btn svg{width:15px;height:15px;flex:none}
+.wallet-btn.w-apple{background:#080808;color:#fff;border-color:rgba(255,255,255,.26)}
+.wallet-btn.w-google{background:#fafcef;color:#14230b;border-color:rgba(20,35,11,.14)}
 
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 12px 12px;box-shadow:0 8px 22px rgba(20,40,10,.045)}
@@ -1121,6 +1130,16 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
       <div id="mcCard" class="mc-cardno" dir="ltr">—</div>
       <div class="mc-bottom">
         <div class="mc-stat"><span data-i18n="balance">Saldo</span><b><span id="mcBalance">0.00</span><small>€</small></b></div>
+      </div>
+      <div class="mc-wallet-row">
+        <button class="wallet-btn w-apple" type="button" onclick="addApplePay()">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 .9 0 1.3-.6 2.4-.6 1.1 0 1.4.6 2.4.6 1 0 1.7-1 2.3-2 .7-1 1-2 1-2.1-.1 0-2.2-.8-2.2-3.3zM14.3 6.2c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.3.9.1 1.8-.4 2.3-1.1z"/></svg>
+          <span>Apple Wallet</span>
+        </button>
+        <button class="wallet-btn w-google" type="button" onclick="addGooglePay()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.2-1.9 2.9v2.4h3.1c1.8-1.7 3-4.1 3-7.1z"/><path fill="#34A853" d="M12 22c2.6 0 4.7-.9 6.3-2.4l-3.1-2.4c-.9.6-2 1-3.2 1-2.4 0-4.5-1.6-5.2-3.8H3.6v2.5C5.2 19.8 8.4 22 12 22z"/><path fill="#FBBC05" d="M6.8 14.4c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V8.1H3.6A9.9 9.9 0 002 12c0 1.6.4 3.1 1.1 4.4l3.7-2z"/><path fill="#EA4335" d="M12 6.8c1.4 0 2.7.5 3.7 1.4l2.8-2.8C16.7 3.8 14.6 3 12 3 8.4 3 5.2 5.2 3.6 8.1l3.2 2.5c.7-2.2 2.8-3.8 5.2-3.8z"/></svg>
+          <span>Google Pay</span>
+        </button>
       </div>
     </div>
 
@@ -3986,6 +4005,37 @@ function openModal(){
   if(state.me && state.me.member) drawBarcode(state.me.member.card);
 }
 function closeModal(){ $('codeModal').classList.add('hidden'); }
+
+// ---------- Apple Wallet / Google Pay ----------
+function walletNotice(){
+  var l = (state.lang || 'es').toLowerCase();
+  if(l.indexOf('zh') === 0) return '会员卡钱包数据已生成。要正式添加到 Apple Wallet / Google Pay，需先在 Render 配置 Apple 签名证书或 Google Pay 发行方凭据；目前可先下载卡券数据。';
+  if(l.indexOf('en') === 0) return 'Wallet pass data is ready. To add this card to Apple Wallet or Google Pay, configure the Apple signing certificate or Google Pay issuer credentials in Render first.';
+  return 'Los datos de la tarjeta están listos. Para añadirla a Apple Wallet o Google Pay, configura antes el certificado de Apple o las credenciales de emisor de Google Pay en Render.';
+}
+function downloadWalletPass(j, ext){
+  var bin = atob(j.pass || ''), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var url = URL.createObjectURL(new Blob([bytes], {type: 'application/json'}));
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'mercamontijo_' + (j.serialNumber || 'card') + '.' + ext;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function addWalletPass(kind){
+  if(!state.me || !state.me.member){ showLogin(); return; }
+  api('/api/' + (kind === 'apple' ? 'apple-pay-pass' : 'google-pay-pass'))
+    .then(function(j){
+      if(!j.ready) alert(walletNotice());
+      downloadWalletPass(j, j.ready ? (kind === 'apple' ? 'pkpass' : 'json') : 'pass.json');
+    })
+    .catch(function(){ alert(walletNotice()); });
+}
+function addApplePay(){ addWalletPass('apple'); }
+function addGooglePay(){ addWalletPass('google'); }
 
 // ---------- events ----------
 $('loginForm').addEventListener('submit', login);
