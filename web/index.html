@@ -30,6 +30,11 @@
 <meta name="twitter:image" content="https://mercamontijo.onrender.com/assets/share.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MERCAMONTIJO">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
   --bg:#f4f7ec; --card:#ffffff; --ink:#14230b; --sub:#5f6f52; --line:#dde7cc;
@@ -697,6 +702,26 @@ body.menu-open{overflow:hidden}
 .terms-scroll p{margin:0 0 4px}
 .terms-copy{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--sub);text-align:center}
 .terms-sheet .btn{margin-top:12px;height:46px;flex:none}
+/* 添加到主屏幕教学（v1.58） */
+#a2hsModal{z-index:80}
+.a2hs-sheet{max-width:430px;max-height:min(90vh,760px);display:flex;flex-direction:column;text-align:start;padding-bottom:16px}
+.a2hs-body{overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.a2hs-hero{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:16px;
+  background:linear-gradient(145deg,#173a0c,#0e2407);color:#fafcef;margin-bottom:14px}
+.a2hs-phone{width:58px;height:58px;flex:none;border-radius:14px;background:rgba(250,252,239,.1);
+  border:1px solid rgba(212,240,106,.45);display:flex;align-items:center;justify-content:center}
+.a2hs-phone img{width:44px;height:44px;object-fit:contain;border-radius:10px}
+.a2hs-sub{margin:0;font-size:12px;line-height:1.5;color:rgba(250,252,239,.88)}
+.a2hs-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.a2hs-step{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border-radius:14px;
+  background:#f6faee;border:1px solid var(--line)}
+.a2hs-num{width:24px;height:24px;flex:none;border-radius:50%;background:var(--emerald);color:#fafcef;
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.a2hs-step span:last-child{font-size:12.5px;line-height:1.5;color:#33452a}
+.a2hs-step b{color:var(--emerald)}
+.a2hs-install{margin-bottom:10px;height:46px}
+.a2hs-note{font-size:11px;line-height:1.5;color:var(--sub);text-align:center;margin:0 4px}
+.a2hs-sheet .btn{margin-top:10px;height:46px;flex:none}
 .prof-card{border-radius:24px;padding:18px 16px 14px;border:1px solid rgba(23,58,12,.09);background:linear-gradient(180deg,#ffffff,#fdfef9);box-shadow:0 20px 44px -26px rgba(20,40,10,.38),inset 0 1px 0 rgba(255,255,255,.95)}
 .prof-hero{display:flex;align-items:center;gap:12px;padding:2px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:2px}
 .prof-hero b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.25}
@@ -1243,6 +1268,10 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
       <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
       <span class="dlabel" data-i18n="menuProfile">Mis datos</span>
     </button>
+    <button class="ditem" id="menuInstallBtn" type="button">
+      <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01M12 8v6M9 11h6"/></svg></span>
+      <span class="dlabel" id="menuInstallTxt">Añadir a la pantalla de inicio</span>
+    </button>
     <button class="ditem" type="button" data-nav="top">
       <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
       <span class="dlabel" data-i18n="menuOverview">Resumen</span>
@@ -1375,6 +1404,26 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
       <div class="terms-copy" data-i18n="termsCopyright">© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.</div>
     </div>
     <button id="termsOk" class="btn ghost" type="button" data-i18n="termsOk">Entendido</button>
+  </div>
+</div>
+
+<!-- 添加到主屏幕教学（v1.58） -->
+<div id="a2hsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
+  <div class="sheet-box a2hs-sheet">
+    <div class="sheet-head">
+      <h3 id="a2hsTitle">Añadir a la pantalla de inicio</h3>
+      <button id="a2hsClose" class="close-x" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="a2hs-body">
+      <div class="a2hs-hero">
+        <div class="a2hs-phone"><img src="assets/logo-mark.png" alt="" width="44" height="44"></div>
+        <p id="a2hsSub" class="a2hs-sub"></p>
+      </div>
+      <div id="a2hsSteps" class="a2hs-steps"></div>
+      <button id="a2hsInstallBtn" class="btn a2hs-install hidden" type="button"></button>
+      <p id="a2hsNote" class="a2hs-note"></p>
+    </div>
+    <button id="a2hsGotIt" class="btn" type="button"></button>
   </div>
 </div>
 
@@ -3348,6 +3397,160 @@ var I18N = {
   }
 };
 
+// v1.58: 首次登录「添加到主屏幕」教学（10 语言）
+var A2HS_I18N = {
+  "es": {
+    "title": "Añade tu tarjeta a la pantalla de inicio",
+    "sub": "Así tendrás tu tarjeta de socio a mano con un toque, sin escribir la dirección cada vez.",
+    "gotIt": "Entendido", "install": "Añadir a la pantalla de inicio",
+    "note": "Puedes volver a ver esta guía desde el menú ☰ → Añadir a la pantalla de inicio.",
+    "ios1": "Pulsa el botón <b>Compartir</b> (cuadrado con flecha) abajo en Safari.",
+    "ios2": "Desliza hacia abajo y elige <b>«Añadir a pantalla de inicio»</b>.",
+    "ios3": "Pulsa <b>«Añadir»</b> arriba a la derecha. Ya tendrás el icono.",
+    "and1": "Pulsa los <b>tres puntos ⋮</b> arriba a la derecha de Chrome.",
+    "and2": "Elige <b>«Añadir a la pantalla de inicio»</b> o <b>«Instalar aplicación»</b>.",
+    "and3": "Confirma con <b>«Añadir»</b> o <b>«Instalar»</b>.",
+    "other1": "Abre el menú de tu navegador.",
+    "other2": "Busca <b>«Añadir a la pantalla de inicio»</b> o <b>«Instalar»</b>.",
+    "other3": "Confirma para guardar el acceso directo."
+  },
+  "en": {
+    "title": "Add your card to the home screen",
+    "sub": "Open your membership card with one tap, without typing the address every time.",
+    "gotIt": "Got it", "install": "Add to home screen",
+    "note": "You can see this guide again from the ☰ menu → Add to home screen.",
+    "ios1": "Tap the <b>Share</b> button (square with arrow) at the bottom of Safari.",
+    "ios2": "Scroll down and choose <b>“Add to Home Screen”</b>.",
+    "ios3": "Tap <b>“Add”</b> at the top right. The icon will appear on your phone.",
+    "and1": "Tap the <b>three dots ⋮</b> at the top right of Chrome.",
+    "and2": "Choose <b>“Add to Home screen”</b> or <b>“Install app”</b>.",
+    "and3": "Confirm with <b>“Add”</b> or <b>“Install”</b>.",
+    "other1": "Open your browser menu.",
+    "other2": "Look for <b>“Add to Home screen”</b> or <b>“Install”</b>.",
+    "other3": "Confirm to save the shortcut."
+  },
+  "zh": {
+    "title": "把会员卡添加到手机桌面",
+    "sub": "添加到桌面后，点一下图标就能打开会员卡，不用每次输入网址。",
+    "gotIt": "知道了", "install": "一键添加到桌面",
+    "note": "以后可从菜单 ☰ →「把会员卡添加到手机桌面」重新查看本教程。",
+    "ios1": "点击 Safari 底部的 <b>「分享」</b> 按钮（方框带向上箭头）。",
+    "ios2": "向下滑动，选择 <b>「添加到主屏幕」</b>。",
+    "ios3": "点右上角 <b>「添加」</b>，桌面就会出现会员卡图标。",
+    "and1": "点击 Chrome 右上角的 <b>「⋮」</b> 三个点菜单。",
+    "and2": "选择 <b>「添加到主屏幕」</b> 或 <b>「安装应用」</b>。",
+    "and3": "点 <b>「添加」</b> 或 <b>「安装」</b> 确认即可。",
+    "other1": "打开浏览器的菜单。",
+    "other2": "找到 <b>「添加到主屏幕」</b> 或 <b>「安装」</b>。",
+    "other3": "确认后即可保存桌面快捷方式。"
+  },
+  "hi": {
+    "title": "अपना कार्ड होम स्क्रीन में जोड़ें",
+    "sub": "एक टैप में सदस्यता कार्ड खोलें, हर बार पता लिखने की ज़रूरत नहीं।",
+    "gotIt": "समझ गया", "install": "होम स्क्रीन में जोड़ें",
+    "note": "यह गाइड फिर से ☰ मेनू → होम स्क्रीन में जोड़ें से देख सकते हैं।",
+    "ios1": "Safari के नीचे <b>शेयर</b> बटन (तीर वाला बॉक्स) दबाएँ।",
+    "ios2": "नीचे स्क्रॉल करें और <b>“होम स्क्रीन में जोड़ें”</b> चुनें।",
+    "ios3": "ऊपर दाएँ <b>“जोड़ें”</b> दबाएँ; आइकन हो जाएगा।",
+    "and1": "Chrome के ऊपर दाएँ <b>तीन बिंदु ⋮</b> दबाएँ।",
+    "and2": "<b>“होम स्क्रीन में जोड़ें”</b> या <b>“ऐप इंस्टॉल करें”</b> चुनें।",
+    "and3": "<b>“जोड़ें”</b> या <b>“इंस्टॉल”</b> से पुष्टि करें।",
+    "other1": "अपने ब्राउज़र का मेनू खोलें।",
+    "other2": "<b>“होम स्क्रीन में जोड़ें”</b> या <b>“इंस्टॉल”</b> खोजें।",
+    "other3": "पुष्टि करके शॉर्टकट सेव करें।"
+  },
+  "ur": {
+    "title": "اپنا کارڈ ہوم اسکرین میں شامل کریں",
+    "sub": "ایک ٹیپ میں ممبرشپ کارڈ کھولیں، ہر بار ایڈریس لکھنے کی ضرورت نہیں۔",
+    "gotIt": "سمجھ گیا", "install": "ہوم اسکرین میں شامل کریں",
+    "note": "یہ رہنمائی دوبارہ ☰ مینو → ہوم اسکرین میں شامل کریں سے دیکھ سکتے ہیں۔",
+    "ios1": "Safari کے نیچے <b>شیئر</b> بٹن (تیر والا خانہ) دبائیں۔",
+    "ios2": "نیچے اسکرول کریں اور <b>“ہوم اسکرین میں شامل کریں”</b> منتخب کریں۔",
+    "ios3": "اوپر دائیں <b>“شامل کریں”</b> دبائیں؛ آئیکن آ جائے گا۔",
+    "and1": "Chrome کے اوپر دائیں <b>تین نقطے ⋮</b> دبائیں۔",
+    "and2": "<b>“ہوم اسکرین میں شامل کریں”</b> یا <b>“ایپ انسٹال کریں”</b> منتخب کریں۔",
+    "and3": "<b>“شامل کریں”</b> یا <b>“انسٹال”</b> سے تصدیق کریں۔",
+    "other1": "اپنے براؤزر کا مینو کھولیں۔",
+    "other2": "<b>“ہوم اسکرین میں شامل کریں”</b> یا <b>“انسٹال”</b> تلاش کریں۔",
+    "other3": "تصدیق کر کے شارٹ کٹ محفوظ کریں۔"
+  },
+  "ar": {
+    "title": "أضف بطاقتك إلى الشاشة الرئيسية",
+    "sub": "افتح بطاقة العضوية بلمسة واحدة دون كتابة العنوان في كل مرة.",
+    "gotIt": "فهمت", "install": "إضافة إلى الشاشة الرئيسية",
+    "note": "يمكنك إعادة عرض هذا الدليل من القائمة ☰ → إضافة إلى الشاشة الرئيسية.",
+    "ios1": "اضغط زر <b>المشاركة</b> (مربع بسهم) أسفل Safari.",
+    "ios2": "مرّر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.",
+    "ios3": "اضغط <b>«إضافة»</b> أعلى اليمين؛ سيظهر الأيقونة.",
+    "and1": "اضغط <b>النقاط الثلاث ⋮</b> أعلى يمين Chrome.",
+    "and2": "اختر <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.",
+    "and3": "أكّد بـ <b>«إضافة»</b> أو <b>«تثبيت»</b>.",
+    "other1": "افتح قائمة المتصفح.",
+    "other2": "ابحث عن <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت»</b>.",
+    "other3": "أكّد لحفظ الاختصار."
+  },
+  "fr": {
+    "title": "Ajoutez votre carte à l'écran d'accueil",
+    "sub": "Ouvrez votre carte de membre en un geste, sans saisir l'adresse à chaque fois.",
+    "gotIt": "Compris", "install": "Ajouter à l'écran d'accueil",
+    "note": "Vous pouvez revoir ce guide depuis le menu ☰ → Ajouter à l'écran d'accueil.",
+    "ios1": "Touchez le bouton <b>Partager</b> (carré avec flèche) en bas de Safari.",
+    "ios2": "Faites défiler vers le bas et choisissez <b>«Sur l'écran d'accueil»</b>.",
+    "ios3": "Touchez <b>«Ajouter»</b> en haut à droite. L'icône apparaîtra.",
+    "and1": "Touchez les <b>trois points ⋮</b> en haut à droite de Chrome.",
+    "and2": "Choisissez <b>«Ajouter à l'écran d'accueil»</b> ou <b>«Installer l'application»</b>.",
+    "and3": "Confirmez avec <b>«Ajouter»</b> ou <b>«Installer»</b>.",
+    "other1": "Ouvrez le menu de votre navigateur.",
+    "other2": "Cherchez <b>«Ajouter à l'écran d'accueil»</b> ou <b>«Installer»</b>.",
+    "other3": "Confirmez pour enregistrer le raccourci."
+  },
+  "pt": {
+    "title": "Adicione o seu cartão ao ecrã inicial",
+    "sub": "Abra o cartão de sócio com um toque, sem escrever o endereço cada vez.",
+    "gotIt": "Entendido", "install": "Adicionar ao ecrã inicial",
+    "note": "Pode ver este guia novamente no menu ☰ → Adicionar ao ecrã inicial.",
+    "ios1": "Toque no botão <b>Partilhar</b> (quadrado com seta) em baixo no Safari.",
+    "ios2": "Deslize para baixo e escolha <b>«Adicionar ao Ecrã de Início»</b>.",
+    "ios3": "Toque em <b>«Adicionar»</b> no canto superior direito.",
+    "and1": "Toque nos <b>três pontos ⋮</b> no canto superior direito do Chrome.",
+    "and2": "Escolha <b>«Adicionar ao ecrã inicial»</b> ou <b>«Instalar aplicação»</b>.",
+    "and3": "Confirme com <b>«Adicionar»</b> ou <b>«Instalar»</b>.",
+    "other1": "Abra o menu do navegador.",
+    "other2": "Procure <b>«Adicionar ao ecrã inicial»</b> ou <b>«Instalar»</b>.",
+    "other3": "Confirme para guardar o atalho."
+  },
+  "ro": {
+    "title": "Adaugă cardul pe ecranul de start",
+    "sub": "Deschide cardul de membru cu o singură atingere, fără să scrii adresa de fiecare dată.",
+    "gotIt": "Am înțeles", "install": "Adaugă pe ecranul de start",
+    "note": "Poți revedea acest ghid din meniul ☰ → Adaugă pe ecranul de start.",
+    "ios1": "Apasă butonul <b>Partajează</b> (pătrat cu săgeată) jos în Safari.",
+    "ios2": "Derulează în jos și alege <b>«Adaugă pe ecranul de start»</b>.",
+    "ios3": "Apasă <b>«Adaugă»</b> sus dreapta; pictograma va apărea.",
+    "and1": "Apasă <b>cele trei puncte ⋮</b> sus dreapta în Chrome.",
+    "and2": "Alege <b>«Adaugă pe ecranul de start»</b> sau <b>«Instalează aplicația»</b>.",
+    "and3": "Confirmă cu <b>«Adaugă»</b> sau <b>«Instalează»</b>.",
+    "other1": "Deschide meniul browserului.",
+    "other2": "Caută <b>«Adaugă pe ecranul de start»</b> sau <b>«Instalează»</b>.",
+    "other3": "Confirmă pentru a salva scurtătura."
+  },
+  "ru": {
+    "title": "Добавьте карту на главный экран",
+    "sub": "Открывайте карту участника одним нажатием, без ввода адреса каждый раз.",
+    "gotIt": "Понятно", "install": "Добавить на главный экран",
+    "note": "Инструкцию можно открыть снова в меню ☰ → Добавить на главный экран.",
+    "ios1": "Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой) внизу Safari.",
+    "ios2": "Прокрутите вниз и выберите <b>«На экран «Домой»»</b>.",
+    "ios3": "Нажмите <b>«Добавить»</b> справа сверху — значок появится на телефоне.",
+    "and1": "Нажмите <b>три точки ⋮</b> справа сверху в Chrome.",
+    "and2": "Выберите <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.",
+    "and3": "Подтвердите кнопкой <b>«Добавить»</b> или <b>«Установить»</b>.",
+    "other1": "Откройте меню браузера.",
+    "other2": "Найдите <b>«Добавить на главный экран»</b> или <b>«Установить»</b>.",
+    "other3": "Подтвердите, чтобы сохранить ярлык."
+  }
+};
+
 var state = {lang:'es', token:'', me:null, busy:false, timer:null, lastSync:0, loginBusy:false, hidden:false, mustChange:false, cpBusy:false, cpMode:'change', inviteToken:'', profileExtra:null};
 var $ = function(id){return document.getElementById(id);};
 var vis = document.visibilityState || 'visible';
@@ -3714,6 +3917,7 @@ function loadInvite(token){
 }
 function openMenu(){
   var d = $('drawer'); if(!d) return;
+  var mt = $('menuInstallTxt'); if(mt) mt.textContent = a2hsEvent ? a2t('install') : a2t('title');
   d.classList.add('open'); d.setAttribute('aria-hidden','false');
   $('menuOverlay').classList.remove('hidden');
   $('menuBtn').classList.add('on'); $('menuBtn').setAttribute('aria-expanded','true');
@@ -3793,9 +3997,9 @@ function changePwd(e){
       }
       state.mustChange = false; state.cpMode = 'change'; state.inviteToken = '';
       state.me = j.me || null; state.lastSync = Date.now();
-      if(state.me){ showDash(); renderAll(); schedule(8000); }
+      if(state.me){ showDash(); renderAll(); schedule(8000); maybeShowA2HS(); }
       else {
-        api('/api/me').then(function(j2){ state.me = j2; showDash(); renderAll(); schedule(8000); })
+        api('/api/me').then(function(j2){ state.me = j2; showDash(); renderAll(); schedule(8000); maybeShowA2HS(); })
           .catch(function(){ showLogin(); });
       }
     })
@@ -3843,6 +4047,7 @@ function login(e){
       if(j.must_change){ loadRegisterInfo(); return; }
       showDash(); state.lastSync = Date.now(); renderAll();
       schedule(8000);
+      maybeShowA2HS();
     })
     .catch(function(err){
       if(err.code === 'banned') setLoginMsg(T('errBanned'));
@@ -4037,7 +4242,73 @@ function addWalletPass(kind){
 function addApplePay(){ addWalletPass('apple'); }
 function addGooglePay(){ addWalletPass('google'); }
 
+// ---------- 首次登录：添加到主屏幕教学（v1.58） ----------
+var A2HS_SEEN = 'mm_a2hs_seen_v1';
+var a2hsEvent = null;
+function a2t(k){
+  var d = A2HS_I18N[state.lang] || A2HS_I18N.es;
+  return d[k] || A2HS_I18N.es[k] || '';
+}
+function a2hsPlatform(){
+  var ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/i.test(ua)) return 'ios';
+  if(/Android/i.test(ua)) return 'android';
+  if(/Mobile/i.test(ua)) return 'other';
+  return 'desktop';
+}
+function isA2HSStandalone(){
+  try{ if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; }catch(e){}
+  return !!navigator.standalone;
+}
+function a2hsSeen(){ try{ return localStorage.getItem(A2HS_SEEN) === '1'; }catch(e){ return false; } }
+function a2hsMarkSeen(){ try{ localStorage.setItem(A2HS_SEEN, '1'); }catch(e){} }
+function openA2HS(){
+  var p = a2hsPlatform();
+  if(p === 'desktop') p = 'other';
+  $('a2hsTitle').textContent = a2t('title');
+  $('a2hsSub').textContent = a2t('sub');
+  $('a2hsGotIt').textContent = a2t('gotIt');
+  $('a2hsNote').textContent = a2t('note');
+  var steps = [a2t(p + '1'), a2t(p + '2'), a2t(p + '3')], html = '';
+  for(var i = 0; i < steps.length; i++){
+    html += '<div class="a2hs-step"><span class="a2hs-num">' + (i + 1) + '</span><span>' + steps[i] + '</span></div>';
+  }
+  $('a2hsSteps').innerHTML = html;
+  var ib = $('a2hsInstallBtn');
+  if(a2hsEvent && p !== 'ios'){ ib.textContent = a2t('install'); ib.classList.remove('hidden'); }
+  else ib.classList.add('hidden');
+  $('a2hsModal').classList.remove('hidden');
+}
+function closeA2HS(){ $('a2hsModal').classList.add('hidden'); }
+function maybeShowA2HS(){
+  if(a2hsSeen() || isA2HSStandalone() || a2hsPlatform() === 'desktop') return;
+  setTimeout(openA2HS, 600);
+}
+function initA2HS(){
+  var mi = $('menuInstallTxt'); if(mi) mi.textContent = a2t('title');
+  $('a2hsClose').addEventListener('click', function(){ a2hsMarkSeen(); closeA2HS(); });
+  $('a2hsGotIt').addEventListener('click', function(){ a2hsMarkSeen(); closeA2HS(); });
+  $('a2hsModal').addEventListener('click', function(e){
+    if(e.target === $('a2hsModal')){ a2hsMarkSeen(); closeA2HS(); }
+  });
+  $('menuInstallBtn').addEventListener('click', function(){ closeMenu(); openA2HS(); });
+  $('a2hsInstallBtn').addEventListener('click', function(){
+    if(!a2hsEvent) return;
+    a2hsEvent.prompt();
+    a2hsEvent.userChoice.then(function(){ a2hsMarkSeen(); closeA2HS(); a2hsEvent = null; }).catch(function(){});
+  });
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); a2hsEvent = e;
+    var mt = $('menuInstallTxt'); if(mt) mt.textContent = a2t('install');
+  });
+  window.addEventListener('appinstalled', function(){ a2hsMarkSeen(); closeA2HS(); a2hsEvent = null; });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  }
+}
+
 // ---------- events ----------
+initA2HS();
 $('loginForm').addEventListener('submit', login);
 $('logoutBtn').addEventListener('click', doLogout);
 $('cpForm').addEventListener('submit', changePwd);
