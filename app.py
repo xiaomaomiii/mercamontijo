@@ -1166,6 +1166,14 @@ class Handler(BaseHTTPRequestHandler):
                                 'application/javascript; charset=utf-8'):
                     return
                 return self._err(404, 'not_found')
+            if path == '/manifest.webmanifest':
+                if self._static('manifest.webmanifest', 'application/manifest+json; charset=utf-8'):
+                    return
+                return self._err(404, 'not_found')
+            if path == '/sw.js':
+                if self._static('sw.js', 'application/javascript; charset=utf-8'):
+                    return
+                return self._err(404, 'not_found')
             if path.startswith('/MP_verify_') and path.endswith('.txt'):
                 if WX_VERIFY_TEXT:
                     return self._send(200, WX_VERIFY_TEXT.encode('utf-8'), 'text/plain; charset=utf-8')
