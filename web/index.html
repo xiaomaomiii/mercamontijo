@@ -749,6 +749,36 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-se
 body.desktop-card #homeView{display:none !important}
 body.desktop-card #menuHomeBtn,
 body.desktop-card #loginBackHome{display:none !important}
+/* v1.60: 暂时隐藏 Apple Wallet / Google Pay 按钮（待官方凭据） */
+.mc-wallet-row{display:none !important}
+/* v1.60: 会员等级与阶梯返利 */
+.mc-level{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  height:24px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.8px;
+  text-transform:uppercase;background:rgba(250,252,239,.14);border:1px solid rgba(250,252,239,.34);color:#f4ffd1}
+.mc-level .lvl-dot{width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.mc-level[data-tier="silver"]{background:rgba(226,232,240,.2);border-color:rgba(226,232,240,.55);color:#f8fbff}
+.mc-level[data-tier="gold"]{background:rgba(218,178,62,.24);border-color:rgba(245,214,110,.75);color:#ffe9a8}
+.level-panel .panel-head{align-items:center;flex-wrap:wrap}
+.lvl-pill{margin-inline-start:auto;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;
+  color:#173a0c;background:#e6f5c8;border:1px solid #c6e39a;white-space:nowrap}
+.lvl-rule{font-size:11.5px;color:var(--sub);line-height:1.5;margin:-2px 0 12px}
+.lvl-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lvl-tier{position:relative;padding:11px 9px;border-radius:14px;border:1.5px solid var(--line);
+  background:#f8fbf2;text-align:center;transition:border-color .15s,background .15s}
+.lvl-tier b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1;color:var(--ink)}
+.lvl-tier span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--sub)}
+.lvl-tier small{display:block;margin-top:3px;font-size:10px;color:#8f9b86}
+.lvl-tier.on{border-color:#8cc53a;background:linear-gradient(160deg,#eef9d9,#f8fdf0);box-shadow:0 6px 16px rgba(46,110,21,.09)}
+.lvl-tier.on b{color:var(--green)}
+.lvl-tier.on span{color:var(--emerald)}
+.lvl-track{height:8px;border-radius:99px;background:#e8eede;overflow:hidden;margin-top:13px}
+.lvl-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6fb51f,#2e6e15);transition:width .3s}
+.lvl-next{margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.5}
+.lvl-next b{color:var(--emerald)}
+@media (max-width:430px){
+  .lvl-tier b{font-size:16px}
+  .lvl-tier span{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -1157,6 +1187,7 @@ body.desktop-card #loginBackHome{display:none !important}
       </div>
       <div id="mcName" class="mc-name">—</div>
       <div id="mcCard" class="mc-cardno" dir="ltr">—</div>
+      <div id="mcLevel" class="mc-level" data-tier="base"><i class="lvl-dot"></i><span id="mcLevelTxt">—</span></div>
       <div class="mc-bottom">
         <div class="mc-stat"><span data-i18n="balance">Saldo</span><b><span id="mcBalance">0.00</span><small>€</small></b></div>
       </div>
@@ -1176,6 +1207,22 @@ body.desktop-card #loginBackHome{display:none !important}
       <div class="stat accent"><span data-i18n="balance">Saldo</span><b><span id="stBalance">0.00</span><small>€</small></b></div>
       <div class="stat"><span data-i18n="totalSpent">Total de Compras</span><b><span id="stSpent">0.00</span><small>€</small></b></div>
       <div class="stat"><span data-i18n="memberSince">Cliente desde</span><b id="stSince">—</b></div>
+    </div>
+
+    <div class="panel level-panel" id="levelPanel">
+      <div class="panel-head">
+        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3z"/></svg></div>
+        <h2 data-i18n="levelTitle">Nivel de socio</h2>
+        <span class="lvl-pill" id="lvlPill">—</span>
+      </div>
+      <p class="panel-sub lvl-rule" data-i18n="levelTierRule">—</p>
+      <div class="lvl-tiers">
+        <div class="lvl-tier" data-tier="base"><b>1%</b><span data-i18n="levelBase">Base</span><small>&lt; 500 €</small></div>
+        <div class="lvl-tier" data-tier="silver"><b>2,5%</b><span data-i18n="levelSilver">Plata</span><small>500 – 1000 €</small></div>
+        <div class="lvl-tier" data-tier="gold"><b>4,8%</b><span data-i18n="levelGold">Oro</span><small>1000 € +</small></div>
+      </div>
+      <div class="lvl-track"><div class="lvl-fill" id="lvlFill"></div></div>
+      <div class="lvl-next" id="lvlNext">—</div>
     </div>
 
     <div class="panel">
@@ -1471,7 +1518,7 @@ var LANGS = [
 var I18N = {
   "es": {
     "title": "MERCAMONTIJO · Club de Clientes",
-    "shareDesc": "Consulta tu saldo y tus compras, muestra tu tarjeta digital y recibe un 1% de vuelta en cada compra.",
+    "shareDesc": "Consulta tu saldo y tus compras, muestra tu tarjeta digital y recibe hasta un 4,8% según tu nivel.",
     "club": "Club de Clientes",
     "tagline": "Bazar Center · Venta Directa",
     "loginTitle": "Tu tarjeta de cliente",
@@ -1479,7 +1526,7 @@ var I18N = {
     "cardLabel": "Tarjeta, teléfono o correo",
     "pwdLabel": "Contraseña",
     "loginBtn": "Entrar",
-    "perk1": "1% de cada compra vuelve a tu saldo",
+    "perk1": "Del 1% al 4,8% de cada compra vuelve a tu saldo según tu nivel",
     "perk2": "Sin puntos: el saldo se suma al instante",
     "perk3": "Muestra tu tarjeta digital en caja",
     "loginFoot": "Usa tu teléfono, tarjeta o correo y la contraseña que te dieron en tienda. La primera vez completarás tu registro y crearás tu contraseña.",
@@ -1623,8 +1670,8 @@ var I18N = {
     "homeSeeReviews": "Ver las reseñas",
     "homeWriteReview": "Escribir una reseña",
     "homeClubKicker": "Club de Clientes",
-    "homeClubTitle": "Cada compra te devuelve un 1%",
-    "homeClubText": "Pide tu tarjeta de socio en tienda: el 1% de cada compra vuelve a tu saldo al instante y lo enseñas desde el móvil en caja.",
+    "homeClubTitle": "Hasta un 4,8% de vuelta según tu nivel",
+    "homeClubText": "Pide tu tarjeta de socio en tienda: la devolución a tu saldo crece con tus compras (1%, 2,5% desde 500 € y 4,8% desde 1000 €) y la enseñas desde el móvil en caja.",
     "homeLoginBtn": "Entrar en mi tarjeta",
     "homeBackStore": "Volver a la tienda",
     "navMyCard": "Mi tarjeta",
@@ -1646,8 +1693,8 @@ var I18N = {
     "termsUpdated": "Última actualización: diciembre de 2026",
     "termsS1T": "1. La tarjeta del Club de Clientes",
     "termsS1B": "La tarjeta de socio es personal e intransferible y sirve para identificarte y acumular ventajas en Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Su uso está reservado a su titular.",
-    "termsS2T": "2. Saldo y devolución del 1%",
-    "termsS2B": "En cada compra se devuelve a tu saldo el 1% del importe, que podrás usar como descuento en compras posteriores en tienda. El saldo no se canjea por dinero en efectivo; las condiciones de uso y vigencia pueden consultarse en tienda.",
+    "termsS2T": "2. Saldo y devolución por nivel (1% – 4,8%)",
+    "termsS2B": "Según tus compras acumuladas se devuelve a tu saldo el 1% (menos de 500 €), el 2,5% (desde 500 €) o el 4,8% (desde 1000 €) del importe de cada compra, para usar como descuento en compras posteriores en tienda. El saldo no se canjea por dinero en efectivo; las condiciones de uso y vigencia pueden consultarse en tienda.",
     "termsS3T": "3. Registro y seguridad de la cuenta",
     "termsS3B": "Para activar la tarjeta y acceder a tu área personal debes registrarte con datos verdaderos y actualizados, y crear una contraseña personal. Eres responsable de guardar tu contraseña; si detectas un uso no autorizado, comunícalo de inmediato en tienda.",
     "termsS4T": "4. Protección de datos personales",
@@ -1660,11 +1707,18 @@ var I18N = {
     "termsDocs": "Términos de uso y la Política de privacidad",
     "termsErr": "Marca la casilla para aceptar los Términos de uso y continuar.",
     "termsOk": "Entendido",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Todos los derechos reservados."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Todos los derechos reservados.",
+    "levelTitle": "Nivel de socio",
+    "levelBase": "Base",
+    "levelSilver": "Plata",
+    "levelGold": "Oro",
+    "levelTierRule": "Cuanto más compras, más vuelve a tu saldo: 1% hasta 500 €, 2,5% desde 500 € y 4,8% desde 1000 €.",
+    "levelNext": "Te faltan {amt} para subir a {tier} y recibir {rate} de devolución",
+    "levelMax": "Nivel máximo alcanzado · 4,8% de devolución en cada compra."
   },
   "en": {
     "title": "MERCAMONTIJO · Members Club",
-    "shareDesc": "Check your balance and purchases, show your digital card and get 1% back on every purchase.",
+    "shareDesc": "Check your balance and purchases, show your digital card and get up to 4.8% back based on your tier.",
     "club": "Members Club",
     "tagline": "Bazar Center · Direct Sale",
     "loginTitle": "Your membership card",
@@ -1672,7 +1726,7 @@ var I18N = {
     "cardLabel": "Card, phone or email",
     "pwdLabel": "Password",
     "loginBtn": "Sign in",
-    "perk1": "1% of every purchase goes back to your balance",
+    "perk1": "1% to 4.8% of every purchase goes back to your balance by tier",
     "perk2": "No points: the credit is added instantly",
     "perk3": "Show your digital card at the till",
     "loginFoot": "Use your phone, card or email and the password given to you in store. On your first sign-in you will complete your registration and create your password.",
@@ -1816,8 +1870,8 @@ var I18N = {
     "homeSeeReviews": "See reviews",
     "homeWriteReview": "Write a review",
     "homeClubKicker": "Members Club",
-    "homeClubTitle": "Get 1% back on every purchase",
-    "homeClubText": "Ask for your member card in store: 1% of every purchase goes straight back to your balance, and you can show it from your phone at the till.",
+    "homeClubTitle": "Up to 4.8% back based on your tier",
+    "homeClubText": "Ask for your member card in store: your cashback grows with your total spending (1%, 2.5% from €500 and 4.8% from €1000), and you can show it from your phone at the till.",
     "homeLoginBtn": "Open my card",
     "homeBackStore": "Back to the shop",
     "navMyCard": "My card",
@@ -1839,8 +1893,8 @@ var I18N = {
     "termsUpdated": "Last updated: December 2026",
     "termsS1T": "1. The Members Club card",
     "termsS1B": "The membership card is personal and non-transferable and is used to identify you and collect benefits at Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Its use is reserved for its holder.",
-    "termsS2T": "2. Balance and 1% cashback",
-    "termsS2B": "On every purchase, 1% of the amount is returned to your balance, which can be used as a discount on later purchases in store. The balance cannot be exchanged for cash; conditions of use and validity may be checked in store.",
+    "termsS2T": "2. Balance and tiered cashback (1% – 4.8%)",
+    "termsS2B": "Based on your cumulative spending, 1% (under €500), 2.5% (from €500) or 4.8% (from €1000) of each purchase is returned to your balance for use as a discount on later purchases in store. The balance cannot be exchanged for cash; conditions of use and validity may be checked in store.",
     "termsS3T": "3. Registration and account security",
     "termsS3B": "To activate your card and access your account you must register with true, up-to-date details and create a personal password. You are responsible for keeping your password safe; if you notice unauthorised use, tell us in store immediately.",
     "termsS4T": "4. Personal data protection",
@@ -1853,11 +1907,18 @@ var I18N = {
     "termsDocs": "Terms of Use and Privacy Policy",
     "termsErr": "Please tick the box to accept the Terms of Use and continue.",
     "termsOk": "Got it",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · All rights reserved."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · All rights reserved.",
+    "levelTitle": "Membership tier",
+    "levelBase": "Base",
+    "levelSilver": "Silver",
+    "levelGold": "Gold",
+    "levelTierRule": "The more you spend, the more goes back to your balance: 1% under €500, 2.5% from €500 and 4.8% from €1000.",
+    "levelNext": "Spend {amt} more to reach {tier} and get {rate} back",
+    "levelMax": "Top tier reached · 4.8% back on every purchase."
   },
   "zh": {
     "title": "MERCAMONTIJO · 会员俱乐部",
-    "shareDesc": "查询储值余额和消费记录，出示电子会员卡，每笔消费自动返 1% 储值。",
+    "shareDesc": "查询储值余额和消费记录，出示电子会员卡，按会员等级最高返 4,8% 储值。",
     "club": "会员俱乐部",
     "tagline": "百货中心 · 厂家直销",
     "loginTitle": "我的会员卡",
@@ -1865,7 +1926,7 @@ var I18N = {
     "cardLabel": "卡号 / 手机号 / 邮箱",
     "pwdLabel": "登录密码",
     "loginBtn": "登录",
-    "perk1": "每笔消费自动返 1% 到储值余额",
+    "perk1": "按会员等级返 1% – 4,8% 到储值余额",
     "perk2": "不再使用积分，返现金额即时到账",
     "perk3": "结账时出示电子会员卡",
     "loginFoot": "使用手机号、卡号或邮箱，加上门店给的初始密码登录。首次登录需要完成注册并设置自己的新密码。",
@@ -2009,8 +2070,8 @@ var I18N = {
     "homeSeeReviews": "查看评价",
     "homeWriteReview": "写评价",
     "homeClubKicker": "会员俱乐部",
-    "homeClubTitle": "每笔消费返 1%",
-    "homeClubText": "到店即可办理会员卡：每笔消费的 1% 即时返还到储值余额，结账时用手机出示会员码即可。",
+    "homeClubTitle": "按等级最高返 4,8% 储值",
+    "homeClubText": "到店即可办理会员卡：累计消费越高返利越高（1%、满 500 € 返 2,5%、满 1000 € 返 4,8%），结账时用手机出示会员码即可。",
     "homeLoginBtn": "进入我的会员卡",
     "homeBackStore": "返回店铺首页",
     "navMyCard": "我的会员卡",
@@ -2032,8 +2093,8 @@ var I18N = {
     "termsUpdated": "最后更新：2026年12月",
     "termsS1T": "1. 会员卡",
     "termsS1B": "会员卡仅限本人使用，不可转让，用于在 Bazar MercaMontijo（Av. del Progreso, S/N, 06480 Montijo, Badajoz）确认会员身份并享受相关权益。",
-    "termsS2T": "2. 余额与 1% 返利",
-    "termsS2B": "每笔消费会将金额的 1% 返还到您的余额，可在门店下次购物时抵扣使用。余额不可兑换现金；具体使用条件和有效期可到店咨询。",
+    "termsS2T": "2. 余额与等级返利（1% – 4,8%）",
+    "termsS2B": "按累计消费金额，每笔消费的 1%（不足 500 €）、2,5%（满 500 €）或 4,8%（满 1000 €）返还到您的余额，可在门店下次购物时抵扣使用。余额不可兑换现金；具体使用条件和有效期可到店咨询。",
     "termsS3T": "3. 注册与账户安全",
     "termsS3B": "激活会员卡并登录个人中心时，请填写真实、最新的个人信息，并设置个人密码。请妥善保管密码；如发现他人未经授权使用，请立即告知门店。",
     "termsS4T": "4. 个人信息保护",
@@ -2046,11 +2107,18 @@ var I18N = {
     "termsDocs": "《使用条款》和《隐私政策》",
     "termsErr": "请勾选同意使用条款后再继续。",
     "termsOk": "知道了",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · 保留所有权利。"
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · 保留所有权利。",
+    "levelTitle": "会员等级",
+    "levelBase": "普通会员",
+    "levelSilver": "银卡会员",
+    "levelGold": "金卡会员",
+    "levelTierRule": "累计消费越高，返储值比例越高：500 € 以下返 1%，满 500 € 返 2,5%，满 1000 € 返 4,8%。",
+    "levelNext": "再消费 {amt} 升级为 {tier}，享 {rate} 返利",
+    "levelMax": "已达最高等级 · 每笔消费返 4,8% 储值。"
   },
   "hi": {
     "title": "MERCAMONTIJO · सदस्य क्लब",
-    "shareDesc": "अपना बैलेंस और खरीदारी देखें, डिजिटल कार्ड दिखाएं और हर खरीद पर 1% वापस पाएं।",
+    "shareDesc": "अपना बैलेंस और खरीदारी देखें, डिजिटल कार्ड दिखाएं और स्तर के अनुसार 4,8% तक वापस पाएं।",
     "club": "सदस्य क्लब",
     "tagline": "बाज़ार सेंटर · सीधी बिक्री",
     "loginTitle": "आपका सदस्यता कार्ड",
@@ -2058,7 +2126,7 @@ var I18N = {
     "cardLabel": "कार्ड, फ़ोन या ईमेल",
     "pwdLabel": "पासवर्ड",
     "loginBtn": "लॉग इन करें",
-    "perk1": "हर खरीद का 1% आपके बैलेंस में वापस",
+    "perk1": "स्तर के अनुसार हर खरीद का 1% – 4,8% आपके बैलेंस में वापस",
     "perk2": "कोई पॉइंट नहीं: राशि तुरंत जुड़ती है",
     "perk3": "काउंटर पर अपना डिजिटल कार्ड दिखाएं",
     "loginFoot": "स्टोर पर दिया गया फ़ोन, कार्ड या ईमेल और पासवर्ड इस्तेमाल करें। पहली बार लॉगिन पर आपको पंजीकरण पूरा करके नया पासवर्ड बनाना होगा।",
@@ -2202,8 +2270,8 @@ var I18N = {
     "homeSeeReviews": "समीक्षाएँ देखें",
     "homeWriteReview": "समीक्षा लिखें",
     "homeClubKicker": "सदस्य क्लब",
-    "homeClubTitle": "हर खरीद पर 1% वापस",
-    "homeClubText": "दुकान पर अपना सदस्य कार्ड माँगें: हर खरीद का 1% तुरंत आपके बैलेंस में वापस आता है, और आप इसे काउंटर पर फ़ोन से दिखा सकते हैं।",
+    "homeClubTitle": "स्तर के अनुसार 4,8% तक वापसी",
+    "homeClubText": "दुकान पर अपना सदस्य कार्ड माँगें: कुल खरीद बढ़ने पर वापसी बढ़ती है (1%, 500 € से 2,5%, 1000 € से 4,8%) और आप इसे फ़ोन से काउंटर पर दिखा सकते हैं।",
     "homeLoginBtn": "मेरा कार्ड खोलें",
     "homeBackStore": "दुकान पर वापस जाएँ",
     "navMyCard": "मेरा कार्ड",
@@ -2225,8 +2293,8 @@ var I18N = {
     "termsUpdated": "अंतिम अपडेट: दिसंबर 2026",
     "termsS1T": "1. सदस्य क्लब कार्ड",
     "termsS1B": "सदस्यता कार्ड व्यक्तिगत और हस्तांतरणीय नहीं है और Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz) में पहचान व लाभ के लिए उपयोग होता है। इसका उपयोग केवल धारक के लिए है।",
-    "termsS2T": "2. बैलेंस और 1% वापसी",
-    "termsS2B": "हर खरीद पर राशि का 1% आपके बैलेंस में वापस मिलता है, जिसे दुकान में अगली खरीद पर छूट के रूप में उपयोग किया जा सकता है। बैलेंस नकद में नहीं बदला जा सकता; उपयोग और वैधता की शर्तें दुकान में जान सकते हैं।",
+    "termsS2T": "2. बैलेंस और स्तर-आधारित वापसी (1% – 4,8%)",
+    "termsS2B": "आपकी कुल खरीद के अनुसार प्रत्येक खरीद का 1% (500 € से कम), 2,5% (500 € से) या 4,8% (1000 € से) आपके बैलेंस में वापस मिलता है, जिसे दुकान में अगली खरीद पर छूट के रूप में उपयोग किया जा सकता है। बैलेंस नकद में नहीं बदला जा सकता; शर्तें दुकान में जान सकते हैं।",
     "termsS3T": "3. पंजीकरण और खाता सुरक्षा",
     "termsS3B": "कार्ड सक्रिय करने और अपने खाते में प्रवेश करने के लिए सही व अद्यतन जानकारी दें और अपना व्यक्तिगत पासवर्ड बनाएं। पासवर्ड की सुरक्षा आपकी जिम्मेदारी है; अनधिकृत उपयोग दिखे तो तुरंत दुकान को बताएं।",
     "termsS4T": "4. व्यक्तिगत डेटा की सुरक्षा",
@@ -2239,11 +2307,18 @@ var I18N = {
     "termsDocs": "उपयोग की शर्तें और गोपनीयता नीति",
     "termsErr": "आगे बढ़ने के लिए उपयोग की शर्तों को स्वीकार करने का बॉक्स टिक करें।",
     "termsOk": "समझ गए",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · सर्वाधिकार सुरक्षित।"
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · सर्वाधिकार सुरक्षित।",
+    "levelTitle": "सदस्य स्तर",
+    "levelBase": "बेसिक",
+    "levelSilver": "सिल्वर",
+    "levelGold": "गोल्ड",
+    "levelTierRule": "जितनी खरीदारी, उतनी वापसी: 500 € से कम पर 1%, 500 € से 2,5% और 1000 € से 4,8%।",
+    "levelNext": "{tier} स्तर तक पहुँचने और {rate} वापसी पाने के लिए {amt} और खरीदें",
+    "levelMax": "उच्चतम स्तर प्राप्त · हर खरीद पर 4,8% वापसी।"
   },
   "ur": {
     "title": "MERCAMONTIJO · ممبرز کلب",
-    "shareDesc": "اپنا بیلنس اور خریداری دیکھیں، ڈیجیٹل کارڈ دکھائیں اور ہر خریداری پر 1% واپس پائیں۔",
+    "shareDesc": "اپنا بیلنس اور خریداری دیکھیں، ڈिजیٹل کارڈ دکھائیں اور سطح کے مطابق 4,8% تک واپس پائیں۔",
     "club": "ممبرز کلب",
     "tagline": "بازار سینٹر · براہ راست فروخت",
     "loginTitle": "آپ کا ممبرشپ کارڈ",
@@ -2251,7 +2326,7 @@ var I18N = {
     "cardLabel": "کارڈ، فون یا ای میل",
     "pwdLabel": "پاس ورڈ",
     "loginBtn": "لاگ ان",
-    "perk1": "ہر خریداری کا 1% آپ کے بیلنس میں واپس",
+    "perk1": "سطح کے مطابق ہر خریداری کا 1% – 4,8% آپ کے بیلنس میں واپس",
     "perk2": "کوئی پوائنٹ نہیں: رقم فوراً شامل ہوتی ہے",
     "perk3": "کاؤنٹر پر اپنا ڈیجیٹل کارڈ دکھائیں",
     "loginFoot": "اسٹور سے دیا گیا فون، کارڈ یا ای میل اور پاس ورڈ استعمال کریں۔ پہلی بار لاگ ان پر آپ کو رجسٹریشن مکمل کرکے نیا پاس ورڈ بنانا ہوگا۔",
@@ -2395,8 +2470,8 @@ var I18N = {
     "homeSeeReviews": "جائزے دیکھیں",
     "homeWriteReview": "جائزہ لکھیں",
     "homeClubKicker": "ممبرز کلب",
-    "homeClubTitle": "ہر خریداری پر 1% واپس",
-    "homeClubText": "دکان سے اپنا ممبر کارڈ مانگیں: ہر خریداری کا 1% فوراً آپ کے بیلنس میں واپس آتا ہے، اور آپ اسے کاؤنٹر پر موبائل سے دکھا سکتے ہیں۔",
+    "homeClubTitle": "سطح کے مطابق 4,8% تک واپسی",
+    "homeClubText": "دکان سے اپنا ممبر کارڈ مانگیں: کل خریداری بڑھنے پر واپسی بڑھتی ہے (1%، 500 € سے 2,5%، 1000 € سے 4,8%) اور آپ اسے فون سے کاؤنٹر پر دکھا سکتے ہیں۔",
     "homeLoginBtn": "میرا کارڈ کھولیں",
     "homeBackStore": "دکان پر واپس جائیں",
     "navMyCard": "میرا کارڈ",
@@ -2418,8 +2493,8 @@ var I18N = {
     "termsUpdated": "آخری اپ ڈیٹ: دسمبر 2026",
     "termsS1T": "1. ممبر کلب کارڈ",
     "termsS1B": "ممبرشپ کارڈ ذاتی ہے اور منتقل نہیں ہو سکتا؛ یہ Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz) میں شناخت اور فوائد کے لیے استعمال ہوتا ہے۔ اس کا استعمال صرف کارڈ رکھنے والے کے لیے ہے۔",
-    "termsS2T": "2. بیلنس اور 1% واپسی",
-    "termsS2B": "ہر خریداری پر رقم کا 1% آپ کے بیلنس میں واپس آتا ہے، جسے دکان میں اگلی خریداری پر رعایت کے طور پر استعمال کیا جا سکتا ہے۔ بیلنس نقد میں تبدیل نہیں ہوتا؛ استعمال اور مدت کی شرائط دکان سے معلوم کی جا سکتی ہیں۔",
+    "termsS2T": "2. بیلنس اور سطح کے مطابق واپسی (1% – 4,8%)",
+    "termsS2B": "آپ کی کل خریداری کے مطابق ہر خریداری کا 1% (500 € سے کم)، 2,5% (500 € سے) یا 4,8% (1000 € سے) آپ کے بیلنس میں واپس ملتا ہے، جسے دکان میں اگلی خریداری پر چھوٹ کے طور پر استعمال کیا جا سکتا ہے۔ بیلنس نقد میں تبدیل نہیں ہوتا؛ شرائط دکان سے معلوم کی جا سکتی ہیں۔",
     "termsS3T": "3. رجسٹریشن اور اکاؤنٹ کی حفاظت",
     "termsS3B": "کارڈ فعال کرنے اور اپنے اکاؤنٹ تک رسائی کے لیے درست اور تازہ معلومات درج کریں اور ذاتی پاس ورڈ بنائیں۔ پاس ورڈ کی حفاظت آپ کی ذمہ داری ہے؛ غیر مجاز استعمال کی صورت میں فوراً دکان کو بتائیں۔",
     "termsS4T": "4. ذاتی معلومات کا تحفظ",
@@ -2432,11 +2507,18 @@ var I18N = {
     "termsDocs": "استعمال کی شرائط اور پرائیویسی پالیسی",
     "termsErr": "آگے بڑھنے کے لیے استعمال کی شرائط قبول کرنے کا خانہ منتخب کریں۔",
     "termsOk": "سمجھ گیا",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · جملہ حقوق محفوظ ہیں۔"
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · جملہ حقوق محفوظ ہیں۔",
+    "levelTitle": "رکنیت کی سطح",
+    "levelBase": "بنیادی",
+    "levelSilver": "سلور",
+    "levelGold": "گولڈ",
+    "levelTierRule": "خریداری بڑھنے کے ساتھ واپسی بڑھتی ہے: 500 € سے کم پر 1%، 500 € سے 2,5% اور 1000 € سے 4,8%۔",
+    "levelNext": "{tier} سطح تک پہنچنے اور {rate} واپسی حاصل کرنے کے لیے {amt} مزید خریداری کریں",
+    "levelMax": "اعلیٰ ترین سطح حاصل · ہر خریداری پر 4,8% واپسی۔"
   },
   "ar": {
     "title": "MERCAMONTIJO · نادي العملاء",
-    "shareDesc": "اطّلع على رصيدك ومشترياتك، اعرض بطاقتك الرقمية واحصل على 1% استردادًا مع كل عملية شراء.",
+    "shareDesc": "اطّلع على رصيدك ومشترياتك، اعرض بطاقتك الرقمية واحصل على استرداد يصل إلى 4,8% حسب مستواك.",
     "club": "نادي العملاء",
     "tagline": "بازار سنتر · بيع مباشر",
     "loginTitle": "بطاقة العضوية",
@@ -2444,7 +2526,7 @@ var I18N = {
     "cardLabel": "البطاقة أو الهاتف أو البريد",
     "pwdLabel": "كلمة المرور",
     "loginBtn": "دخول",
-    "perk1": "1% من كل عملية شراء يعود إلى رصيدك",
+    "perk1": "من 1% إلى 4,8% من كل عملية شراء يعود إلى رصيدك حسب مستواك",
     "perk2": "بدون نقاط: يُضاف الرصيد فورًا",
     "perk3": "اعرض بطاقتك الرقمية عند الدفع",
     "loginFoot": "استخدم هاتفك أو بطاقتك أو بريدك الإلكتروني وكلمة المرور التي أعطيت لك في المتجر. عند أول تسجيل دخول ستكمل تسجيلك وتنشئ كلمة مرور جديدة.",
@@ -2588,8 +2670,8 @@ var I18N = {
     "homeSeeReviews": "عرض التقييمات",
     "homeWriteReview": "اكتب تقييمًا",
     "homeClubKicker": "نادي العملاء",
-    "homeClubTitle": "استرجع 1% من كل عملية شراء",
-    "homeClubText": "اطلب بطاقة العضوية من المتجر: يعود 1% من كل شراء إلى رصيدك فورًا، ويمكنك عرضها من هاتفك عند الصندوق.",
+    "homeClubTitle": "استرداد يصل إلى 4,8% حسب مستواك",
+    "homeClubText": "اطلب بطاقة العضوية من المتجر: يزداد الاسترداد مع إجمالي مشترياتك (1%، و2,5% من 500 €، و4,8% من 1000 €) ويمكنك عرضها من هاتفك عند الصندوق.",
     "homeLoginBtn": "فتح بطاقتي",
     "homeBackStore": "العودة إلى المتجر",
     "navMyCard": "بطاقتي",
@@ -2611,8 +2693,8 @@ var I18N = {
     "termsUpdated": "آخر تحديث: ديسمبر 2026",
     "termsS1T": "1. بطاقة نادي العملاء",
     "termsS1B": "بطاقة العضوية شخصية وغير قابلة للتحويل، وتُستخدم لتحديد هويتك والاستفادة من المزايا في Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). استخدامها محصور بصاحبها.",
-    "termsS2T": "2. الرصيد واسترداد 1%",
-    "termsS2B": "في كل عملية شراء يُعاد 1% من المبلغ إلى رصيدك، ويمكن استخدامه كخصم في المشتريات التالية من المتجر. لا يمكن تحويل الرصيد إلى نقد؛ ويمكن معرفة شروط الاستخدام والصلاحية من المتجر.",
+    "termsS2T": "2. الرصيد والاسترداد حسب المستوى (1% – 4,8%)",
+    "termsS2B": "حسب إجمالي مشترياتك يُعاد إلى رصيدك 1% (أقل من 500 €) أو 2,5% (من 500 €) أو 4,8% (من 1000 €) من مبلغ كل عملية شراء، لاستخدامه كخصم في المشتريات التالية بالمتجر. لا يمكن تحويل الرصيد إلى نقد؛ ويمكن معرفة شروط الاستخدام والصلاحية من المتجر.",
     "termsS3T": "3. التسجيل وأمان الحساب",
     "termsS3B": "لتفعيل البطاقة والدخول إلى حسابك يجب التسجيل ببيانات صحيحة ومحدثة وإنشاء كلمة مرور شخصية. أنت مسؤول عن حفظ كلمة المرور؛ وفي حال ملاحظة أي استخدام غير مصرح به أخبر المتجر فورًا.",
     "termsS4T": "4. حماية البيانات الشخصية",
@@ -2625,11 +2707,18 @@ var I18N = {
     "termsDocs": "شروط الاستخدام وسياسة الخصوصية",
     "termsErr": "يرجى تحديد المربع للموافقة على شروط الاستخدام والمتابعة.",
     "termsOk": "حسنًا",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · جميع الحقوق محفوظة."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · جميع الحقوق محفوظة.",
+    "levelTitle": "مستوى العضوية",
+    "levelBase": "أساسي",
+    "levelSilver": "فضي",
+    "levelGold": "ذهبي",
+    "levelTierRule": "كلما زادت مشترياتك زاد الاسترداد: 1% أقل من 500 €، و2,5% من 500 €، و4,8% من 1000 €.",
+    "levelNext": "أضف {amt} للوصول إلى مستوى {tier} والحصول على {rate} استردادًا",
+    "levelMax": "تم الوصول إلى أعلى مستوى · 4,8% استرداد مع كل عملية شراء."
   },
   "fr": {
     "title": "MERCAMONTIJO · Club de clients",
-    "shareDesc": "Consultez votre solde et vos achats, montrez votre carte digitale et recevez 1 % de retour sur chaque achat.",
+    "shareDesc": "Consultez votre solde et vos achats, montrez votre carte digitale et recevez jusqu’à 4,8 % selon votre niveau.",
     "club": "Club de clients",
     "tagline": "Bazar Center · Vente directe",
     "loginTitle": "Votre carte de fidélité",
@@ -2637,7 +2726,7 @@ var I18N = {
     "cardLabel": "Carte, téléphone ou e-mail",
     "pwdLabel": "Mot de passe",
     "loginBtn": "Se connecter",
-    "perk1": "1 % de chaque achat revient sur votre solde",
+    "perk1": "De 1 % à 4,8 % de chaque achat revient sur votre solde selon votre niveau",
     "perk2": "Pas de points : le montant est ajouté instantanément",
     "perk3": "Montrez votre carte digitale en caisse",
     "loginFoot": "Utilisez votre téléphone, votre carte ou votre e-mail et le mot de passe remis en magasin. À la première connexion, vous compléterez votre inscription et créerez votre mot de passe.",
@@ -2781,8 +2870,8 @@ var I18N = {
     "homeSeeReviews": "Voir les avis",
     "homeWriteReview": "Écrire un avis",
     "homeClubKicker": "Club Clients",
-    "homeClubTitle": "1 % remboursé sur chaque achat",
-    "homeClubText": "Demandez votre carte de membre en magasin : 1 % de chaque achat revient immédiatement sur votre solde, et vous la présentez depuis votre téléphone en caisse.",
+    "homeClubTitle": "Jusqu’à 4,8 % de retour selon votre niveau",
+    "homeClubText": "Demandez votre carte de membre en magasin : le retour augmente avec vos achats cumulés (1 %, 2,5 % dès 500 € et 4,8 % dès 1000 €) et vous la montrez depuis votre téléphone en caisse.",
     "homeLoginBtn": "Ouvrir ma carte",
     "homeBackStore": "Retour à la boutique",
     "navMyCard": "Ma carte",
@@ -2804,8 +2893,8 @@ var I18N = {
     "termsUpdated": "Dernière mise à jour : décembre 2026",
     "termsS1T": "1. La carte du Club de Clients",
     "termsS1B": "La carte de membre est personnelle et non transférable ; elle sert à vous identifier et à profiter des avantages chez Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Son utilisation est réservée à son titulaire.",
-    "termsS2T": "2. Solde et remise de 1 %",
-    "termsS2B": "À chaque achat, 1 % du montant est reversé sur votre solde, utilisable en réduction sur vos achats suivants en magasin. Le solde n'est pas échangeable contre de l'argent liquide ; les conditions d'utilisation et de validité peuvent être consultées en magasin.",
+    "termsS2T": "2. Solde et retour par niveau (1 % – 4,8 %)",
+    "termsS2B": "Selon vos achats cumulés, 1 % (moins de 500 €), 2,5 % (dès 500 €) ou 4,8 % (dès 1000 €) du montant de chaque achat est reversé sur votre solde, utilisable comme remise sur vos achats ultérieurs en magasin. Le solde n’est pas échangeable en espèces ; les conditions peuvent être consultées en magasin.",
     "termsS3T": "3. Inscription et sécurité du compte",
     "termsS3B": "Pour activer votre carte et accéder à votre espace, inscrivez-vous avec des données exactes et à jour et créez un mot de passe personnel. Vous êtes responsable de la confidentialité de votre mot de passe ; en cas d'utilisation non autorisée, prévenez immédiatement le magasin.",
     "termsS4T": "4. Protection des données personnelles",
@@ -2818,11 +2907,18 @@ var I18N = {
     "termsDocs": "Conditions d'utilisation et la Politique de confidentialité",
     "termsErr": "Veuillez cocher la case pour accepter les Conditions d'utilisation et continuer.",
     "termsOk": "D'accord",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Tous droits réservés."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Tous droits réservés.",
+    "levelTitle": "Niveau de membre",
+    "levelBase": "Base",
+    "levelSilver": "Argent",
+    "levelGold": "Or",
+    "levelTierRule": "Plus vous achetez, plus vous récupérez sur votre solde : 1 % sous 500 €, 2,5 % dès 500 € et 4,8 % dès 1000 €.",
+    "levelNext": "Encore {amt} pour passer au niveau {tier} et recevoir {rate} de retour",
+    "levelMax": "Niveau maximal atteint · 4,8 % de retour sur chaque achat."
   },
   "pt": {
     "title": "MERCAMONTIJO · Clube de Clientes",
-    "shareDesc": "Consulte o seu saldo e as suas compras, mostre o seu cartão digital e receba 1% de volta em cada compra.",
+    "shareDesc": "Consulte o seu saldo e as suas compras, mostre o seu cartão digital e receba até 4,8% segundo o seu nível.",
     "club": "Clube de Clientes",
     "tagline": "Bazar Center · Venda direta",
     "loginTitle": "O seu cartão de cliente",
@@ -2830,7 +2926,7 @@ var I18N = {
     "cardLabel": "Cartão, telemóvel ou e-mail",
     "pwdLabel": "Palavra-passe",
     "loginBtn": "Entrar",
-    "perk1": "1% de cada compra volta para o seu saldo",
+    "perk1": "De 1% a 4,8% de cada compra volta para o seu saldo segundo o seu nível",
     "perk2": "Sem pontos: o valor é adicionado na hora",
     "perk3": "Mostre o seu cartão digital na caixa",
     "loginFoot": "Use o telefone, cartão ou e-mail e a palavra-passe que lhe deram na loja. No primeiro acesso irá concluir o registo e criar a sua palavra-passe.",
@@ -2974,8 +3070,8 @@ var I18N = {
     "homeSeeReviews": "Ver avaliações",
     "homeWriteReview": "Escrever avaliação",
     "homeClubKicker": "Clube de Clientes",
-    "homeClubTitle": "Receba 1% em cada compra",
-    "homeClubText": "Peça o seu cartão de sócio na loja: 1% de cada compra volta para o seu saldo na hora, e pode mostrá-lo do telemóvel no caixa.",
+    "homeClubTitle": "Até 4,8% de volta segundo o seu nível",
+    "homeClubText": "Peça o seu cartão de sócio na loja: a devolução aumenta com o total de compras (1%, 2,5% desde 500 € e 4,8% desde 1000 €) e pode mostrá-lo do telemóvel no caixa.",
     "homeLoginBtn": "Abrir o meu cartão",
     "homeBackStore": "Voltar à loja",
     "navMyCard": "O meu cartão",
@@ -2997,8 +3093,8 @@ var I18N = {
     "termsUpdated": "Última atualização: dezembro de 2026",
     "termsS1T": "1. O cartão do Clube de Clientes",
     "termsS1B": "O cartão de sócio é pessoal e intransmissível e serve para o identificar e acumular vantagens no Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). A sua utilização está reservada ao titular.",
-    "termsS2T": "2. Saldo e devolução de 1%",
-    "termsS2B": "Em cada compra, 1% do valor é devolvido ao seu saldo, que pode usar como desconto em compras futuras na loja. O saldo não é trocável por dinheiro em espécie; as condições de utilização e validade podem ser consultadas na loja.",
+    "termsS2T": "2. Saldo e devolução por nível (1% – 4,8%)",
+    "termsS2B": "Conforme o total das suas compras, 1% (menos de 500 €), 2,5% (desde 500 €) ou 4,8% (desde 1000 €) do valor de cada compra é devolvido ao seu saldo, para usar como desconto em compras futuras na loja. O saldo não é trocável por dinheiro em espécie; condições e validade podem ser consultadas na loja.",
     "termsS3T": "3. Registo e segurança da conta",
     "termsS3B": "Para ativar o cartão e aceder à sua área pessoal deve registar-se com dados verdadeiros e atualizados e criar uma palavra-passe pessoal. É responsável por guardar a palavra-passe; se detetar uso não autorizado, informe de imediato a loja.",
     "termsS4T": "4. Proteção de dados pessoais",
@@ -3011,11 +3107,18 @@ var I18N = {
     "termsDocs": "Termos de Utilização e a Política de Privacidade",
     "termsErr": "Assinale a caixa para aceitar os Termos de Utilização e continuar.",
     "termsOk": "Entendido",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Todos os direitos reservados."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Todos os direitos reservados.",
+    "levelTitle": "Nível de sócio",
+    "levelBase": "Base",
+    "levelSilver": "Prata",
+    "levelGold": "Ouro",
+    "levelTierRule": "Quanto mais compra, mais volta para o seu saldo: 1% abaixo de 500 €, 2,5% desde 500 € e 4,8% desde 1000 €.",
+    "levelNext": "Faltam {amt} para subir a {tier} e receber {rate} de volta",
+    "levelMax": "Nível máximo atingido · 4,8% de volta em cada compra."
   },
   "ro": {
     "title": "MERCAMONTIJO · Clubul clienților",
-    "shareDesc": "Consultă soldul și cumpărăturile, arată cardul digital și primești 1% înapoi la fiecare achiziție.",
+    "shareDesc": "Consultă soldul și cumpărăturile, arată cardul digital și primești până la 4,8% înapoi conform nivelului tău.",
     "club": "Clubul clienților",
     "tagline": "Bazar Center · Vânzare directă",
     "loginTitle": "Cardul tău de client",
@@ -3023,7 +3126,7 @@ var I18N = {
     "cardLabel": "Card, telefon sau e-mail",
     "pwdLabel": "Parolă",
     "loginBtn": "Intră",
-    "perk1": "1% din fiecare cumpărătură revine în soldul tău",
+    "perk1": "Între 1% și 4,8% din fiecare cumpărătură revine în soldul tău conform nivelului",
     "perk2": "Fără puncte: suma se adaugă instantaneu",
     "perk3": "Arată cardul digital la casă",
     "loginFoot": "Folosește telefonul, cardul sau e-mailul și parola primită în magazin. La prima autentificare vei finaliza înregistrarea și îți vei crea parola.",
@@ -3167,8 +3270,8 @@ var I18N = {
     "homeSeeReviews": "Vezi recenziile",
     "homeWriteReview": "Scrie o recenzie",
     "homeClubKicker": "Clubul Clienților",
-    "homeClubTitle": "Primești 1% înapoi la fiecare cumpărătură",
-    "homeClubText": "Cere cardul de membru în magazin: 1% din fiecare cumpărătură se întoarce imediat în soldul tău și îl poți arăta de pe telefon la casă.",
+    "homeClubTitle": "Până la 4,8% înapoi conform nivelului tău",
+    "homeClubText": "Cere cardul de membru în magazin: returnarea crește odată cu totalul cumpărăturilor (1%, 2,5% de la 500 € și 4,8% de la 1000 €) și îl poți arăta de pe telefon la casă.",
     "homeLoginBtn": "Deschide cardul meu",
     "homeBackStore": "Înapoi la magazin",
     "navMyCard": "Cardul meu",
@@ -3190,8 +3293,8 @@ var I18N = {
     "termsUpdated": "Ultima actualizare: decembrie 2026",
     "termsS1T": "1. Cardul Clubului de Clienți",
     "termsS1B": "Cardul de membru este personal și netransmisibil și servește la identificare și la acumularea avantajelor la Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Utilizarea lui este rezervată titularului.",
-    "termsS2T": "2. Soldul și returnarea a 1%",
-    "termsS2B": "La fiecare cumpărare, 1% din sumă se întoarce în soldul dvs., care poate fi folosit ca reducere la achizițiile ulterioare din magazin. Soldul nu poate fi schimbat în numerar; condițiile de utilizare și valabilitate pot fi consultate în magazin.",
+    "termsS2T": "2. Soldul și returnarea pe niveluri (1% – 4,8%)",
+    "termsS2B": "În funcție de totalul cumpărăturilor tale, 1% (sub 500 €), 2,5% (de la 500 €) sau 4,8% (de la 1000 €) din suma fiecărei achiziții revine în soldul tău, folosibil ca reducere la achizițiile ulterioare din magazin. Soldul nu poate fi schimbat în numerar; condițiile se pot consulta în magazin.",
     "termsS3T": "3. Înregistrarea și securitatea contului",
     "termsS3B": "Pentru a activa cardul și a accesa contul trebuie să vă înregistrați cu date reale și actualizate și să creați o parolă personală. Sunteți responsabil pentru păstrarea parolei; dacă observați o utilizare neautorizată, spuneți imediat în magazin.",
     "termsS4T": "4. Protecția datelor personale",
@@ -3204,11 +3307,18 @@ var I18N = {
     "termsDocs": "Termenii de utilizare și Politica de confidențialitate",
     "termsErr": "Bifați căsuța pentru a accepta Termenii de utilizare și a continua.",
     "termsOk": "Am înțeles",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Toate drepturile rezervate."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Toate drepturile rezervate.",
+    "levelTitle": "Nivel de membru",
+    "levelBase": "Bază",
+    "levelSilver": "Argint",
+    "levelGold": "Aur",
+    "levelTierRule": "Cu cât cumperi mai mult, cu atât mai mult revine în sold: 1% sub 500 €, 2,5% de la 500 € și 4,8% de la 1000 €.",
+    "levelNext": "Mai adaugă {amt} pentru a ajunge la nivelul {tier} și a primi {rate} înapoi",
+    "levelMax": "Nivel maxim atins · 4,8% înapoi la fiecare achiziție."
   },
   "ru": {
     "title": "MERCAMONTIJO · Клуб клиентов",
-    "shareDesc": "Проверяйте баланс и покупки, показывайте цифровую карту и получайте 1% возврата с каждой покупки.",
+    "shareDesc": "Проверяйте баланс и покупки, показывайте цифровую карту и получайте до 4,8% возврата по вашему уровню.",
     "club": "Клуб клиентов",
     "tagline": "Базар-центр · Прямые продажи",
     "loginTitle": "Ваша карта клиента",
@@ -3216,7 +3326,7 @@ var I18N = {
     "cardLabel": "Карта, телефон или e-mail",
     "pwdLabel": "Пароль",
     "loginBtn": "Войти",
-    "perk1": "1% с каждой покупки возвращается на баланс",
+    "perk1": "От 1% до 4,8% с каждой покупки возвращается на баланс по вашему уровню",
     "perk2": "Без баллов: сумма зачисляется сразу",
     "perk3": "Покажите цифровую карту на кассе",
     "loginFoot": "Используйте телефон, карту или почту и пароль, выданный в магазине. При первом входе нужно завершить регистрацию и создать свой пароль.",
@@ -3360,8 +3470,8 @@ var I18N = {
     "homeSeeReviews": "Смотреть отзывы",
     "homeWriteReview": "Написать отзыв",
     "homeClubKicker": "Клуб клиентов",
-    "homeClubTitle": "Возвращаем 1% с каждой покупки",
-    "homeClubText": "Попросите карту участника в магазине: 1% с каждой покупки сразу возвращается на ваш баланс, а показать её можно с телефона на кассе.",
+    "homeClubTitle": "До 4,8% возврата по вашему уровню",
+    "homeClubText": "Попросите карту участника в магазине: возврат растёт с суммой покупок (1%, 2,5% от 500 € и 4,8% от 1000 €), а показать её можно с телефона на кассе.",
     "homeLoginBtn": "Открыть мою карту",
     "homeBackStore": "Назад в магазин",
     "navMyCard": "Моя карта",
@@ -3383,8 +3493,8 @@ var I18N = {
     "termsUpdated": "Последнее обновление: декабрь 2026 г.",
     "termsS1T": "1. Карта Клуба клиентов",
     "termsS1B": "Карта участника является личной и не подлежит передаче; она используется для подтверждения личности и получения преимуществ в Bazar MercaMontijo (Av. del Progreso, S/N, 06480 Montijo, Badajoz). Её использование предназначено только для владельца.",
-    "termsS2T": "2. Баланс и возврат 1%",
-    "termsS2B": "С каждой покупки 1% суммы возвращается на ваш баланс, который можно использовать как скидку при последующих покупках в магазине. Баланс не обменивается на наличные; условия использования и срок действия можно уточнить в магазине.",
+    "termsS2T": "2. Баланс и возврат по уровням (1% – 4,8%)",
+    "termsS2B": "В зависимости от суммы покупок на баланс возвращается 1% (до 500 €), 2,5% (от 500 €) или 4,8% (от 1000 €) от каждой покупки для использования как скидка при последующих покупках в магазине. Баланс не обменивается на наличные; условия можно уточнить в магазине.",
     "termsS3T": "3. Регистрация и безопасность аккаунта",
     "termsS3B": "Для активации карты и доступа в личный кабинет укажите достоверные и актуальные данные и создайте личный пароль. Вы отвечаете за сохранность пароля; при обнаружении несанкционированного доступа сразу сообщите в магазин.",
     "termsS4T": "4. Защита персональных данных",
@@ -3397,7 +3507,14 @@ var I18N = {
     "termsDocs": "Условия использования и Политику конфиденциальности",
     "termsErr": "Отметьте флажок, чтобы принять Условия использования и продолжить.",
     "termsOk": "Понятно",
-    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Все права защищены."
+    "termsCopyright": "© 2026 Grupo Estrella S.C.E · Все права защищены.",
+    "levelTitle": "Уровень участника",
+    "levelBase": "Базовый",
+    "levelSilver": "Серебряный",
+    "levelGold": "Золотой",
+    "levelTierRule": "Чем больше покупок, тем выше возврат на баланс: 1% до 500 €, 2,5% от 500 € и 4,8% от 1000 €.",
+    "levelNext": "Добавьте {amt} до уровня {tier} и получайте {rate} возврата",
+    "levelMax": "Достигнут максимальный уровень · 4,8% возврата с каждой покупки."
   }
 };
 
@@ -4100,6 +4217,46 @@ function refreshMe(silent){
     else { $('syncPillTxt').textContent = T('errNet'); schedule(8000); }
   }).then(function(){ state.busy = false; });
 }
+// v1.60: 会员等级按累计消费分档（<500€ 1%，>=500€ 2,5%，>=1000€ 4,8%）
+var VIP_TIERS = [
+  {code:'base',   min:0,    rate:1.0, next:500,  nextCode:'silver'},
+  {code:'silver', min:500,  rate:2.5, next:1000, nextCode:'gold'},
+  {code:'gold',   min:1000, rate:4.8, next:null, nextCode:null}
+];
+function pct(n){ return String(n).replace('.', ','); }
+function levelCfg(spent, lv){
+  var code = (lv && lv.code) || '';
+  for(var i=0;i<VIP_TIERS.length;i++){ if(VIP_TIERS[i].code === code) return VIP_TIERS[i]; }
+  var s = Number(spent || 0);
+  for(var j=VIP_TIERS.length-1;j>=0;j--){ if(s >= VIP_TIERS[j].min) return VIP_TIERS[j]; }
+  return VIP_TIERS[0];
+}
+function renderLevel(m){
+  var cfg = levelCfg(m.spent, state.me && state.me.level);
+  var spent = Number(m.spent || 0);
+  var name = T('level' + cfg.code.charAt(0).toUpperCase() + cfg.code.slice(1));
+  var badge = name + ' · ' + pct(cfg.rate) + '%';
+  var mc = $('mcLevel'), mct = $('mcLevelTxt');
+  if(mc) mc.setAttribute('data-tier', cfg.code);
+  if(mct) mct.textContent = badge;
+  var pill = $('lvlPill'); if(pill) pill.textContent = badge;
+  var tiers = document.querySelectorAll('#levelPanel .lvl-tier');
+  for(var i=0;i<tiers.length;i++) tiers[i].classList.toggle('on', tiers[i].getAttribute('data-tier') === cfg.code);
+  var fill = $('lvlFill'), nextTxt = $('lvlNext');
+  if(cfg.next){
+    var p = Math.max(0, Math.min(100, (spent - cfg.min) / (cfg.next - cfg.min) * 100));
+    if(fill) fill.style.width = p.toFixed(1) + '%';
+    var gap = money(Math.max(0, cfg.next - spent));
+    var nt = VIP_TIERS[2];
+    for(var k=0;k<VIP_TIERS.length;k++){ if(VIP_TIERS[k].code === cfg.nextCode) nt = VIP_TIERS[k]; }
+    var nextName = T('level' + nt.code.charAt(0).toUpperCase() + nt.code.slice(1));
+    if(nextTxt) nextTxt.innerHTML = T('levelNext').replace('{amt}', '<b>' + gap + ' €</b>')
+      .replace('{tier}', '<b>' + esc(nextName) + '</b>').replace('{rate}', pct(nt.rate) + '%');
+  } else {
+    if(fill) fill.style.width = '100%';
+    if(nextTxt) nextTxt.textContent = T('levelMax');
+  }
+}
 function renderAll(){
   if(!state.me) return;
   var m = state.me.member || {};
@@ -4118,6 +4275,7 @@ function renderAll(){
   }
   $('stBalance').textContent = money(m.balance);
   $('stSpent').textContent = money(m.spent);
+  renderLevel(m);
   $('stSince').textContent = (m.created || '').slice(0,10) || '—';
   $('codeNum').textContent = hid ? '•••• ••••' : card;
   $('modalNum').textContent = card.replace(/(\d{4})(?=\d)/g, '$1 ');
