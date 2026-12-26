@@ -1224,6 +1224,25 @@ class Handler(BaseHTTPRequestHandler):
                 if payload is None:
                     return self._err(401, 'unauthorized')
                 return self._json(payload)
+            if path in ('/api/apple-pay-pass', '/api/google-pay-pass'):
+                card = self._auth_card()
+                if not card:
+                    return self._err(401, 'unauthorized')
+                try:
+                    STORE.ensure_loaded()
+                except Exception:
+                    return self._err(503, 'service_unavailable')
+                m = STORE.member(card)
+                if not m or int(m.get('void') or 0) != 0:
+                    return self._err(401, 'unauthorized')
+                if self._must_change(card):
+                    return self._err(403, 'must_change_password')
+                try:
+                    return self._json(wallet_pass_payload(
+                        'apple' if path == '/api/apple-pay-pass' else 'google', card, m))
+                except Exception as e:
+                    _log('wallet pass error:', str(e)[:200])
+                    return self._err(503, 'service_unavailable')
             if path == '/api/sync/pull':
                 if not self._sync_ok():
                     return self._err(403, 'forbidden')
@@ -1583,6 +1602,64 @@ class Handler(BaseHTTPRequestHandler):
             _log('ack error:', str(e)[:200])
             return self._err(503, 'service_unavailable')
         return self._json({'ok': True, 'request': hit})
+
+
+def wallet_pass_payload(kind, card, m):
+    """构造 Apple Wallet / Google Pay 会员卡 pass 数据（仅本人可用）。
+    ready=True 需配置对应签名/发行凭据；未配置时仅返回标准 pass 结构。
+    """
+    name = str(m.get('name') or 'MERCAMONTIJO')
+    idcard = str(m.get('idcard') or '')[:20]
+    try:
+        balance = float(m.get('balance') or 0)
+    except (TypeError, ValueError):
+        balance = 0.0
+    if kind == 'apple':
+        ready = bool(os.environ.get('APPLE_WALLET_CERT') and os.environ.get('APPLE_WALLET_KEY'))
+        obj = {
+            'formatVersion': 1,
+            'passTypeIdentifier': os.environ.get('APPLE_PASS_TYPE_ID', 'pass.com.mercamontijo.member'),
+            'serialNumber': card,
+            'teamIdentifier': os.environ.get('APPLE_TEAM_ID', ''),
+            'organizationName': STORE_NAME,
+            'description': 'Club de Clientes MERCAMONTIJO',
+            'backgroundColor': 'rgb(18,40,10)',
+            'foregroundColor': 'rgb(250,252,239)',
+            'labelColor': 'rgb(154,212,0)',
+            'barcode': {'format': 'PKBarcodeFormatCode128', 'message': card,
+                        'messageEncoding': 'iso-8859-1'},
+            'generic': {
+                'primaryFields': [{'key': 'balance', 'label': 'Saldo',
+                                   'value': '%.2f EUR' % balance}],
+                'secondaryFields': [{'key': 'name', 'label': 'Titular', 'value': name},
+                                    {'key': 'card', 'label': 'Tarjeta', 'value': card}],
+                'backFields': [{'key': 'idcard', 'label': 'DNI / NIE', 'value': idcard}],
+            },
+        }
+    else:
+        ready = bool(os.environ.get('GOOGLE_PAY_ISSUER_ID'))
+        issuer = os.environ.get('GOOGLE_PAY_ISSUER_ID', 'mercamontijo')
+        obj = {
+            'apiVersion': 1,
+            'issuerId': issuer,
+            'genericObject': {
+                'id': '%s.%s' % (issuer, card),
+                'classId': '%s.club' % issuer,
+                'state': 'ACTIVE',
+                'title': STORE_NAME,
+                'header': {'title': 'Club de Clientes'},
+                'subheader': {'content': name},
+                'textModulesData': [
+                    {'header': 'Tarjeta', 'body': card},
+                    {'header': 'Saldo', 'body': '%.2f EUR' % balance},
+                ],
+                'barcode': {'type': 'BARCODE_TYPE_CODE128', 'value': card,
+                            'text': card, 'alternateText': card},
+                'hexBackgroundColor': '#12280a',
+            },
+        }
+    return {'ok': True, 'kind': kind, 'ready': ready, 'serialNumber': card,
+            'pass': base64.b64encode(json.dumps(obj, ensure_ascii=False).encode('utf-8')).decode('ascii')}
 
 
 def main():
