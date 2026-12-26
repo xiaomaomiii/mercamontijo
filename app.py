@@ -93,6 +93,27 @@ def _now():
     return int(time.time())
 
 
+# v1.60: 会员等级按累计消费分档（<500€ 1%，>=500€ 2.5%，>=1000€ 4.8%）
+VIP_LEVELS = (
+    ('base', 0.0, 1.0, 500.0, 'silver'),
+    ('silver', 500.0, 2.5, 1000.0, 'gold'),
+    ('gold', 1000.0, 4.8, None, None),
+)
+
+
+def vip_level(spent):
+    s = round(float(spent or 0), 2)
+    code, minimum, rate, next_min, next_code = VIP_LEVELS[0]
+    for item in VIP_LEVELS:
+        if s >= item[1]:
+            code, minimum, rate, next_min, next_code = item
+    gap = round(next_min - s, 2) if next_min is not None else 0.0
+    progress = 100.0 if next_min is None else max(0.0, min(100.0, (s - minimum) / (next_min - minimum) * 100.0))
+    return {'code': code, 'rate': rate, 'min': minimum, 'spent': s,
+            'next_code': next_code, 'next_min': next_min, 'gap': gap,
+            'progress': round(progress, 1)}
+
+
 def _ts():
     return time.strftime('%Y-%m-%d %H:%M:%S')
 
@@ -1113,6 +1134,7 @@ class Handler(BaseHTTPRequestHandler):
         m = STORE.member(card)
         if not m or int(m.get('void') or 0) != 0:
             return None
+        spent = round(float(m.get('spent') or 0), 2)
         redeems = STORE.redeems_of(card)
         pending = [r for r in redeems if r.get('status') == 'pending']
         pending_pts = round(sum(float(r.get('points') or 0) for r in pending), 2)
@@ -1125,8 +1147,9 @@ class Handler(BaseHTTPRequestHandler):
                 'created': m.get('created') or '',
                 'points': points,
                 'balance': round(float(m.get('balance') or 0), 2),
-                'spent': round(float(m.get('spent') or 0), 2),
+                'spent': spent,
             },
+            'level': vip_level(spent),
             'pending_points': pending_pts,
             'available_points': max(0.0, round(points - pending_pts, 2)),
             'redeem': {'rate': REDEEM_RATE, 'eur': REDEEM_EUR},
