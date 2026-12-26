@@ -758,27 +758,49 @@ body.desktop-card #loginBackHome{display:none !important}
 .mc-level .lvl-dot{width:6px;height:6px;border-radius:50%;background:var(--gold2)}
 .mc-level[data-tier="silver"]{background:rgba(226,232,240,.2);border-color:rgba(226,232,240,.55);color:#f8fbff}
 .mc-level[data-tier="gold"]{background:rgba(218,178,62,.24);border-color:rgba(245,214,110,.75);color:#ffe9a8}
-.level-panel .panel-head{align-items:center;flex-wrap:wrap}
-.lvl-pill{margin-inline-start:auto;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;
-  color:#173a0c;background:#e6f5c8;border:1px solid #c6e39a;white-space:nowrap}
-.lvl-rule{font-size:11.5px;color:var(--sub);line-height:1.5;margin:-2px 0 12px}
-.lvl-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lvl-tier{position:relative;padding:11px 9px;border-radius:14px;border:1.5px solid var(--line);
-  background:#f8fbf2;text-align:center;transition:border-color .15s,background .15s}
-.lvl-tier b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1;color:var(--ink)}
-.lvl-tier span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--sub)}
-.lvl-tier small{display:block;margin-top:3px;font-size:10px;color:#8f9b86}
-.lvl-tier.on{border-color:#8cc53a;background:linear-gradient(160deg,#eef9d9,#f8fdf0);box-shadow:0 6px 16px rgba(46,110,21,.09)}
-.lvl-tier.on b{color:var(--green)}
-.lvl-tier.on span{color:var(--emerald)}
-.lvl-track{height:8px;border-radius:99px;background:#e8eede;overflow:hidden;margin-top:13px}
-.lvl-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6fb51f,#2e6e15);transition:width .3s}
-.lvl-next{margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.5}
-.lvl-next b{color:var(--emerald)}
-@media (max-width:430px){
-  .lvl-tier b{font-size:16px}
-  .lvl-tier span{font-size:10px}
-}
+/* v1.61: 紧凑会员等级进度条 + 点击查看等级说明与详情 */
+.level-bar{display:block;width:100%;text-align:start;cursor:pointer;
+  background:linear-gradient(150deg,#f6fbea,#ffffff);border:1.5px solid #d7e8bc;border-radius:17px;
+  padding:10px 13px 9px;box-shadow:0 8px 22px rgba(20,40,10,.045);margin-bottom:14px;
+  font-family:var(--sans);transition:border-color .15s,transform .12s}
+.level-bar:hover{border-color:#9fd048}
+.level-bar:active{transform:scale(.99)}
+.lb-top{display:flex;align-items:center;gap:9px;min-width:0}
+.lb-ic{width:30px;height:30px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#2e6e15,#173a0c);color:#d7f36a}
+.lb-ic svg{width:17px;height:17px}
+.lb-main{min-width:0;flex:1}
+.lb-main b{display:block;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-main small{display:block;margin-top:2px;font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-rate{flex:none;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800;color:#173a0c;background:#e6f5c8;border:1px solid #c6e39a}
+.lb-chev{width:15px;height:15px;flex:none;color:#7c9a5c}
+[dir="rtl"] .lb-chev{transform:scaleX(-1)}
+.lb-track{height:6px;border-radius:99px;background:#e5edd8;overflow:hidden;margin-top:9px}
+.lb-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8cc53a,#2e6e15);transition:width .3s}
+.lb-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:10px;color:#8f9b86}
+.lb-meta span:last-child{font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+#levelModal{z-index:75}
+.level-sheet{max-width:520px}
+.level-body{overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch;padding:2px 4px 4px}
+.level-intro{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--sub)}
+.level-my{padding:11px 13px;border-radius:14px;background:linear-gradient(150deg,#173a0c,#0e2407);color:#fafcef;margin-bottom:12px}
+.lm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;line-height:1.8;color:rgba(250,252,239,.76)}
+.lm-row b{color:#f4ffd1;font-size:12.5px;text-align:end}
+.lm-track{height:6px;border-radius:99px;background:rgba(250,252,239,.18);overflow:hidden;margin-top:8px}
+.lm-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8e04a,#d7f36a)}
+.level-details{display:grid;gap:8px}
+.ld-card{position:relative;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:#f8fbf2}
+.ld-card.on{border-color:#8cc53a;background:linear-gradient(160deg,#eef9d9,#f8fdf0);box-shadow:0 6px 16px rgba(46,110,21,.08)}
+.ld-head{display:flex;align-items:center;gap:8px}
+.ld-head b{font-family:var(--serif);font-size:14.5px;color:var(--ink)}
+.ld-card.on .ld-head b{color:var(--emerald)}
+.ld-pct{margin-inline-start:auto;padding:3px 9px;border-radius:999px;background:#e6f5c8;color:#173a0c;font-size:11px;font-weight:800}
+.ld-line{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:var(--sub)}
+.ld-line b{color:var(--ink);font-weight:800}
+.ld-desc{margin:5px 0 0;font-size:11px;line-height:1.5;color:#5a6b50}
+.ld-tag{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:999px;background:var(--emerald);color:#fafcef;font-size:9.5px;font-weight:800;letter-spacing:.4px}
+.level-rule-note{margin:11px 0 0;font-size:11px;line-height:1.55;color:var(--sub);text-align:center}
+.level-sheet .btn{margin-top:11px;height:44px;flex:none}
 </style>
 </head>
 <body>
@@ -1209,21 +1231,16 @@ body.desktop-card #loginBackHome{display:none !important}
       <div class="stat"><span data-i18n="memberSince">Cliente desde</span><b id="stSince">—</b></div>
     </div>
 
-    <div class="panel level-panel" id="levelPanel">
-      <div class="panel-head">
-        <div class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3z"/></svg></div>
-        <h2 data-i18n="levelTitle">Nivel de socio</h2>
-        <span class="lvl-pill" id="lvlPill">—</span>
+    <button class="level-bar" id="levelBar" type="button" aria-haspopup="dialog">
+      <div class="lb-top">
+        <span class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3z"/></svg></span>
+        <span class="lb-main"><b id="lbTier">—</b><small id="lbNext">—</small></span>
+        <span class="lb-rate" id="lbRate">—</span>
+        <svg class="lb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </div>
-      <p class="panel-sub lvl-rule" data-i18n="levelTierRule">—</p>
-      <div class="lvl-tiers">
-        <div class="lvl-tier" data-tier="base"><b>1%</b><span data-i18n="levelBase">Base</span><small>&lt; 500 €</small></div>
-        <div class="lvl-tier" data-tier="silver"><b>2,5%</b><span data-i18n="levelSilver">Plata</span><small>500 – 1000 €</small></div>
-        <div class="lvl-tier" data-tier="gold"><b>4,8%</b><span data-i18n="levelGold">Oro</span><small>1000 € +</small></div>
-      </div>
-      <div class="lvl-track"><div class="lvl-fill" id="lvlFill"></div></div>
-      <div class="lvl-next" id="lvlNext">—</div>
-    </div>
+      <div class="lb-track"><div class="lb-fill" id="lbFill"></div></div>
+      <div class="lb-meta"><span id="lbSpent">—</span><span data-i18n="levelTap">—</span></div>
+    </button>
 
     <div class="panel">
       <div class="panel-head">
@@ -1428,6 +1445,47 @@ body.desktop-card #loginBackHome{display:none !important}
       <button id="langClose" class="close-x" type="button" aria-label="Close">×</button>
     </div>
     <div id="langList" class="lang-grid"></div>
+  </div>
+</div>
+
+<!-- 会员等级说明与详情（v1.61） -->
+<div id="levelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+  <div class="sheet-box terms-sheet level-sheet">
+    <div class="sheet-head">
+      <h3 id="levelModalTitle" data-i18n="levelDetailTitle">Niveles de socio</h3>
+      <button id="levelModalClose" class="close-x" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="level-body">
+      <p class="level-intro" data-i18n="levelDetailIntro"></p>
+      <div class="level-my">
+        <div class="lm-row"><span data-i18n="levelCurrent">Nivel actual</span><b id="ldCur">—</b></div>
+        <div class="lm-row"><span data-i18n="levelSpent">Compras acumuladas</span><b id="ldSpent">—</b></div>
+        <div class="lm-row"><span data-i18n="levelGap">Para el siguiente nivel</span><b id="ldGap">—</b></div>
+        <div class="lm-track"><div class="lm-fill" id="ldFill"></div></div>
+      </div>
+      <div class="level-details">
+        <div class="ld-card" data-tier="base">
+          <div class="ld-head"><b data-i18n="levelBase">Base</b><span class="ld-pct">1%</span></div>
+          <div class="ld-line"><span data-i18n="levelReach">Umbral</span><b>&lt; 500 €</b></div>
+          <p class="ld-desc" data-i18n="levelTierDesc"></p>
+          <span class="ld-tag hidden" data-i18n="levelCurrentTag"></span>
+        </div>
+        <div class="ld-card" data-tier="silver">
+          <div class="ld-head"><b data-i18n="levelSilver">Plata</b><span class="ld-pct">2,5%</span></div>
+          <div class="ld-line"><span data-i18n="levelReach">Umbral</span><b>500 – 1000 €</b></div>
+          <p class="ld-desc" data-i18n="levelTierDesc"></p>
+          <span class="ld-tag hidden" data-i18n="levelCurrentTag"></span>
+        </div>
+        <div class="ld-card" data-tier="gold">
+          <div class="ld-head"><b data-i18n="levelGold">Oro</b><span class="ld-pct">4,8%</span></div>
+          <div class="ld-line"><span data-i18n="levelReach">Umbral</span><b>1000 € +</b></div>
+          <p class="ld-desc" data-i18n="levelTierDesc"></p>
+          <span class="ld-tag hidden" data-i18n="levelCurrentTag"></span>
+        </div>
+      </div>
+      <p class="level-rule-note" data-i18n="levelTierRule"></p>
+    </div>
+    <button id="levelModalOk" class="btn" type="button" data-i18n="termsOk"></button>
   </div>
 </div>
 
@@ -1714,7 +1772,18 @@ var I18N = {
     "levelGold": "Oro",
     "levelTierRule": "Cuanto más compras, más vuelve a tu saldo: 1% hasta 500 €, 2,5% desde 500 € y 4,8% desde 1000 €.",
     "levelNext": "Te faltan {amt} para subir a {tier} y recibir {rate} de devolución",
-    "levelMax": "Nivel máximo alcanzado · 4,8% de devolución en cada compra."
+    "levelMax": "Nivel máximo alcanzado · 4,8% de devolución en cada compra.",
+    "levelDetailTitle": "Niveles y ventajas del club",
+    "levelDetailIntro": "Tu nivel sube automáticamente según tus compras acumuladas, sin solicitudes ni cuotas. El porcentaje de devolución se abona en tu saldo y puedes usarlo en tu próxima compra en tienda.",
+    "levelCurrent": "Nivel actual",
+    "levelSpent": "Compras acumuladas",
+    "levelGap": "Para el siguiente nivel",
+    "levelReach": "Requisito de compras",
+    "levelTierDesc": "El {rate} de cada compra vuelve a tu saldo para usar en compras posteriores.",
+    "levelTap": "Ver niveles y condiciones",
+    "levelCurrentTag": "Tu nivel",
+    "levelMaxTag": "Nivel máximo",
+    "levelNextShort": "Faltan {amt} para {tier}"
   },
   "en": {
     "title": "MERCAMONTIJO · Members Club",
@@ -1914,7 +1983,18 @@ var I18N = {
     "levelGold": "Gold",
     "levelTierRule": "The more you spend, the more goes back to your balance: 1% under €500, 2.5% from €500 and 4.8% from €1000.",
     "levelNext": "Spend {amt} more to reach {tier} and get {rate} back",
-    "levelMax": "Top tier reached · 4.8% back on every purchase."
+    "levelMax": "Top tier reached · 4.8% back on every purchase.",
+    "levelDetailTitle": "Membership tiers & benefits",
+    "levelDetailIntro": "Your tier upgrades automatically with your cumulative spending — no application or fees. Your cashback rate is credited to your balance and can be used on your next in-store purchase.",
+    "levelCurrent": "Current tier",
+    "levelSpent": "Total spent",
+    "levelGap": "To next tier",
+    "levelReach": "Spending requirement",
+    "levelTierDesc": "{rate} of every purchase goes back to your balance for later in-store purchases.",
+    "levelTap": "View tiers & details",
+    "levelCurrentTag": "Your tier",
+    "levelMaxTag": "Top tier",
+    "levelNextShort": "{amt} to {tier}"
   },
   "zh": {
     "title": "MERCAMONTIJO · 会员俱乐部",
@@ -2114,7 +2194,18 @@ var I18N = {
     "levelGold": "金卡会员",
     "levelTierRule": "累计消费越高，返储值比例越高：500 € 以下返 1%，满 500 € 返 2,5%，满 1000 € 返 4,8%。",
     "levelNext": "再消费 {amt} 升级为 {tier}，享 {rate} 返利",
-    "levelMax": "已达最高等级 · 每笔消费返 4,8% 储值。"
+    "levelMax": "已达最高等级 · 每笔消费返 4,8% 储值。",
+    "levelDetailTitle": "会员等级与权益说明",
+    "levelDetailIntro": "等级按累计消费自动升级，无需申请、无年费。返利比例自动返还到储值余额，可在门店下次购物时抵扣使用。",
+    "levelCurrent": "当前等级",
+    "levelSpent": "累计消费",
+    "levelGap": "距离下一等级",
+    "levelReach": "累计消费要求",
+    "levelTierDesc": "每笔消费的 {rate} 返还到储值余额，可在下次购物抵扣。",
+    "levelTap": "点击查看等级说明",
+    "levelCurrentTag": "当前等级",
+    "levelMaxTag": "最高等级",
+    "levelNextShort": "再消费 {amt} 升 {tier}"
   },
   "hi": {
     "title": "MERCAMONTIJO · सदस्य क्लब",
@@ -2314,7 +2405,18 @@ var I18N = {
     "levelGold": "गोल्ड",
     "levelTierRule": "जितनी खरीदारी, उतनी वापसी: 500 € से कम पर 1%, 500 € से 2,5% और 1000 € से 4,8%।",
     "levelNext": "{tier} स्तर तक पहुँचने और {rate} वापसी पाने के लिए {amt} और खरीदें",
-    "levelMax": "उच्चतम स्तर प्राप्त · हर खरीद पर 4,8% वापसी।"
+    "levelMax": "उच्चतम स्तर प्राप्त · हर खरीद पर 4,8% वापसी।",
+    "levelDetailTitle": "सदस्य स्तर और लाभ",
+    "levelDetailIntro": "आपका स्तर कुल खरीदारी के अनुसार अपने आप बढ़ता है, बिना आवेदन या शुल्क के। वापसी राशि आपके बैलेंस में जमा होती है और अगली खरीद पर उपयोग की जा सकती है।",
+    "levelCurrent": "वर्तमान स्तर",
+    "levelSpent": "कुल खरीद",
+    "levelGap": "अगले स्तर के लिए",
+    "levelReach": "खरीदारी की शर्त",
+    "levelTierDesc": "हर खरीद का {rate} बैलेंस में वापस मिलता है, जिसे अगली खरीद पर उपयोग कर सकते हैं।",
+    "levelTap": "स्तर और विवरण देखें",
+    "levelCurrentTag": "आपका स्तर",
+    "levelMaxTag": "उच्चतम स्तर",
+    "levelNextShort": "{tier} के लिए {amt} और"
   },
   "ur": {
     "title": "MERCAMONTIJO · ممبرز کلب",
@@ -2514,7 +2616,18 @@ var I18N = {
     "levelGold": "گولڈ",
     "levelTierRule": "خریداری بڑھنے کے ساتھ واپسی بڑھتی ہے: 500 € سے کم پر 1%، 500 € سے 2,5% اور 1000 € سے 4,8%۔",
     "levelNext": "{tier} سطح تک پہنچنے اور {rate} واپسی حاصل کرنے کے لیے {amt} مزید خریداری کریں",
-    "levelMax": "اعلیٰ ترین سطح حاصل · ہر خریداری پر 4,8% واپسی۔"
+    "levelMax": "اعلیٰ ترین سطح حاصل · ہر خریداری پر 4,8% واپسی۔",
+    "levelDetailTitle": "رکنیت کی سطحیں اور فوائد",
+    "levelDetailIntro": "آپ کی سطح کل خریداری کے مطابق خود بخود بڑھتی ہے، بغیر درخواست یا فیس کے۔ واپسی کی رقم آپ کے بیلنس میں جمع ہوتی ہے اور اگلی خریداری پر استعمال ہو سکتی ہے۔",
+    "levelCurrent": "موجودہ سطح",
+    "levelSpent": "کل خریداری",
+    "levelGap": "اگلی سطح تک",
+    "levelReach": "خریداری کی شرط",
+    "levelTierDesc": "ہر خریداری کا {rate} آپ کے بیلنس میں واپس ہوتا ہے، جسے اگلی خریداری پر استعمال کیا جا سکتا ہے۔",
+    "levelTap": "سطوح اور تفصیلات دیکھیں",
+    "levelCurrentTag": "آپ کی سطح",
+    "levelMaxTag": "اعلیٰ ترین سطح",
+    "levelNextShort": "{tier} کے لیے {amt} مزید"
   },
   "ar": {
     "title": "MERCAMONTIJO · نادي العملاء",
@@ -2714,7 +2827,18 @@ var I18N = {
     "levelGold": "ذهبي",
     "levelTierRule": "كلما زادت مشترياتك زاد الاسترداد: 1% أقل من 500 €، و2,5% من 500 €، و4,8% من 1000 €.",
     "levelNext": "أضف {amt} للوصول إلى مستوى {tier} والحصول على {rate} استردادًا",
-    "levelMax": "تم الوصول إلى أعلى مستوى · 4,8% استرداد مع كل عملية شراء."
+    "levelMax": "تم الوصول إلى أعلى مستوى · 4,8% استرداد مع كل عملية شراء.",
+    "levelDetailTitle": "مستويات العضوية والمزايا",
+    "levelDetailIntro": "يرتقي مستواك تلقائيًا حسب إجمالي مشترياتك دون طلب أو رسوم. يُضاف نسبة الاسترداد إلى رصيدك لاستخدامها في مشترياتك التالية بالمتجر.",
+    "levelCurrent": "المستوى الحالي",
+    "levelSpent": "إجمالي المشتريات",
+    "levelGap": "للمستوى التالي",
+    "levelReach": "شرط المشتريات",
+    "levelTierDesc": "يعود {rate} من كل عملية شراء إلى رصيدك لاستخدامه في المشتريات التالية.",
+    "levelTap": "عرض المستويات والتفاصيل",
+    "levelCurrentTag": "مستواك",
+    "levelMaxTag": "أعلى مستوى",
+    "levelNextShort": "أضف {amt} إلى {tier}"
   },
   "fr": {
     "title": "MERCAMONTIJO · Club de clients",
@@ -2914,7 +3038,18 @@ var I18N = {
     "levelGold": "Or",
     "levelTierRule": "Plus vous achetez, plus vous récupérez sur votre solde : 1 % sous 500 €, 2,5 % dès 500 € et 4,8 % dès 1000 €.",
     "levelNext": "Encore {amt} pour passer au niveau {tier} et recevoir {rate} de retour",
-    "levelMax": "Niveau maximal atteint · 4,8 % de retour sur chaque achat."
+    "levelMax": "Niveau maximal atteint · 4,8 % de retour sur chaque achat.",
+    "levelDetailTitle": "Niveaux et avantages",
+    "levelDetailIntro": "Votre niveau augmente automatiquement selon le total de vos achats, sans demande ni frais. Le taux de retour est crédité sur votre solde et utilisable lors de votre prochain achat en magasin.",
+    "levelCurrent": "Niveau actuel",
+    "levelSpent": "Total dépensé",
+    "levelGap": "Avant le niveau suivant",
+    "levelReach": "Condition d'achat",
+    "levelTierDesc": "{rate} de chaque achat revient sur votre solde pour vos achats ultérieurs.",
+    "levelTap": "Voir les niveaux et détails",
+    "levelCurrentTag": "Votre niveau",
+    "levelMaxTag": "Niveau maximal",
+    "levelNextShort": "Encore {amt} pour {tier}"
   },
   "pt": {
     "title": "MERCAMONTIJO · Clube de Clientes",
@@ -3114,7 +3249,18 @@ var I18N = {
     "levelGold": "Ouro",
     "levelTierRule": "Quanto mais compra, mais volta para o seu saldo: 1% abaixo de 500 €, 2,5% desde 500 € e 4,8% desde 1000 €.",
     "levelNext": "Faltam {amt} para subir a {tier} e receber {rate} de volta",
-    "levelMax": "Nível máximo atingido · 4,8% de volta em cada compra."
+    "levelMax": "Nível máximo atingido · 4,8% de volta em cada compra.",
+    "levelDetailTitle": "Níveis e vantagens",
+    "levelDetailIntro": "O seu nível sobe automaticamente com o total de compras, sem pedido nem quotas. A percentagem de devolução é creditada no seu saldo para usar na próxima compra na loja.",
+    "levelCurrent": "Nível atual",
+    "levelSpent": "Total gasto",
+    "levelGap": "Para o próximo nível",
+    "levelReach": "Requisito de compras",
+    "levelTierDesc": "{rate} de cada compra volta para o seu saldo para compras futuras.",
+    "levelTap": "Ver níveis e detalhes",
+    "levelCurrentTag": "O seu nível",
+    "levelMaxTag": "Nível máximo",
+    "levelNextShort": "Faltam {amt} para {tier}"
   },
   "ro": {
     "title": "MERCAMONTIJO · Clubul clienților",
@@ -3314,7 +3460,18 @@ var I18N = {
     "levelGold": "Aur",
     "levelTierRule": "Cu cât cumperi mai mult, cu atât mai mult revine în sold: 1% sub 500 €, 2,5% de la 500 € și 4,8% de la 1000 €.",
     "levelNext": "Mai adaugă {amt} pentru a ajunge la nivelul {tier} și a primi {rate} înapoi",
-    "levelMax": "Nivel maxim atins · 4,8% înapoi la fiecare achiziție."
+    "levelMax": "Nivel maxim atins · 4,8% înapoi la fiecare achiziție.",
+    "levelDetailTitle": "Niveluri și avantaje",
+    "levelDetailIntro": "Nivelul tău crește automat în funcție de totalul cumpărăturilor, fără cerere sau taxe. Procentul de returnare se adaugă în soldul tău și poate fi folosit la următoarea achiziție din magazin.",
+    "levelCurrent": "Nivel actual",
+    "levelSpent": "Total cheltuit",
+    "levelGap": "Până la nivelul următor",
+    "levelReach": "Condiție de cumpărături",
+    "levelTierDesc": "{rate} din fiecare cumpărătură revine în soldul tău pentru achiziții ulterioare.",
+    "levelTap": "Vezi nivelurile și detaliile",
+    "levelCurrentTag": "Nivelul tău",
+    "levelMaxTag": "Nivel maxim",
+    "levelNextShort": "Mai adaugă {amt} pentru {tier}"
   },
   "ru": {
     "title": "MERCAMONTIJO · Клуб клиентов",
@@ -3514,7 +3671,18 @@ var I18N = {
     "levelGold": "Золотой",
     "levelTierRule": "Чем больше покупок, тем выше возврат на баланс: 1% до 500 €, 2,5% от 500 € и 4,8% от 1000 €.",
     "levelNext": "Добавьте {amt} до уровня {tier} и получайте {rate} возврата",
-    "levelMax": "Достигнут максимальный уровень · 4,8% возврата с каждой покупки."
+    "levelMax": "Достигнут максимальный уровень · 4,8% возврата с каждой покупки.",
+    "levelDetailTitle": "Уровни и преимущества",
+    "levelDetailIntro": "Уровень повышается автоматически по сумме накопленных покупок — без заявок и сборов. Процент возврата зачисляется на баланс и используется при следующей покупке в магазине.",
+    "levelCurrent": "Текущий уровень",
+    "levelSpent": "Всего покупок",
+    "levelGap": "До следующего уровня",
+    "levelReach": "Условие по покупкам",
+    "levelTierDesc": "{rate} с каждой покупки возвращается на баланс для последующих покупок.",
+    "levelTap": "Подробнее об уровнях",
+    "levelCurrentTag": "Ваш уровень",
+    "levelMaxTag": "Максимальный уровень",
+    "levelNextShort": "Ещё {amt} до {tier}"
   }
 };
 
@@ -4234,29 +4402,57 @@ function levelCfg(spent, lv){
 function renderLevel(m){
   var cfg = levelCfg(m.spent, state.me && state.me.level);
   var spent = Number(m.spent || 0);
-  var name = T('level' + cfg.code.charAt(0).toUpperCase() + cfg.code.slice(1));
-  var badge = name + ' · ' + pct(cfg.rate) + '%';
+  function lvlName(t){ return T('level' + t.code.charAt(0).toUpperCase() + t.code.slice(1)); }
+  var name = lvlName(cfg), rateStr = pct(cfg.rate) + '%';
+  var badge = name + ' · ' + rateStr;
   var mc = $('mcLevel'), mct = $('mcLevelTxt');
   if(mc) mc.setAttribute('data-tier', cfg.code);
   if(mct) mct.textContent = badge;
-  var pill = $('lvlPill'); if(pill) pill.textContent = badge;
-  var tiers = document.querySelectorAll('#levelPanel .lvl-tier');
-  for(var i=0;i<tiers.length;i++) tiers[i].classList.toggle('on', tiers[i].getAttribute('data-tier') === cfg.code);
-  var fill = $('lvlFill'), nextTxt = $('lvlNext');
+  function set(id, v){ var e = $(id); if(e) e.textContent = v; }
+  var gapStr = '', nextName = '', nextRate = '', p = 100, shortNext = '';
   if(cfg.next){
-    var p = Math.max(0, Math.min(100, (spent - cfg.min) / (cfg.next - cfg.min) * 100));
-    if(fill) fill.style.width = p.toFixed(1) + '%';
-    var gap = money(Math.max(0, cfg.next - spent));
+    p = Math.max(0, Math.min(100, (spent - cfg.min) / (cfg.next - cfg.min) * 100));
+    gapStr = money(Math.max(0, cfg.next - spent)) + ' €';
     var nt = VIP_TIERS[2];
     for(var k=0;k<VIP_TIERS.length;k++){ if(VIP_TIERS[k].code === cfg.nextCode) nt = VIP_TIERS[k]; }
-    var nextName = T('level' + nt.code.charAt(0).toUpperCase() + nt.code.slice(1));
-    if(nextTxt) nextTxt.innerHTML = T('levelNext').replace('{amt}', '<b>' + gap + ' €</b>')
-      .replace('{tier}', '<b>' + esc(nextName) + '</b>').replace('{rate}', pct(nt.rate) + '%');
+    nextName = lvlName(nt); nextRate = pct(nt.rate) + '%';
+    shortNext = T('levelNextShort').replace('{amt}', gapStr).replace('{tier}', nextName);
   } else {
-    if(fill) fill.style.width = '100%';
-    if(nextTxt) nextTxt.textContent = T('levelMax');
+    shortNext = T('levelMax');
+    gapStr = T('levelMaxTag');
+  }
+  // 紧凑等级条
+  set('lbTier', badge);
+  set('lbNext', shortNext);
+  set('lbRate', rateStr);
+  set('lbSpent', T('levelSpent') + ': ' + money(spent) + ' €' + (cfg.next ? ' / ' + money(cfg.next) + ' €' : ''));
+  var f1 = $('lbFill'); if(f1) f1.style.width = p.toFixed(1) + '%';
+  // 等级详情弹窗
+  set('ldCur', badge);
+  set('ldSpent', money(spent) + ' €');
+  var ldGap = $('ldGap');
+  if(ldGap){
+    if(cfg.next) ldGap.innerHTML = T('levelNext').replace('{amt}', '<b>' + gapStr + '</b>')
+      .replace('{tier}', '<b>' + esc(nextName) + '</b>').replace('{rate}', nextRate);
+    else ldGap.textContent = T('levelMax');
+  }
+  var f2 = $('ldFill'); if(f2) f2.style.width = p.toFixed(1) + '%';
+  var cards = document.querySelectorAll('#levelModal .ld-card');
+  var descTpl = T('levelTierDesc');
+  for(var i=0;i<cards.length;i++){
+    var card = cards[i], on = card.getAttribute('data-tier') === cfg.code;
+    card.classList.toggle('on', on);
+    var tag = card.querySelector('.ld-tag'); if(tag) tag.classList.toggle('hidden', !on);
+    var desc = card.querySelector('.ld-desc'), pctEl = card.querySelector('.ld-pct');
+    if(desc && pctEl) desc.textContent = descTpl.replace('{rate}', pctEl.textContent);
   }
 }
+function openLevelModal(){
+  var m = $('levelModal'); if(!m) return;
+  m.classList.remove('hidden');
+  var b = m.querySelector('.level-body'); if(b) b.scrollTop = 0;
+}
+function closeLevelModal(){ var m = $('levelModal'); if(m) m.classList.add('hidden'); }
 function renderAll(){
   if(!state.me) return;
   var m = state.me.member || {};
@@ -4524,6 +4720,10 @@ $('cpTerms').addEventListener('change', function(){ if(this.checked){ var trw = 
 $('termsClose').addEventListener('click', closeTerms);
 $('termsOk').addEventListener('click', closeTerms);
 $('termsModal').addEventListener('click', function(e){ if(e.target === $('termsModal')) closeTerms(); });
+$('levelBar').addEventListener('click', openLevelModal);
+$('levelModalClose').addEventListener('click', closeLevelModal);
+$('levelModalOk').addEventListener('click', closeLevelModal);
+$('levelModal').addEventListener('click', function(e){ if(e.target === $('levelModal')) closeLevelModal(); });
 $('langBtnCp').addEventListener('click', openLang);
 $('langBtn').addEventListener('click', openLang);
 $('langClose').addEventListener('click', closeLang);
