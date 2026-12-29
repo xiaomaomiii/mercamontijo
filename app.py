@@ -93,13 +93,13 @@ def _now():
     return int(time.time())
 
 
-# v1.62: 会员等级按累计消费分 6 档，最高 4.8%
+# v1.63: 会员等级 6 档，前易后难（1% / 1.5% / 2.1% / 2.8% / 3.6% / 4.8%）
 VIP_LEVELS = (
-    ('base',     0.0,   1.0,  500.0,  'silver'),
-    ('silver',   500.0, 2.5,  1000.0, 'gold'),
-    ('gold',     1000.0, 3.2, 2000.0, 'platinum'),
-    ('platinum', 2000.0, 3.8, 3500.0, 'black'),
-    ('black',    3500.0, 4.3, 5000.0, 'diamond'),
+    ('base',     0.0,   1.0,  100.0,  'silver'),
+    ('silver',   100.0, 1.5,  300.0,  'gold'),
+    ('gold',     300.0, 2.1,  600.0,  'platinum'),
+    ('platinum', 600.0, 2.8,  1200.0, 'black'),
+    ('black',    1200.0, 3.6, 5000.0, 'diamond'),
     ('diamond',  5000.0, 4.8, None,   None),
 )
 
